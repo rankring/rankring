@@ -34,8 +34,8 @@
     {
       "path": "astra_heavyweight_gpu.py",
       "kind": "fast_multiply_kernel_python",
-      "sha256": "dcb904d49d084b036d34eb09c076103f836bc9a641cdca78e241036671950ee1",
-      "bytes": 14831,
+      "sha256": "8ba88c62b652828227765f2f6da8aaf7bd50f36958a2c6c08f480fad8201b3a0",
+      "bytes": 15914,
       "selftest_arg": "--selftest"
     },
     {
