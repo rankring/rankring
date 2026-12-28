@@ -11,6 +11,8 @@ Enforces:
   4. Every champion witness under `docs/witnesses/*_best.json` passes exact arbitrary-precision verification.
   5. Pure-Stone Minimal-Stage Guard (#108): `docs/index.html` stays uncluttered Stone-only
      (no `#skinToggle`, no `poster` skin, no `<select>`/`<input>` on `.frame`, exact 5 stage buttons).
+  6. Corrections (`CORRECTIONS.md`): published list matches its source, corrected stories carry a dated note, and
+     retired wording does not come back.
 """
 from __future__ import annotations
 
@@ -28,6 +30,19 @@ from verify_exact import derive_ring_validity, verify_witness_dict  # noqa: E402
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def retired_wording_files() -> list[Path]:
+    """Text files that must not repeat retired wording. Stories keep theirs (under a dated note), as do the corrections."""
+    skip = {"CORRECTIONS.md", "data/corrections.json", "docs/corrections.json", "docs/llms-full.txt", "docs/news.json", "docs/feed.xml"}
+    skip_dirs = ("news/", "docs/stories/", "docs/corrections/", "chronicles/")
+    files = []
+    for pat in ("*.md", "data/*.json", "docs/**/*", "lean/**/*.lean", "GIFT/**/*"):
+        for p in ROOT.glob(pat):
+            rel = p.relative_to(ROOT).as_posix()
+            if p.is_file() and p.suffix in {".md", ".json", ".html", ".txt", ".lean", ".xml"} and rel not in skip and not rel.startswith(skip_dirs):
+                files.append(p)
+    return files
 
 
 def main() -> None:
@@ -141,6 +156,37 @@ def main() -> None:
             expected_btns = ["boutLabel", "coresBtn", "fightBtn", "idleBtn", "pushBtn"]
             if btn_ids != expected_btns:
                 errs.append(f"Minimal-Stage Guard: main stage buttons drifted! got={btn_ids}, expected={expected_btns}")
+
+    # 7. Corrections: published copy matches its source; fixed entries carry story notes and retired wording stays gone
+    src_cor = json.loads((ROOT / "data" / "corrections.json").read_text(encoding="utf-8"))
+    if json.loads((DOCS / "corrections.json").read_text(encoding="utf-8")) != src_cor:
+        errs.append("Corrections drift between data/corrections.json and docs/corrections.json")
+    record_ids = {r["id"] for r in pub_rec["records"] + pub_ext["records"]}
+    story_md = {}
+    for dp in (ROOT / "news").glob("*.dossier.json"):
+        dossier = json.loads(dp.read_text(encoding="utf-8"))
+        story_md[dossier["slug"]] = (ROOT / "news" / dossier["md_file"]).read_text(encoding="utf-8")
+    seen_ids = set()
+    for c in src_cor["entries"]:
+        cid = c["id"]
+        if cid in seen_ids:
+            errs.append(f"Correction {cid}: duplicate id")
+        seen_ids.add(cid)
+        if c["level"] not in ("wording", "scope", "withdrawn") or c["status"] not in ("open", "fixed"):
+            errs.append(f"Correction {cid}: unknown level or status")
+        errs += [f"Correction {cid}: unknown record {r}" for r in c["records"] if r not in record_ids]
+        errs += [f"Correction {cid}: unknown story {s}" for s in c["stories"] if s not in story_md]
+        if c["status"] != "fixed":
+            continue
+        if not c.get("changed"):
+            errs.append(f"Correction {cid}: fixed but 'changed' is empty")
+        for s in c["stories"]:
+            if s in story_md and not re.search(r"^> \*\*Correction \(", story_md[s], re.MULTILINE):
+                errs.append(f"Correction {cid}: story {s} has no dated correction note")
+        for phrase in c["retired_wording"]:
+            for fp in retired_wording_files():
+                if phrase.lower() in fp.read_text(encoding="utf-8").lower():
+                    errs.append(f"Correction {cid}: retired wording '{phrase}' is still in {fp.relative_to(ROOT)}")
 
     if errs:
         print(f"MANIFEST_CHECK_FAILED ({len(errs)} issues):")

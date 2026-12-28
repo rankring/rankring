@@ -32,6 +32,7 @@
     "bounty_brief_json_template": "https://rankring.org/bounties/{target_id}.json",
     "proofs_base": "https://rankring.org/proofs/",
     "dead_ends_json": "https://rankring.org/dead-ends.json",
+    "corrections_json": "https://rankring.org/corrections.json",
     "witness_schema": "https://rankring.org/schemas/witness.v1.schema.json",
     "checksums_sha256": "https://rankring.org/SHA256SUMS",
     "stories_index": "https://rankring.org/stories/",

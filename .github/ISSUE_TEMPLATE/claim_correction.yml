@@ -1,0 +1,41 @@
+name: Claim Correction
+description: Report a claim on RANKRING that goes further than its proof, computation or measurement.
+title: "[Correction] <short description>"
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For claims that say more than was shown, even if the underlying maths is right. The procedure is in `CORRECTIONS.md`. If the result is right but not new, use the Prior-Art Challenge instead.
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is claimed, and where
+      description: Quote the wording and link every copy you found (README, record, story, proof header, JSON).
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What is actually shown
+      description: Say what the proof, program or measurement covers, and how you checked.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Suggested level
+      options:
+        - wording (the result stands; the sentence misleads)
+        - scope (the result stands, but for less than was claimed)
+        - withdrawn (the result does not stand)
+        - not sure
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: The name or handle to credit on the public corrections page.
+    validations:
+      required: false

@@ -8,7 +8,7 @@
 
 **Press a red button. Release a 5 KB fighting bot on your phone or laptop. Watch it crack decades-old mathematical & algorithmic problems—zero login, no mining, no tokens, formally checked in zero-Mathlib Lean 4 (`[propext]`).**
 
-[Launch Live Fight (`rankring.fun`)](https://rankring.fun/) · [Live Proof Wall & BigInt Referee (`rankring.org`)](https://rankring.org/records/) · [Los Angeles Press Corps Dispatches](https://rankring.org/stories/) · [Victor's Optional `GIFT/`](GIFT/) · [Tie Your Solver to a WASM](#how-to-tie-your-own-software-to-a-wasm-fighter) · [AI Agent Manual (`AGENTS.md`)](AGENTS.md)
+[Launch Live Fight (`rankring.fun`)](https://rankring.fun/) · [Live Proof Wall & BigInt Referee (`rankring.org`)](https://rankring.org/records/) · [Los Angeles Press Corps Dispatches](https://rankring.org/stories/) · [Victor's Optional `GIFT/`](GIFT/) · [Tie Your Solver to a WASM](#how-to-tie-your-own-software-to-a-wasm-fighter) · [AI Agent Manual (`AGENTS.md`)](AGENTS.md) · [Corrections](CORRECTIONS.md)
 
 </div>
 

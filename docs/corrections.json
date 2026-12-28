@@ -1,0 +1,26 @@
+{
+  "schema": "rankring-corrections/v1",
+  "note": "Claims on RANKRING that went further than their evidence. Procedure: https://github.com/rankring/rankring/blob/main/CORRECTIONS.md",
+  "entries": [
+    {
+      "id": "COR-001",
+      "date": "2026-12-28",
+      "level": "scope",
+      "status": "open",
+      "title": "5x5 matrix multiplication: the five-slot closure is computed, not machine-checked",
+      "claimed": "Machine-checked impossibility: 0 of 155,913,849 five-slot <5,5,5> windows survive. The header of matmul_5x5_local_obstructions.lean said its theorems close 100% of them, and 100% of the 2,073 priority six-slot windows.",
+      "correct": "The closure was computed exhaustively mod 3 by C++ and Python programs, with key steps proved in Lean. The Lean file proves the counting and cone lemmas; the list of windows and the slice ranks of each window come from the programs. Being mod 3, the result also covers integer scale = 1 formulas. It is local to three R = 93 schemes and is not a lower bound on rank. The R = 93 record itself is unaffected.",
+      "evidence": "computed mod 3, with key steps proved in Lean",
+      "spotted_by": "Claude",
+      "records": ["matmul_5x5_z1_r93"],
+      "stories": [
+        "155m-five-slot-sweep-epfl-263",
+        "zero-of-155m-closed-188x-silicon",
+        "zorn-21-lut6-128-cise-64-0",
+        "cl41-162-sedenions-101-ten-ai-scope"
+      ],
+      "retired_wording": ["machine-checked impossibility"],
+      "changed": null
+    }
+  ]
+}
