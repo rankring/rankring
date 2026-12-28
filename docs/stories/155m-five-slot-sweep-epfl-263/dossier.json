@@ -18,7 +18,7 @@
     "max_abs": 1,
     "nnz": 1187,
     "track": "Hardware s=1 & Scoped Local Obstruction",
-    "lean_status": "155,913,686 / 155,913,849 Closed"
+    "lean_status": "155,913,686 / 155,913,849 closed by mod-3 computation (key steps in Lean; sweep not Lean-checked)"
   },
   "narrative_anchors": [
     {

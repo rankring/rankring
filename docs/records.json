@@ -342,7 +342,7 @@
       "id": "matmul_5x5_z1_r93",
       "target_id": null,
       "algebra": "25D 5x5 Matrix Multiplication <5,5,5>",
-      "headline": "Division-free pure ternary {-1, 0, +1} (315 adds; 0/155,913,849 5-slot survivors; 1.879x over clang -O3 NEON GEMM)",
+      "headline": "Division-free pure ternary {-1, 0, +1} (315 adds; 0/155,913,849 5-slot survivors, computed mod 3; 1.879x over clang -O3 NEON GEMM)",
       "dims": [
         25,
         25,
@@ -372,13 +372,13 @@
         "proof_sha256": "8304db764e30b1d5f22a4a2f8366db82767359bd0299818596a984c5266121a0"
       },
       "novelty": {
-        "prior_source": "Schoolbook 125; matches 93-mul Z bound with 100% 5-slot obstruction & 1.879x NEON GEMM win",
+        "prior_source": "Schoolbook 125; matches 93-mul Z bound; 5-slot local sweep computed mod 3 (key steps in Lean) & 1.879x NEON GEMM win",
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "matches-best-known"
       },
       "story_slug": "zero-of-155m-closed-188x-silicon",
       "why_people_care": "Exact 5x5 block GEMM, lattice/post-quantum cryptography over Z/2^k Z & GF(2), and FEM stencil blocks (-25.6% muls vs 125; hoisted ARM64 NEON kernel beats clang -O3 GEMM by 1.879x at 320x320).",
-      "why_ai_cares": "Unites constructive SLP + register-liveness optimization with exhaustive impossibility (0 / 155,913,849 5-slot windows survive via P^2(F_3) cones), teaching agents to prove subspaces dead.",
+      "why_ai_cares": "Unites constructive SLP + register-liveness optimization with an exhaustive local impossibility sweep (0 / 155,913,849 5-slot windows survive; computed mod 3, with key P^2(F_3) cone steps proved in Lean), teaching agents to rule out subspaces.",
       "proof_sha256": "8304db764e30b1d5f22a4a2f8366db82767359bd0299818596a984c5266121a0",
       "witness_sha256": "8d45ad4b62d4a1b014aca61f018a7be334bd7702a3a01cb3ce4dc504130c5b0b",
       "proof_url": "https://rankring.org/proofs/matmul_5x5_z1_r93_ternary.lean",

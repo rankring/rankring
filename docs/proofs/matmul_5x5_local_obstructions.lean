@@ -4,8 +4,13 @@
 
   SCOPE NOTE (per RANKRING verification policy):
   These theorems certify exact projective incidence-cone obstructions over F_3 (`P^1(F_3)`, `P^2(F_3)`, `P^3(F_3)`)
-  for *local k-slot -> (k-1)-product* window replacements on fixed R = 93 decompositions (closing 100% of all
-  155,913,849 five-slot windows and 100% of all 2,073 priority output-rank <= 3 six-slot windows).
+  for *local k-slot -> (k-1)-product* window replacements on fixed R = 93 decompositions.
+
+  WHAT THIS FILE DOES NOT PROVE (correction, 28 Dec 2026): these theorems are the counting and cone steps that
+  the RANKRING sweep relies on. The sweep itself (all 155,913,849 five-slot windows and the 2,073 priority
+  output-rank <= 3 six-slot windows) was computed exhaustively over F_3 (mod 3) by C++ and Python programs,
+  which supply the slice ranks of each window. Those per-window ranks, and the enumeration of windows, are
+  not checked here, so the full closure is computed, not machine-checked.
   They are scoped local search-neighborhood impossibility theorems, NOT global lower bounds on the tensor rank of <5,5,5>.
 -/
 
@@ -313,8 +318,8 @@ end RankRing.FiveSlotProjectiveObstruction
   of the 6-Slot -> 5-Product Projective-Plane (`P^2(F_3)` Sum-46 & Exact `14`-Class Cone)
   and Projective-3-Space (`P^3(F_3)` `40`-Line Sum-136) Obstructions (`93 -> 92`, RANKRING local-window analysis).
 
-  Following the complete `0 / 155,913,849` closure of all 5-slot replacements in RANKRING local-window analysis,
-  any `92`-product `<5,5,5>` reduction from Lille, Stapleton, or Astra-93 must remove at least
+  Following the computed (mod 3, not Lean-checked) `0 / 155,913,849` closure of all 5-slot replacements in
+  RANKRING local-window analysis, any `92`-product `<5,5,5>` reduction from Lille, Stapleton, or Astra-93 must remove at least
   `k = 6` slots (replaced by `5` products) with `rank_{F_3}(W_S) <= k - 2 = 4`.
 
   Proves with zero `sorry` and zero Mathlib imports:
