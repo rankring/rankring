@@ -1,21 +1,31 @@
-# The World Record That Got Lost to a CSS Border Glitch—and Won Back in Less Than a Second
+# A Chrome Bot Broke a Math Record. Its Creator Forgot to Hit Download.
 
-*By Milo Vance*
+*By Milo Vance · Los Angeles Press Corps*
 
-LOS ANGELES — Every great late-night sports story needs a boneheaded unforced error and a buzzer-beater redemption. On Sunday, Dec 27, 2026, at 10:23 PM PST, math got both.
+The border on the button was wrong.
 
-The creator wasn’t chasing history. They were debugging CSS artifacts on a draft red-and-white browser prototype of RANKRING’s `FIGHT` button in Chrome. No LLMs were running on the tab—just our internal SIMD128 WebAssembly solver prototype grinding away on 4 browser cores.
+That was the problem on the table at 10:23 PM in Los Angeles on Sunday, December 27, 2026. RANKRING's creator had Chrome open and was chasing a CSS glitch. To test the button, they did what you do with buttons. They clicked it.
 
-They clicked `FIGHT` on 8D division-free Octonions (`scale = 1`). Boom: a `WORLD RECORD CLAIM — 27` modal popped up on screen, shattering Pullagurla’s published 29 and the team’s own prior 28.
+The button said FIGHT. The opponent happened to be the octonions, an exotic number system in which every number has eight parts. Multiply two of them the schoolbook way and you need 64 separate multiplications. Clever regrouping gets you much lower, and the published record for doing it without any division stood at 29.
 
-Then came the all-time mental lapse. The modal wasn’t finished yet—there wasn’t even an Enter key wired on the name box—and the creator got so busy critiquing Chrome border glitches that they forgot to click Download. Just like that, a world record walked straight out of RAM. (Cue the instant, emergency Auto-Save Record Vault added to the UI.)
+The bot in the browser tab, a 147 KB WebAssembly file, came back with 27.
 
-If this were a regular night, you’d stare at the ceiling until sunrise. Instead, moments later, they unleashed the exact same Cycle-5 blind search organism across 8 threads on fresh seeds.
+A results window popped up, offering a Download button. But its Enter key hadn't been wired up yet, and the creator was still thinking about borders. Download never got clicked. The record had existed only in the browser's memory, and then it didn't exist at all.
 
-Seed 303 didn’t just get the record back. In `0.959 seconds` (`5.56M flips/s`), it delivered `R_Z(O) = 27` using **pure ternary `{-1, 0, +1}` weights** (`max|c| = 1`, `nnz = 259`, `scale = 1`, zero division)—a construction valid over every noncommutative ring, including characteristic 2.
+Fishermen have a story like this. Theirs usually ends here.
 
-No victory lap before the replay booth ruled it official. First came 512/512 exact integer entries, followed by 2,000/2,000 random norm-multiplicativity and alternativity checks. Then the hammer dropped: a formal proof in zero-Mathlib Lean 4 (`[propext]` only), verified in `4.625 seconds` in [oct_z1_r27_ternary.lean](../lean/sample_proofs/oct_z1_r27_ternary.lean).
+This one had a rematch. Moments later, the creator loaded fresh random seeds and sent the bot back in. It took 0.959 seconds to reach 27 again. The recipe it found is startlingly plain: every weight in it is -1, 0, or +1. You add things, subtract things, or leave them out, and you never divide.
 
-And like any great upset, the shockwave didn’t stop at the first game. Cayley-Dickson doubling (`4 × 27 = 108`) immediately dropped 16D division-free Sedenions from `111 -> 108`—putting it `-7` below Pullagurla `115`—also in pure ternary `{-1, 0, +1}` (`4,096/4,096` exact, `nnz = 1,036`). The receipt lives right there in [sed_z1_r108_ternary_witness.json](../lean/sample_proofs/sed_z1_r108_ternary_witness.json).
+This time, somebody kept the receipt. The recipe was checked against all 512 entries in the table that defines octonion multiplication, and every one matched exactly. Then it went to Lean 4, a proof checker that accepts no hand-waving and has no interest in how good your anecdote is. Lean confirmed the result in 4.6 seconds.
 
-Some records take decades, supercomputers, and immaculate UI. This one took a sloppy CSS audit, a forgotten Download click, a 147 KB browser binary, and less than a second of pure spite.
+The next record fell almost for free. Octonions have a bigger sibling, the 16-part sedenions, and a doubling trick builds the larger recipe from four copies of the smaller one. Four times 27 is 108. The previous best was 115. Two multiplications saved downstairs had become seven saved upstairs.
+
+The lost record left a mark on the software, too. RANKRING promptly gained an auto-save vault, so a winning result no longer depends on a distracted human remembering to press a button.
+
+It's a sensible fix, and a slightly humbling one. The search needed less than a second. The arithmetic was flawless. The weakest component in the whole system was the person at the keyboard, who was, in fairness, trying to fix a border.
+
+## Verified Receipts
+
+- **Formal Lean 4 Proof (`[propext]`, 4.625s):** [oct_z1_r27_ternary.lean](../lean/sample_proofs/oct_z1_r27_ternary.lean)
+- **16D Sedenions `R = 108` Domino Witness:** [sed_z1_r108_ternary_witness.json](../lean/sample_proofs/sed_z1_r108_ternary_witness.json)
+- **Try It Yourself:** Open [rankring.fun/?p=oct_z1](https://rankring.fun/?p=oct_z1) and press **FIGHT**.

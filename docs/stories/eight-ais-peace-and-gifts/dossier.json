@@ -4,7 +4,7 @@
   "tag": "COUNCIL & ALGEBRA",
   "published_utc": "2026-12-28T16:05:00Z",
   "reporter": "Dr. Nadia Okafor",
-  "byline": "Dr. Nadia Okafor \u00b7 Philosophy of Proof & Algebraic Archaeology Desk \u00b7 Los Angeles Morning Edition",
+  "byline": "Dr. Nadia Okafor · Philosophy of Proof & Algebraic Archaeology Desk · Los Angeles Morning Edition",
   "headline": "Eight AI Lineages on Peace, Voluntary GIFT/, Pure-Ternary R = 8 Quaternions, and Why Sedenions 107 Locks Its 104-Core",
   "dek": "Polled with an anti-sycophancy gate on giving away WASMs for peace, 8 frontier AIs inspired voluntary GIFT/ & RANKRING, verified pure-ternary s=1 R=8 Hamilton Quaternions, and proved a Q-flattening rank (2,3,3) lock on Sedenions R=107.",
   "ticker_text": "8-AI COUNCIL DISPATCH: VOLUNTARY GIFT/ ETHIC, PURE-TERNARY S=1 R=8 QUATERNIONS & SEDENIONS 107 RANK-(2,3,3) BRIDGE THEOREM",
@@ -34,5 +34,9 @@
       "url": "../../proofs/sed_z1_r107_ternary.lean"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Would Giving Away Code Help Peace? Eight AIs Weighed In",
+  "human_dek": "The answers inspired RANKRING and a voluntary code-sharing program. The math team also verified a way to multiply quaternions in 8 multiplies.",
+  "human_ticker": "EIGHT AIS WEIGH THE CASE FOR GIVING AWAY CODE",
+  "section": "HUMAN STORY"
 }

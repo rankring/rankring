@@ -4,8 +4,8 @@
   "tag": "SCIENCE",
   "published_utc": "2026-12-28T10:45:00Z",
   "reporter": "Dr. Nadia Okafor",
-  "byline": "Dr. Nadia Okafor \u00b7 Science & Mathematical Craft Desk \u00b7 Los Angeles",
-  "headline": "A Failed Program Can Still Hold Every Answer\u2014And Why 3 Extra Rows Eliminate 96% of Impossible 16D Universes",
+  "byline": "Dr. Nadia Okafor · Science & Mathematical Craft Desk · Los Angeles",
+  "headline": "A Failed Program Can Still Hold Every Answer—And Why 3 Extra Rows Eliminate 96% of Impossible 16D Universes",
   "dek": "Attainable error E_min lifted exact transfer 30 -> 108/160, d=R+3 F_3 cokernels beat Full Gauss 27W/0L with 0 false exclusions, and we publish three favorite hypotheses we empirically killed tonight.",
   "ticker_text": "3 EXTRA ROWS KILL 96% OF IMPOSSIBLE 16D UNIVERSES",
   "target_id": "sed_z1",
@@ -34,5 +34,9 @@
       "url": "../../records/"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Three Extra Rows Weed Out 96% of Impossible 16D Math Candidates",
+  "human_dek": "The new test beat Gaussian elimination 27 to 0 without rejecting a valid case. A better error measure raised exact transfers from 30 to 108 of 160.",
+  "human_ticker": "THREE EXTRA ROWS RULE OUT 96% OF IMPOSSIBLE CASES",
+  "section": "SILICON & PROOF"
 }

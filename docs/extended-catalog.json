@@ -1,0 +1,454 @@
+{
+  "schema": "rankring-extended-catalog/v1",
+  "license_proofs": "CC0-1.0",
+  "license_code": "Apache-2.0",
+  "crypto": "strictly-none",
+  "updated_utc": "2026-12-28T18:50:00Z",
+  "note": "Systematic Dual & Higher-Order Taylor-Jet Tensor-Product Algebras verified under the identical BigInt contraction + standalone zero-Mathlib Lean 4.35.0 [propext] referee, separated from the 34-record flagship Proof Wall per the 10/10 AI Architectural Review Panel ruling.",
+  "records": [
+    {
+      "catalog_order": 1,
+      "id": "dual_x_dual_s2_r7",
+      "algebra": "4D Bi-Dual Ring Z[e1,e2]/(e1^2, e2^2)",
+      "headline": "Single-shift 7-mul second-order mixed partial forward-mode AD ring (breaks 3x3=9; s=1 floor is 8)",
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_kronecker_bound": 9,
+      "record_rank": 7,
+      "delta": -2,
+      "max_abs_coeff": 2,
+      "nnz": 48,
+      "proof_file": "proofs/dual_x_dual_s2_r7.lean",
+      "witness_file": "proofs/dual_x_dual_s2_r7_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 1.78,
+        "theorem": "RankRing.DualxDualS2R7.DualxDualS2R7_exact_ncring",
+        "proof_sha256": "25c1891d200c935b59ffd913e2802fa207e0bd532030c6d1a41491880a08f1ab"
+      },
+      "proof_sha256": "25c1891d200c935b59ffd913e2802fa207e0bd532030c6d1a41491880a08f1ab",
+      "witness_sha256": "d6cef9a00e1ff916398e7cecc308e1029e8d47e771ba851dc473fcceb9cf3ca9",
+      "proof_url": "https://rankring.org/proofs/dual_x_dual_s2_r7.lean",
+      "witness_url": "https://rankring.org/proofs/dual_x_dual_s2_r7_witness.json"
+    },
+    {
+      "catalog_order": 2,
+      "id": "complex_x_dual_s2_r8",
+      "algebra": "4D Dual Complex Ring C[eps]/(eps^2)",
+      "headline": "Single-shift 8-mul complex + first-derivative forward-mode AD product (breaks 3x3=9)",
+      "dims": [
+        4,
+        4,
+        4
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_kronecker_bound": 9,
+      "record_rank": 8,
+      "delta": -1,
+      "max_abs_coeff": 4,
+      "nnz": 56,
+      "proof_file": "proofs/complex_x_dual_s2_r8.lean",
+      "witness_file": "proofs/complex_x_dual_s2_r8_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 2.0,
+        "theorem": "RankRing.ComplexxDualS2R8.ComplexxDualS2R8_exact_ncring",
+        "proof_sha256": "8d9ee64fa94d10c73537692f86b6e7682cf649091579da0abedca32865043f6a"
+      },
+      "proof_sha256": "8d9ee64fa94d10c73537692f86b6e7682cf649091579da0abedca32865043f6a",
+      "witness_sha256": "b868329ae9add01c3c3994cf0aaa6c9f136583564d8ae41a8f088505ece03f4f",
+      "proof_url": "https://rankring.org/proofs/complex_x_dual_s2_r8.lean",
+      "witness_url": "https://rankring.org/proofs/complex_x_dual_s2_r8_witness.json"
+    },
+    {
+      "catalog_order": 3,
+      "id": "sym2_x_dual_z1_r13",
+      "algebra": "6D Dual 2x2 Symmetric Jordan Sym_2 (x) Dual",
+      "headline": "Division-free pure-ternary 13-mul tangent 2x2 symmetric Jordan product (breaks 5x3=15)",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 15,
+      "record_rank": 13,
+      "delta": -2,
+      "max_abs_coeff": 1,
+      "nnz": 96,
+      "proof_file": "proofs/sym2_x_dual_z1_r13.lean",
+      "witness_file": "proofs/sym2_x_dual_z1_r13_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 2.26,
+        "theorem": "RankRing.Sym2xDualZ1R13.Sym2xDualZ1R13_exact_ncring",
+        "proof_sha256": "c365aec0f34d7b1188cba9b894e8e25acf72280f34d4654f008d0e05e34d11c7"
+      },
+      "proof_sha256": "c365aec0f34d7b1188cba9b894e8e25acf72280f34d4654f008d0e05e34d11c7",
+      "witness_sha256": "f77d1b28184c8ff7f821c62036ae9d108808d2eca6fe50e79a0702fb9eeb964e",
+      "proof_url": "https://rankring.org/proofs/sym2_x_dual_z1_r13.lean",
+      "witness_url": "https://rankring.org/proofs/sym2_x_dual_z1_r13_witness.json"
+    },
+    {
+      "catalog_order": 4,
+      "id": "poly3_x_dual_s2_r13",
+      "algebra": "6D Dual Quadratic Polynomial Poly_3 (x) Dual",
+      "headline": "Single-shift 13-mul quadratic polynomial product with first-order tangent propagation",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_kronecker_bound": 18,
+      "record_rank": 13,
+      "delta": -5,
+      "max_abs_coeff": 2,
+      "nnz": 93,
+      "proof_file": "proofs/poly3_x_dual_s2_r13.lean",
+      "witness_file": "proofs/poly3_x_dual_s2_r13_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 2.22,
+        "theorem": "RankRing.Poly3xDualS2R13.Poly3xDualS2R13_exact_ncring",
+        "proof_sha256": "0b488f9b9a7a8d5524b1844dea36ed887362007f5a16d016c5752fa15f0a1b13"
+      },
+      "proof_sha256": "0b488f9b9a7a8d5524b1844dea36ed887362007f5a16d016c5752fa15f0a1b13",
+      "witness_sha256": "db71e1fad2df2a7166037d5f2e3410bfe46f70b0904de1c7afb67e60b15832d0",
+      "proof_url": "https://rankring.org/proofs/poly3_x_dual_s2_r13.lean",
+      "witness_url": "https://rankring.org/proofs/poly3_x_dual_s2_r13_witness.json"
+    },
+    {
+      "catalog_order": 5,
+      "id": "poly3_x_dual_z1_r14",
+      "algebra": "6D Dual Quadratic Polynomial Poly_3 (x) Dual",
+      "headline": "Division-free pure-ternary 14-mul quadratic polynomial + tangent product over all rings",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 18,
+      "record_rank": 14,
+      "delta": -4,
+      "max_abs_coeff": 1,
+      "nnz": 77,
+      "proof_file": "proofs/poly3_x_dual_z1_r14.lean",
+      "witness_file": "proofs/poly3_x_dual_z1_r14_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 2.54,
+        "theorem": "RankRing.Poly3xDualZ1R14.Poly3xDualZ1R14_exact_ncring",
+        "proof_sha256": "8457adfbbb6f7b01c762225b23802de4cd6589a239dc12ecf69343622894aaa6"
+      },
+      "proof_sha256": "8457adfbbb6f7b01c762225b23802de4cd6589a239dc12ecf69343622894aaa6",
+      "witness_sha256": "ae717ae52c22fa2a1424581324e86b43d67569f6d44b297fb7a6f877a62203ce",
+      "proof_url": "https://rankring.org/proofs/poly3_x_dual_z1_r14.lean",
+      "witness_url": "https://rankring.org/proofs/poly3_x_dual_z1_r14_witness.json"
+    },
+    {
+      "catalog_order": 6,
+      "id": "m2_x_dual_z1_r20",
+      "algebra": "8D Dual 2x2 Matrices M_2(Z[eps]/(eps^2))",
+      "headline": "Division-free pure-ternary 20-mul 2x2 matrix + forward-mode AD Jacobian product (breaks 7x3=21)",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 21,
+      "record_rank": 20,
+      "delta": -1,
+      "max_abs_coeff": 1,
+      "nnz": 164,
+      "proof_file": "proofs/m2_x_dual_z1_r20.lean",
+      "witness_file": "proofs/m2_x_dual_z1_r20_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 3.28,
+        "theorem": "RankRing.M2xDualZ1R20.M2xDualZ1R20_exact_ncring",
+        "proof_sha256": "6f099b9d6ade9c8ec7d9682d512f6121d4f0bffbd6d3ce9524fb2e28d2b0a477"
+      },
+      "proof_sha256": "6f099b9d6ade9c8ec7d9682d512f6121d4f0bffbd6d3ce9524fb2e28d2b0a477",
+      "witness_sha256": "30d6eed538b10658fc4eea1735ecec5dd0f755558314efb5cc8a43dc91b44bf3",
+      "proof_url": "https://rankring.org/proofs/m2_x_dual_z1_r20.lean",
+      "witness_url": "https://rankring.org/proofs/m2_x_dual_z1_r20_witness.json"
+    },
+    {
+      "catalog_order": 7,
+      "id": "m2x3_x_dual_z1_r30",
+      "algebra": "Dual Rectangular Matrix Mul <2,2,3> (x) Dual",
+      "headline": "Division-free 30-mul rectangular <2,2,3> matrix + tangent product (breaks 11x3=33)",
+      "dims": [
+        8,
+        12,
+        12
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 33,
+      "record_rank": 30,
+      "delta": -3,
+      "max_abs_coeff": 13,
+      "nnz": 397,
+      "proof_file": "proofs/m2x3_x_dual_z1_r30.lean",
+      "witness_file": "proofs/m2x3_x_dual_z1_r30_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 6.12,
+        "theorem": "RankRing.M2x3xDualZ1R30.M2x3xDualZ1R30_exact_ncring",
+        "proof_sha256": "9f6c5a363628888e839ad0ed75a110558bf2114656f5c4efb43e43db1700568b"
+      },
+      "proof_sha256": "9f6c5a363628888e839ad0ed75a110558bf2114656f5c4efb43e43db1700568b",
+      "witness_sha256": "7cd025e3502e3e1b34e4aaed6ab09b7453fbceee8e192c1ca0822b8296000c2f",
+      "proof_url": "https://rankring.org/proofs/m2x3_x_dual_z1_r30.lean",
+      "witness_url": "https://rankring.org/proofs/m2x3_x_dual_z1_r30_witness.json"
+    },
+    {
+      "catalog_order": 8,
+      "id": "m2_x_dual3_z1_r34",
+      "algebra": "12D 2nd-Order Jet 2x2 Matrices M_2(Z[eps]/(eps^3))",
+      "headline": "Division-free 34-mul 2nd-order Taylor jet 2x2 matrix product (breaks 7x5=35)",
+      "dims": [
+        12,
+        12,
+        12
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 35,
+      "record_rank": 34,
+      "delta": -1,
+      "max_abs_coeff": 4,
+      "nnz": 445,
+      "proof_file": "proofs/m2_x_dual3_z1_r34.lean",
+      "witness_file": "proofs/m2_x_dual3_z1_r34_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 7.84,
+        "theorem": "RankRing.M2xDual3Z1R34.M2xDual3Z1R34_exact_ncring",
+        "proof_sha256": "1b35cac55c4d9e23ef500d5d6ee77bff89d86f369abe565838b11a7ea2efc306"
+      },
+      "proof_sha256": "1b35cac55c4d9e23ef500d5d6ee77bff89d86f369abe565838b11a7ea2efc306",
+      "witness_sha256": "9c12fd247624b5f4205744e1a8c89c346953c8243b656ccee62a46e767fd3c20",
+      "proof_url": "https://rankring.org/proofs/m2_x_dual3_z1_r34.lean",
+      "witness_url": "https://rankring.org/proofs/m2_x_dual3_z1_r34_witness.json"
+    },
+    {
+      "catalog_order": 9,
+      "id": "m2x2x4_x_dual_z1_r40",
+      "algebra": "Dual Rectangular Matrix Mul <2,2,4> (x) Dual",
+      "headline": "Division-free pure-ternary 40-mul <2,2,4> matrix + tangent product (breaks 14x3=42)",
+      "dims": [
+        8,
+        16,
+        16
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 42,
+      "record_rank": 40,
+      "delta": -2,
+      "max_abs_coeff": 1,
+      "nnz": 328,
+      "proof_file": "proofs/m2x2x4_x_dual_z1_r40.lean",
+      "witness_file": "proofs/m2x2x4_x_dual_z1_r40_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 5.67,
+        "theorem": "RankRing.M2x2x4xDualZ1R40.M2x2x4xDualZ1R40_exact_ncring",
+        "proof_sha256": "72cb2ddd8bcefc5941ee5794ea14bd500dc2c3bc08dfbfac9783c53e3c43b1de"
+      },
+      "proof_sha256": "72cb2ddd8bcefc5941ee5794ea14bd500dc2c3bc08dfbfac9783c53e3c43b1de",
+      "witness_sha256": "d156498a8320dd18a1c3d02c2e4ae3fb77135b4de04fd3d666576f4fd86847e7",
+      "proof_url": "https://rankring.org/proofs/m2x2x4_x_dual_z1_r40.lean",
+      "witness_url": "https://rankring.org/proofs/m2x2x4_x_dual_z1_r40_witness.json"
+    },
+    {
+      "catalog_order": 10,
+      "id": "m2_x_dual4_s6_r48",
+      "algebra": "16D 3rd-Order Jet 2x2 Matrices M_2(Z[eps]/(eps^4))",
+      "headline": "Scale-6 rational 48-mul 3rd-order Taylor jet 2x2 matrix product (breaks 7x7=49)",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 6,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/6]",
+      "prior_kronecker_bound": 49,
+      "record_rank": 48,
+      "delta": -1,
+      "max_abs_coeff": 12,
+      "nnz": 601,
+      "proof_file": "proofs/m2_x_dual4_s6_r48.lean",
+      "witness_file": "proofs/m2_x_dual4_s6_r48_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 10.48,
+        "theorem": "RankRing.M2xDual4S6R48.M2xDual4S6R48_exact_ncring",
+        "proof_sha256": "ce7f23548a752a2ca36e7319023d27d314c9d74126a916179d8c816187be35d4"
+      },
+      "proof_sha256": "ce7f23548a752a2ca36e7319023d27d314c9d74126a916179d8c816187be35d4",
+      "witness_sha256": "85dfea3f64ea588d2d13ec021d9cc86619058ee05d90faca3c893551deef4d39",
+      "proof_url": "https://rankring.org/proofs/m2_x_dual4_s6_r48.lean",
+      "witness_url": "https://rankring.org/proofs/m2_x_dual4_s6_r48_witness.json"
+    },
+    {
+      "catalog_order": 11,
+      "id": "m2_x_dual4_z1_r55",
+      "algebra": "16D 3rd-Order Jet 2x2 Matrices M_2(Z[eps]/(eps^4))",
+      "headline": "Division-free pure-ternary 55-mul 3rd-order Taylor jet 2x2 matrix product (breaks 7x8=56)",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_kronecker_bound": 56,
+      "record_rank": 55,
+      "delta": -1,
+      "max_abs_coeff": 1,
+      "nnz": 498,
+      "proof_file": "proofs/m2_x_dual4_z1_r55.lean",
+      "witness_file": "proofs/m2_x_dual4_z1_r55_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 7.99,
+        "theorem": "RankRing.M2xDual4Z1R55.M2xDual4Z1R55_exact_ncring",
+        "proof_sha256": "82ff8c344496561033dad083f4122b9a49ff944ea8a0508db1d2d563ed4eb2d3"
+      },
+      "proof_sha256": "82ff8c344496561033dad083f4122b9a49ff944ea8a0508db1d2d563ed4eb2d3",
+      "witness_sha256": "c3e6ef2b1a049c787de7eef17c934fd32e812795028b00a209815f8f73841f54",
+      "proof_url": "https://rankring.org/proofs/m2_x_dual4_z1_r55.lean",
+      "witness_url": "https://rankring.org/proofs/m2_x_dual4_z1_r55_witness.json"
+    },
+    {
+      "catalog_order": 12,
+      "id": "cl30_x_dual_s4_r56",
+      "algebra": "16D Dual-Pauli Algebra Cl(3,0) (x) Dual",
+      "headline": "Two-shift dyadic 56-mul 3D Clifford-Pauli + forward-mode tangent algebra (breaks 21x3=63)",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 4,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_kronecker_bound": 63,
+      "record_rank": 56,
+      "delta": -7,
+      "max_abs_coeff": 32,
+      "nnz": 1176,
+      "proof_file": "proofs/cl30_x_dual_s4_r56.lean",
+      "witness_file": "proofs/cl30_x_dual_s4_r56_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 16.43,
+        "theorem": "RankRing.Cl30xDualS4R56.Cl30xDualS4R56_exact_ncring",
+        "proof_sha256": "6378005b43e8058aca48767cbaf5af0ba8d92b8ded981ec4851e243f1286f31c"
+      },
+      "proof_sha256": "6378005b43e8058aca48767cbaf5af0ba8d92b8ded981ec4851e243f1286f31c",
+      "witness_sha256": "3ea9e436a9082558bdd54a62d6fb35a9fe10bd9dc6642bb4672471a886e7bc1d",
+      "proof_url": "https://rankring.org/proofs/cl30_x_dual_s4_r56.lean",
+      "witness_url": "https://rankring.org/proofs/cl30_x_dual_s4_r56_witness.json"
+    }
+  ]
+}

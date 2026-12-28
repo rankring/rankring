@@ -56,6 +56,23 @@ def main() -> None:
             elif r.get("witness_sha256") != sha256_file(wp):
                 errs.append(f"Record {r['id']}: witness_sha256 mismatch")
 
+
+    # 1b. Extended Dual/Jet Catalog consistency + ring_validity derivation check
+    src_ext = json.loads((ROOT / "data" / "extended_catalog.json").read_text(encoding="utf-8"))
+    pub_ext = json.loads((DOCS / "extended-catalog.json").read_text(encoding="utf-8"))
+    if len(src_ext["records"]) != len(pub_ext["records"]):
+        errs.append("Extended catalog count drift between data/extended_catalog.json and docs/extended-catalog.json")
+    for r in pub_ext["records"]:
+        valid, track, ring = derive_ring_validity(int(r["scale"]))
+        if not valid or r["track"] != track or r["ring_validity"] != ring:
+            errs.append(f"Extended record {r['id']}: scale={r['scale']} contradicts track={r['track']}/ring={r['ring_validity']}")
+        for fk, hk in (("proof_file", "proof_sha256"), ("witness_file", "witness_sha256")):
+            fp = DOCS / r[fk]
+            if not fp.exists():
+                errs.append(f"Extended record {r['id']}: missing {r[fk]}")
+            elif r.get(hk) != sha256_file(fp):
+                errs.append(f"Extended record {r['id']}: {hk} mismatch")
+
     # 2. Target bundle vs per-target index vs agent card consistency (including sym3_z1 & conv32_z1!)
     t_bundle = {t["id"]: t for t in json.loads((DOCS / "targets.json").read_text(encoding="utf-8"))["targets"]}
     t_index = {t["id"]: t for t in json.loads((DOCS / "targets" / "index.json").read_text(encoding="utf-8"))["targets"]}

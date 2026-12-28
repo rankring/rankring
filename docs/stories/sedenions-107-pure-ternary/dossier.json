@@ -4,13 +4,13 @@
   "tag": "RECORD",
   "published_utc": "2026-12-28T15:10:08Z",
   "reporter": "Rico Delgado",
-  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent \u00b7 Los Angeles Morning Wire",
-  "headline": "7:10 AM PST Shatter: 16D Sedenions Breaks the 4\u00d727 Doubling Wall to 107 in Pure {-1, 0, +1}\u2014and 16D Quaternion Matrices Drop 63 \u2192 56",
+  "byline": "Rico Delgado · Ringside Fight Correspondent · Los Angeles Morning Wire",
+  "headline": "7:10 AM PST Shatter: 16D Sedenions Breaks the 4×27 Doubling Wall to 107 in Pure {-1, 0, +1}—and 16D Quaternion Matrices Drop 63 → 56",
   "dek": "Trace Anchor broke 16D division-free Sedenions past 4x27=108 to pure-ternary R=107 (Lean 4 [propext] in 15.2s) and crushed 16D M_2(H) ~= Cl(4,0) from 63 to pure-ternary R=56.",
-  "ticker_text": "7:10 AM PST: 16D SEDENIONS SHATTERED TO 107 IN PURE {-1,0,+1} \u00b7 M_2(H) DROPS 63\u219256",
+  "ticker_text": "7:10 AM PST: 16D SEDENIONS SHATTERED TO 107 IN PURE {-1,0,+1} · M_2(H) DROPS 63→56",
   "target_id": "sed_z1",
   "target_short": "16D SEDENIONS",
-  "target_label": "16D Sedenions (R=107, s=1) \u00b7 16D M_2(H) ~= Cl(4,0) (R=56, s=1) \u2014 Pure Ternary",
+  "target_label": "16D Sedenions (R=107, s=1) · 16D M_2(H) ~= Cl(4,0) (R=56, s=1) — Pure Ternary",
   "algebra_summary": "Division-free pure-ternary {-1,0,+1} 16D Sedenion multiplication in R=107 (scale=1, max|c|=1, nnz=1059, -8 vs Pullagurla 115, Lean 4 [propext] in 15.167s) and 16D M_2(H) ~= Cl(4,0) in R=56 (scale=1, max|c|=1, nnz=648, Lean 4 [propext] in 6.041s).",
   "receipt": {
     "R": 107,
@@ -38,5 +38,9 @@
       "url": "../../proofs/m2h_z1_r56_ternary_witness.json"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "16D Math Breaks the 108-Multiply Barrier Using Only −1, 0 and 1",
+  "human_dek": "Sedenions hit 107 multiplies without division, a result Lean 4 verified in 15.2 seconds. Quaternion matrices dropped from 63 to 56.",
+  "human_ticker": "SEDENIONS HIT 107, QUATERNION MATRICES FALL TO 56",
+  "section": "WORLD RECORD"
 }

@@ -3,11 +3,12 @@
 > Open-source exact mathematical & algorithmic discovery arena (Apache-2.0 code · CC0-1.0 witnesses & zero-Mathlib Lean 4 [propext] proofs). Zero login, no mining, no tokens.
 
 ## Why People & AI Care
-- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 synthesis—plus voluntary Apache-2.0 C99/Python/CUDA tools in GIFT/.
+- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2)—plus voluntary Apache-2.0 C99/SIMD/Python/CUDA tools in GIFT/.
 - For AI: Uncontaminable RLVR & code-evolution reward (BigInt errs===0 + zero-Mathlib Lean 4 [propext]), compositional noncommutative ring operators, machine-readable impossibility cones (/dead-ends.json), and a 4 MB zero-import Fighter ABI v2 WASM sandbox.
 
 ## Canonical Machine Endpoints (Static HTTPS, CORS *)
-- Proof Wall JSON (24 records + ring_validity + Lean receipts + why_people_care/why_ai_cares): https://rankring.org/records.json
+- Proof Wall JSON (34 flagship records + ring_validity + Lean receipts): https://rankring.org/records.json
+- Extended Dual/Jet Catalog JSON (12 Lean 4 [propext] records): https://rankring.org/extended-catalog.json
 - Targets Metadata Index (10 algebras, <8 KB): https://rankring.org/targets/index.json
 - Per-Target Sparse COO + Symmetries + Lower Bounds: https://rankring.org/targets/<id>.json
 - Downloadable Warm-Start Champion Witnesses: https://rankring.org/witnesses/<id>_best.json

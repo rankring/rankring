@@ -3,7 +3,7 @@
   "license_proofs": "CC0-1.0",
   "license_code": "Apache-2.0",
   "crypto": "strictly-none",
-  "updated_utc": "2026-12-28T16:45:00Z",
+  "updated_utc": "2026-12-28T18:50:00Z",
   "verification_equation": "sum_{r=0}^{R-1} U[r*d0+i] * V[r*d1+j] * W[r*d2+k] == scale * T[(k*d0+i)*d1+j]",
   "records": [
     {
@@ -50,10 +50,10 @@
     },
     {
       "rank_order": 2,
-      "id": "sed_s2_r103",
-      "target_id": "sed_z1",
+      "id": "sed_s2_r101",
+      "target_id": null,
       "algebra": "16D Sedenions (S)",
-      "headline": "Broke the 4 x 26 = 104 Cayley-Dickson doubling wall over Z[1/2]",
+      "headline": "Single-shift dyadic Sedenion multiplication in 101 products (-14 vs Pullagurla 115; superseded R=103 preserved)",
       "dims": [
         16,
         16,
@@ -62,14 +62,15 @@
       "scale": 2,
       "track": "R_Q_algebraic",
       "ring_validity": "Z[1/2]",
-      "prior_best": 104,
-      "record_rank": 103,
-      "delta": -1,
-      "max_abs_coeff": 3,
-      "nnz": 1163,
-      "open_target": 102,
-      "proof_file": "proofs/sed_s2_r103.lean",
-      "witness_file": "proofs/sed_s2_r103_witness.json",
+      "prior_best": 115,
+      "record_rank": 101,
+      "delta": -14,
+      "max_abs_coeff": 2,
+      "nnz": 987,
+      "open_target": 100,
+      "proof_file": "proofs/sed_s2_r101.lean",
+      "witness_file": "proofs/sed_s2_r101_witness.json",
+      "superseded_proof_file": "proofs/sed_s2_r103.lean",
       "lean_receipt": {
         "certified": true,
         "axioms": [
@@ -78,17 +79,17 @@
         "zero_mathlib": true,
         "max_rec_depth": 512,
         "toolchain": "leanprover/lean4:v4.35.0",
-        "wall_clock_sec": 20.48,
-        "theorem": "RankRing.SedS2R103.SedS2R103_exact_ncring"
+        "wall_clock_sec": 20.22,
+        "theorem": "RankRing.SedS2R101.SedS2R101_exact_ncring"
       },
       "novelty": {
-        "prior_source": "Doubling 4 x 26 = 104; Pullagurla 115",
-        "scope": "Algebraic dyadic Z[1/2] (s=2, requires 2 invertible)",
+        "prior_source": "Pullagurla (115 muls); recursive 4x26=104; prior RANKRING 103",
+        "scope": "Single-shift dyadic Z[1/2] (s=2, max|c|=2), zero odd divisions",
         "status": "best-known-to-us"
       },
-      "story_slug": "three-extra-rows",
-      "why_people_care": "Fastest known 16D Cayley-Dickson product when a single >>1 bit-shift is available (-59.8% vs 256), beating 4x26=104 recursive doubling with zero odd prime divisions.",
-      "why_ai_cares": "Tests multi-track Pareto synthesis (s=1 vs s=2): discovering cross-quadrant dyadic cancellations that recursive 8D sub-solvers provably cannot express."
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Fastest known 16D hypercomplex product when one >>1 bit-shift is available (-60.5% vs 256 schoolbook, max|c|=2, zero odd prime divisions).",
+      "why_ai_cares": "Pushes 3 products below the 4x26=104 dyadic octonion doubling wall via cross-quadrant cancellations."
     },
     {
       "rank_order": 3,
@@ -176,10 +177,10 @@
     },
     {
       "rank_order": 5,
-      "id": "cl41_32d_s2_r168",
+      "id": "cl41_32d_s2_r162",
       "target_id": null,
       "algebra": "32D Conformal Geometric Algebra Cl(4,1)",
-      "headline": "Single-shift dyadic Z[1/2] (-83.6% vs 1,024 schoolbook; bridges s=1 R=192 & s=4 R=147)",
+      "headline": "Single-shift (>>1) 32D Conformal Geometric Algebra in 162 products (-84.2% vs 1,024 schoolbook; superseded R=168 preserved)",
       "dims": [
         32,
         32,
@@ -189,13 +190,14 @@
       "track": "R_Q_algebraic",
       "ring_validity": "Z[1/2]",
       "prior_best": 1024,
-      "record_rank": 168,
-      "delta": -856,
-      "max_abs_coeff": 4,
-      "nnz": 4338,
-      "open_target": 167,
-      "proof_file": "proofs/cl41_32d_s2_r168.lean",
-      "witness_file": "proofs/cl41_32d_s2_r168_witness.json",
+      "record_rank": 162,
+      "delta": -862,
+      "max_abs_coeff": 3,
+      "nnz": 4365,
+      "open_target": 160,
+      "proof_file": "proofs/cl41_32d_s2_r162.lean",
+      "witness_file": "proofs/cl41_32d_s2_r162_witness.json",
+      "superseded_proof_file": "proofs/cl41_32d_s2_r168.lean",
       "lean_receipt": {
         "certified": true,
         "axioms": [
@@ -204,17 +206,17 @@
         "zero_mathlib": true,
         "max_rec_depth": 2048,
         "toolchain": "leanprover/lean4:v4.35.0",
-        "wall_clock_sec": 190.2,
-        "theorem": "RankRing.Cl41CgaS2R168.Cl41CgaS2R168_exact_ncring"
+        "wall_clock_sec": 220.62,
+        "theorem": "RankRing.Cl41CgaS2R162.Cl41CgaS2R162_exact_ncring"
       },
       "novelty": {
-        "prior_source": "Schoolbook 1,024; single-bit shift (s=2) Pareto rung between R=192 (s=1) and R=147 (s=4)",
-        "scope": "Algebraic dyadic Z[1/2] (s=2, single >>1 shift)",
+        "prior_source": "1,024-mul Cayley table; prior RANKRING s=2 R=168",
+        "scope": "Single-shift dyadic Z[1/2] (s=2, max|c|=3), 32,768/32,768 exact",
         "status": "best-known-to-us"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0",
-      "why_people_care": "Single-shift (>>1) 32D Cl(4,1) kernel saving 24 multiplications beyond s=1 (168 vs 192, -83.6% vs 1,024) while preserving 1 extra bit of fixed-point headroom over s=4.",
-      "why_ai_cares": "Evaluates precision-budgeted synthesis\u2014constructing the exact s=2 Pareto bridge between s=1 (192) and s=4 (147) under strict Z[1/2] ring-validity rules."
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Saves 30 multiplications beyond s=1 (192->162) using just one >>1 shift while keeping an extra bit of fixed-point headroom over s=4 (147).",
+      "why_ai_cares": "Sharpens the 32,768-entry Cl(4,1) Pareto staircase (192 @ s=1 -> 162 @ s=2 -> 147 @ s=4) under strict Z[1/2] integrality."
     },
     {
       "rank_order": 6,
@@ -1013,10 +1015,430 @@
       "story_slug": "sym3-12-strike",
       "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary {-1,0,+1} 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
       "why_ai_cares": "Fast zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): confirms in <1s that a new Fighter ABI v2 organism finds true optimality."
+    },
+    {
+      "rank_order": 25,
+      "id": "phi7_q_r18",
+      "target_id": null,
+      "algebra": "7D Octonionic Cross Product (phi_7)",
+      "headline": "Exact rational 18-multiplication 7D vector cross product (-57.1% vs 42 schoolbook)",
+      "dims": [
+        7,
+        7,
+        7
+      ],
+      "scale": 367130400,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/367130400]",
+      "prior_best": 21,
+      "record_rank": 18,
+      "delta": -3,
+      "max_abs_coeff": 122376800,
+      "nnz": 255,
+      "open_target": 17,
+      "proof_file": "proofs/phi7_q_r18.lean",
+      "witness_file": "proofs/phi7_q_r18_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 9.5,
+        "theorem": "RankRing.Phi7QR18.Phi7QR18_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "Division-free R=21 (42 schoolbook)",
+        "scope": "Algebraic rational track (s = 367,130,400), 343/343 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Minimum known 18-mul 7D Fano cross product Im((0,x)(0,y)) for G_2 exceptional holonomy manifolds and 7D spinor mechanics.",
+      "why_ai_cares": "Demonstrates continuous rational-chart extraction from 120-digit homotopy into an exact >2^28 integer-cleared BigInt certificate."
+    },
+    {
+      "rank_order": 26,
+      "id": "phi7_z1_r21",
+      "target_id": null,
+      "algebra": "7D Octonionic Cross Product (phi_7)",
+      "headline": "Division-free exact integer 7D octonionic cross product in 21 multiplications",
+      "dims": [
+        7,
+        7,
+        7
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "prior_best": 42,
+      "record_rank": 21,
+      "delta": -21,
+      "max_abs_coeff": 2,
+      "nnz": 166,
+      "open_target": 20,
+      "proof_file": "proofs/phi7_z1_r21.lean",
+      "witness_file": "proofs/phi7_z1_r21_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 7.71,
+        "theorem": "RankRing.Phi7Z1S1R21.Phi7Z1S1R21_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "42 schoolbook products across 7 Fano triples",
+        "scope": "Exact division-free Z (s=1), valid over all unital rings incl. char 2",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Halves 7D cross-product multiplications (42 -> 21) with zero division, valid over integers, modular rings, and GF(2).",
+      "why_ai_cares": "Isolates the 3-product integrality gap between R_Q <= 18 and division-free R_Z <= 21 on G_2-invariant skew tensors."
+    },
+    {
+      "rank_order": 27,
+      "id": "circ8_s4_r14",
+      "target_id": null,
+      "algebra": "8D Circular Convolution Z[x]/(x^8 - 1)",
+      "headline": "Two-shift dyadic 8-point circular convolution matching the 14-mul cyclotomic Winograd floor (zero sqrt(2) floats!)",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 4,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 23,
+      "record_rank": 14,
+      "delta": -9,
+      "max_abs_coeff": 3,
+      "nnz": 214,
+      "open_target": null,
+      "proof_file": "proofs/circ8_s4_r14.lean",
+      "witness_file": "proofs/circ8_s4_r14_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 8.24,
+        "theorem": "RankRing.Circ8S4R14.Circ8S4R14_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "64 schoolbook; 23 s=1 integer; classical 14-mul Winograd uses irrational/rational CRT",
+        "scope": "Exact dyadic Z[1/2] (s=4, >>2 shift only, max|c|=3)",
+        "status": "optimal-rank-dyadic"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Exact 8-tap cyclic DSP/audio/crypto convolution in 14 muls (-78.1% vs 64) needing only >>2 shifts\u2014zero FFT twiddle rounding.",
+      "why_ai_cares": "Matches the 2n - k = 14 rational cyclotomic floor over x^8-1 = (x-1)(x+1)(x^2+1)(x^4+1) purely inside dyadic Z[1/2]."
+    },
+    {
+      "rank_order": 28,
+      "id": "circ8_s2_r17_ternary",
+      "target_id": null,
+      "algebra": "8D Circular Convolution Z[x]/(x^8 - 1)",
+      "headline": "Single-shift pure-ternary {-1, 0, +1} 8-point circular convolution in 17 multiplications",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 23,
+      "record_rank": 17,
+      "delta": -6,
+      "max_abs_coeff": 1,
+      "nnz": 218,
+      "open_target": 16,
+      "proof_file": "proofs/circ8_s2_r17_ternary.lean",
+      "witness_file": "proofs/circ8_s2_r17_ternary_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 3.8,
+        "theorem": "RankRing.Circ8S2R17Ternary.Circ8S2R17Ternary_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "64 schoolbook; 23 at scale 1",
+        "scope": "Single-shift dyadic Z[1/2] (s=2) with pure ternary factors max|c|=1",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Pure +-1 pre/post additions plus one >>1 shift (max|c|=1, 17 muls) for overflow-sensitive 8-lane SIMD & FPGA cyclic filters.",
+      "why_ai_cares": "Proves pure-ternary coefficient constraints (max|c|=1) cost only +3 multiplications over s=4 R=14."
+    },
+    {
+      "rank_order": 29,
+      "id": "conv32_s2_r18",
+      "target_id": null,
+      "algebra": "2D Convolution F(3x3, 2x2)",
+      "headline": "Single-shift (>>1) 2D Winograd convolution in 18 multiplications (bridging s=1 R=21 and s=4 R=16)",
+      "dims": [
+        16,
+        4,
+        9
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 20,
+      "record_rank": 18,
+      "delta": -2,
+      "max_abs_coeff": 2,
+      "nnz": 148,
+      "open_target": 17,
+      "proof_file": "proofs/conv32_s2_r18.lean",
+      "witness_file": "proofs/conv32_s2_r18_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 3.31,
+        "theorem": "RankRing.Conv32S2R18.Conv32S2R18_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "36 schoolbook; R=21 at s=1; prior s=2 R=20",
+        "scope": "Single-shift dyadic Z[1/2] (s=2, max|c|=2), 576/576 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Halves 3x3 CNN tile multiplications (36 -> 18) with only a 1-bit >>1 shift and max|c|=2 for tight int8/int16 accumulators.",
+      "why_ai_cares": "Completes the exact 3-step dyadic Pareto frontier on F(3x3,2x2): R=21 (s=1) -> R=18 (s=2) -> R=16 (s=4)."
+    },
+    {
+      "rank_order": 30,
+      "id": "cl301_s2_r56",
+      "target_id": null,
+      "algebra": "16D 3D Projective Geometric Algebra Cl(3,0,1)",
+      "headline": "Single-shift (>>1) 16D 3D PGA full multivector product in 56 multiplications (-70.8% vs 192 schoolbook)",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 64,
+      "record_rank": 56,
+      "delta": -8,
+      "max_abs_coeff": 2,
+      "nnz": 855,
+      "open_target": 55,
+      "proof_file": "proofs/cl301_s2_r56.lean",
+      "witness_file": "proofs/cl301_s2_r56_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 16.85,
+        "theorem": "RankRing.Cl301Pga3dS2R56.Cl301Pga3dS2R56_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "192 schoolbook; 64 = 8x8 at s=1",
+        "scope": "Single-shift dyadic Z[1/2] (s=2, max|c|=2), 4,096/4,096 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "Fast exact 3D Euclidean rigid-body motors, planes, lines, and points in 56 muls + one >>1 shift for robotics, physics engines, and CAD.",
+      "why_ai_cares": "Explained by our signed-permutation isomorphism Cl(3,0,1)(Z) ~= H(Z) (x) Cl(0,1,1)(Z): char-2 parity pins s=1 at 8x8=64 while s=2 unlocks 8x7=56."
+    },
+    {
+      "rank_order": 31,
+      "id": "cl201_s2_r20",
+      "target_id": null,
+      "algebra": "8D 2D Projective Geometric Algebra Cl(2,0,1)",
+      "headline": "Single-shift (>>1) 8D 2D PGA multivector product in 20 multiplications (-58.3% vs 48 schoolbook)",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 21,
+      "record_rank": 20,
+      "delta": -1,
+      "max_abs_coeff": 2,
+      "nnz": 247,
+      "open_target": 19,
+      "proof_file": "proofs/cl201_s2_r20.lean",
+      "witness_file": "proofs/cl201_s2_r20_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 4.11,
+        "theorem": "RankRing.Cl201Pga2dS2R20.Cl201Pga2dS2R20_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "48 schoolbook; 3x7 = 21 Kronecker bound",
+        "scope": "Single-shift dyadic Z[1/2] (s=2, max|c|=2), 512/512 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "20-mul exact 2D planar rigid-body kinematics, line-join/meet geometry, and 2D robotics motor composition.",
+      "why_ai_cares": "Breaks the 7 x 3 = 21 Kronecker product of Cl(2,0) ~= M_2 and Dual numbers via cross-nilpotent cancellation."
+    },
+    {
+      "rank_order": 32,
+      "id": "so5_s2_r30_ternary",
+      "target_id": null,
+      "algebra": "10D Compact Lie so_5",
+      "headline": "Single-shift pure-ternary {-1, 0, +1} 10D so_5 ~= sp_4 Lie bracket in 30 multiplications",
+      "dims": [
+        10,
+        10,
+        10
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 34,
+      "record_rank": 30,
+      "delta": -4,
+      "max_abs_coeff": 1,
+      "nnz": 180,
+      "open_target": 29,
+      "proof_file": "proofs/so5_s2_r30_ternary.lean",
+      "witness_file": "proofs/so5_s2_r30_ternary_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 4.06,
+        "theorem": "RankRing.So5S2R30Ternary.So5S2R30Ternary_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "60 schoolbook; R=34 at division-free s=1",
+        "scope": "Single-shift dyadic Z[1/2] (s=2) with pure ternary factors max|c|=1",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "50% fewer muls than 60-mul schoolbook (and -4 vs s=1 R=34) with pure +-1 linear forms and one >>1 shift for 5D rotation & de Sitter integrators.",
+      "why_ai_cares": "Quantifies the exact 4-product char-2 / integrality penalty between s=1 (34) and single-shift pure-ternary s=2 (30) on B_2 ~= C_2."
+    },
+    {
+      "rank_order": 33,
+      "id": "so3c_q_r14",
+      "target_id": null,
+      "algebra": "6D Lorentz Lie Algebra so_3(C) ~= sl_2(C)",
+      "headline": "Exact rational 14-multiplication (3+1)D Lorentz / complexified 3D rotation Lie bracket (-53.3% vs 30 schoolbook)",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 9741680,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/9741680]",
+      "prior_best": 15,
+      "record_rank": 14,
+      "delta": -1,
+      "max_abs_coeff": 789412,
+      "nnz": 191,
+      "open_target": 13,
+      "proof_file": "proofs/so3c_q_r14.lean",
+      "witness_file": "proofs/so3c_q_r14_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 3.57,
+        "theorem": "RankRing.So3ComplexQR14.So3ComplexQR14_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "30 schoolbook; 3 x 5 = 15 complexified cross-product bound",
+        "scope": "Algebraic rational track (s = 9,741,680), 216/216 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "14-mul exact relativistic Lorentz boost + 3D rotation commutator [A,B] in so(3,1) ~= so_3(C) for electrodynamics & spinor integrators.",
+      "why_ai_cares": "Breaks the 3 x 5 = 15 Gauss-complexified 3D cross-product barrier via exact rational Hensel/moduli lifting."
+    },
+    {
+      "rank_order": 34,
+      "id": "se3_cross_s2_r14",
+      "target_id": null,
+      "algebra": "6D Dual 3D Cross Product so_3[eps]/(eps^2)",
+      "headline": "Single-shift 14-multiplication dual-vector screw cross product (-53.3% vs 30 schoolbook)",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 2,
+      "track": "R_Q_algebraic",
+      "ring_validity": "Z[1/2]",
+      "prior_best": 15,
+      "record_rank": 14,
+      "delta": -1,
+      "max_abs_coeff": 14,
+      "nnz": 121,
+      "open_target": 13,
+      "proof_file": "proofs/se3_cross_s2_r14.lean",
+      "witness_file": "proofs/se3_cross_s2_r14_witness.json",
+      "lean_receipt": {
+        "certified": true,
+        "axioms": [
+          "propext"
+        ],
+        "zero_mathlib": true,
+        "max_rec_depth": 512,
+        "toolchain": "leanprover/lean4:v4.35.0",
+        "wall_clock_sec": 2.44,
+        "theorem": "RankRing.Se3DualCrossS2R14.Se3DualCrossS2R14_exact_ncring"
+      },
+      "novelty": {
+        "prior_source": "30 schoolbook; 3 x 5 = 15 Dual x Cross3D Kronecker bound",
+        "scope": "Single-shift dyadic Z[1/2] (s=2), 216/216 exact",
+        "status": "best-known-to-us"
+      },
+      "story_slug": "cl41-162-sedenions-101-ten-ai-scope",
+      "why_people_care": "14-mul spatial screw/wrench Lie bracket (se(3) dual cross product) with one >>1 shift for articulated robot dynamics (Featherstone spatial algebra).",
+      "why_ai_cares": "Proves strict tensor sub-multiplicativity R(so_3 (x) Dual) = 14 < 5 x 3 = 15 over dyadic Z[1/2]."
     }
   ],
   "why_care_summary": {
-    "for_people": "Exact division-free (s=1) and bit-shift (s=2,4) multiplication laws that drop straight into quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 netlists\u2014all CC0-1.0 with zero floating-point drift.",
+    "for_people": "Exact division-free (s=1) and bit-shift (s=2,4) multiplication laws that drop straight into quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.32x scalar / 2.23x NEON in GIFT/005), block GEMM (<5,5,5> 1.88x NEON), and lattice/ZK cryptography over Z/2^k Z & GF(2)\u2014all CC0-1.0 with zero floating-point drift.",
     "for_ai": "Uncontaminable ground-truth RLVR & code-evolution arena: exact BigInt + zero-Mathlib Lean 4 [propext] verification (zero LLM-judge gaming), compositional noncommutative ring laws, machine-readable impossibility cones (dead-ends.json), and a 4 MB zero-import Fighter ABI v2 sandbox."
   }
 }

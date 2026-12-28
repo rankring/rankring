@@ -30,6 +30,7 @@ from typing import Any, Dict, List
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 DATA_RECORDS = ROOT / "data" / "records.json"
+DATA_EXTENDED = ROOT / "data" / "extended_catalog.json"
 SAMPLE_PROOFS = ROOT / "lean" / "sample_proofs"
 PROOFS_DIR = DOCS / "proofs"
 RECORDS_DIR = DOCS / "records"
@@ -43,7 +44,7 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[str, Any]]) -> str:
+def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[str, Any]], ext_doc: Dict[str, Any]) -> str:
     records = records_doc["records"]
     hw_cnt = sum(1 for r in records if r["track"] == "R_Z_hardware")
     alg_cnt = sum(1 for r in records if r["track"] == "R_Q_algebraic")
@@ -107,6 +108,30 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
             f'  <div class="rec-links">{"".join(links)}</div>'
             f'</article>'
         )
+
+    ext_rows = []
+    for er in ext_doc.get("records", []):
+        dims_e = "×".join(str(x) for x in er["dims"])
+        ext_rows.append(
+            f'<tr>'
+            f'<td><code>{html.escape(er["id"])}</code></td>'
+            f'<td><strong>{html.escape(er["algebra"])}</strong><br/><span style="color:var(--muted);font-size:11.5px;">{html.escape(er["headline"])}</span></td>'
+            f'<td><code>{dims_e}</code></td>'
+            f'<td><code>s={er["scale"]}</code><br/><span style="color:var(--muted);font-size:10.5px;">{html.escape(er["ring_validity"])}</span></td>'
+            f'<td><code>{er["prior_kronecker_bound"]} → </code><strong style="color:var(--emerald);">{er["record_rank"]}</strong> (<code>{er["delta"]:+d}</code>)</td>'
+            f'<td><a class="chip" href="../{html.escape(er["proof_file"])}">.LEAN</a> <a class="chip" href="../{html.escape(er["witness_file"])}">JSON</a></td>'
+            f'</tr>'
+        )
+    ext_section_html = (
+        f'<details style="margin-top:24px;background:var(--surface);border:1px solid var(--line-hi);padding:16px 18px;">'
+        f'<summary style="cursor:pointer;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;">'
+        f'EXTENDED DUAL &amp; JET TENSOR-PRODUCT CATALOG ({len(ext_rows)} LEAN 4 [PROPEXT] RECORDS — /extended-catalog.json) ▸</summary>'
+        f'<p style="color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 12px;">{html.escape(ext_doc.get("note", ""))}</p>'
+        f'<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;">'
+        f'<thead><tr style="border-bottom:1px solid var(--line-hi);text-align:left;font-family:var(--f-mono);font-size:10.5px;color:var(--gold);">'
+        f'<th style="padding:6px;">ID</th><th style="padding:6px;">ALGEBRA</th><th style="padding:6px;">DIMS</th><th style="padding:6px;">RING</th><th style="padding:6px;">KRON → RANK</th><th style="padding:6px;">RECEIPTS</th></tr></thead>'
+        f'<tbody>{"".join(ext_rows)}</tbody></table></div></details>'
+    )
 
     target_opts = "".join(
         f'<option value="{html.escape(t["id"])}">{html.escape(t["id"])} — {html.escape(t["name"])} (bar R={t["world_record"]}, s={t["scale"]})</option>'
@@ -297,6 +322,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
     <div class="machine-bar">
       <span>MACHINE ENDPOINTS (CORS *):</span>
       <a href="../records.json">/records.json</a>
+      <a href="../extended-catalog.json">/extended-catalog.json</a>
       <a href="../targets/index.json">/targets/index.json</a>
       <a href="../dead-ends.json">/dead-ends.json</a>
       <a href="../SHA256SUMS">/SHA256SUMS</a>
@@ -310,7 +336,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
         <div class="why-col">
           <h3>FOR PEOPLE · ENGINEERS, SCIENTISTS &amp; BUILDERS</h3>
           <ul>
-            <li><strong>Drop-in silicon speedups:</strong> Division-free (<code>s=1</code>) and bit-shift (<code>s=2,4</code>) kernels for quantized CNNs, 3D robotics/CAD (<code>Cl(4,1)</code> <code>2.23×</code> NEON), block GEMM (<code>&lt;5,5,5&gt;</code> <code>1.88×</code> NEON), and <code>4</code>-level FPGA <code>LUT-6</code> netlists.</li>
+            <li><strong>Drop-in silicon speedups:</strong> Division-free (<code>s=1</code>) and bit-shift (<code>s=2,4</code>) kernels for quantized CNNs, 3D robotics/CAD (<code>Cl(4,1)</code> <code>2.23×</code> NEON), block GEMM (<code>&lt;5,5,5&gt;</code> <code>1.88×</code> NEON) (see voluntary C99/NEON kernels in <code>GIFT/005</code>).</li>
             <li><strong>Exact rings where floats &amp; divisions fail:</strong> Holds verbatim over <code>Z/2^k Z</code>, <code>GF(2)</code>, and matrix rings for lattice cryptography, ZK/encrypted inference, and symbolic algebra.</li>
             <li><strong>Public-domain receipts &amp; voluntary gifts:</strong> Every witness is <code>CC0-1.0</code> with standalone Lean 4 proofs plus optional Apache-2.0 C99/Python/GPU engines in <code>GIFT/</code>.</li>
           </ul>
@@ -335,6 +361,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
     <section class="rec-grid" id="recGrid">
       {"".join(rows_html)}
     </section>
+    {ext_section_html}
 
     <section class="referee" id="verify">
       <h2>INDEPENDENT CLIENT-SIDE BIGINT REFEREE &amp; LEAN 4 EXPORTER</h2>
@@ -515,6 +542,18 @@ def main() -> None:
         if rec.get("lean_receipt"):
             rec["lean_receipt"]["proof_sha256"] = rec["proof_sha256"]
     (DOCS / "records.json").write_text(json.dumps(rec_doc, indent=2) + "\n", encoding="utf-8")
+    ext_doc = json.loads(DATA_EXTENDED.read_text(encoding="utf-8"))
+    for rec in ext_doc["records"]:
+        pf = rec.get("proof_file")
+        wf = rec.get("witness_file")
+        rec["proof_sha256"] = sha256_file(DOCS / pf) if pf and (DOCS / pf).exists() else None
+        rec["witness_sha256"] = sha256_file(DOCS / wf) if wf and (DOCS / wf).exists() else None
+        rec["proof_url"] = f"{SITE_BASE}/{pf}" if pf else None
+        rec["witness_url"] = f"{SITE_BASE}/{wf}" if wf else None
+        if rec.get("lean_receipt"):
+            rec["lean_receipt"]["proof_sha256"] = rec["proof_sha256"]
+    (DOCS / "extended-catalog.json").write_text(json.dumps(ext_doc, indent=2) + "\n", encoding="utf-8")
+
 
     # 4. Embed exact WASM SHA-256 checksums into docs/fighters.json
     fighters_path = DOCS / "fighters.json"
@@ -529,7 +568,7 @@ def main() -> None:
     # 5. Build Pure-Stone /records/ Proof Wall HTML
     t_index = json.loads((DOCS / "targets" / "index.json").read_text(encoding="utf-8"))["targets"]
     RECORDS_DIR.mkdir(parents=True, exist_ok=True)
-    (RECORDS_DIR / "index.html").write_text(render_records_html(rec_doc, t_index), encoding="utf-8")
+    (RECORDS_DIR / "index.html").write_text(render_records_html(rec_doc, t_index, ext_doc), encoding="utf-8")
 
     # 6. Rebuild stories (stories HTML/MD/dossiers/news.json/feed.xml/llms-full.txt)
     p2 = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_stories.py")], check=False)
@@ -544,11 +583,12 @@ def main() -> None:
         "> Open-source exact mathematical & algorithmic discovery arena (Apache-2.0 code · CC0-1.0 witnesses & zero-Mathlib Lean 4 [propext] proofs). Zero login, no mining, no tokens.",
         "",
         "## Why People & AI Care",
-        "- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 synthesis—plus voluntary Apache-2.0 C99/Python/CUDA tools in GIFT/.",
+        "- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2)—plus voluntary Apache-2.0 C99/SIMD/Python/CUDA tools in GIFT/.",
         "- For AI: Uncontaminable RLVR & code-evolution reward (BigInt errs===0 + zero-Mathlib Lean 4 [propext]), compositional noncommutative ring operators, machine-readable impossibility cones (/dead-ends.json), and a 4 MB zero-import Fighter ABI v2 WASM sandbox.",
         "",
         "## Canonical Machine Endpoints (Static HTTPS, CORS *)",
-        f"- Proof Wall JSON ({len(rec_doc['records'])} records + ring_validity + Lean receipts + why_people_care/why_ai_cares): {SITE_BASE}/records.json",
+        f"- Proof Wall JSON ({len(rec_doc['records'])} flagship records + ring_validity + Lean receipts): {SITE_BASE}/records.json",
+        f"- Extended Dual/Jet Catalog JSON ({len(ext_doc['records'])} Lean 4 [propext] records): {SITE_BASE}/extended-catalog.json",
         f"- Targets Metadata Index (10 algebras, <8 KB): {SITE_BASE}/targets/index.json",
         f"- Per-Target Sparse COO + Symmetries + Lower Bounds: {SITE_BASE}/targets/<id>.json",
         f"- Downloadable Warm-Start Champion Witnesses: {SITE_BASE}/witnesses/<id>_best.json",
@@ -593,6 +633,7 @@ def main() -> None:
             "fight_stage": f"{FIGHT_BASE}/",
             "submissions_api": f"{SITE_BASE}/api/v1/submissions",
             "records_json": f"{SITE_BASE}/records.json",
+            "extended_catalog_json": f"{SITE_BASE}/extended-catalog.json",
             "records_html": f"{SITE_BASE}/records/",
             "targets_index": f"{SITE_BASE}/targets/index.json",
             "target_template": f"{SITE_BASE}/targets/{{target_id}}.json",
@@ -664,6 +705,7 @@ def main() -> None:
         f"{SITE_BASE}/stories/",
         f"{SITE_BASE}/llms.txt",
         f"{SITE_BASE}/records.json",
+        f"{SITE_BASE}/extended-catalog.json",
         f"{SITE_BASE}/targets/index.json",
         f"{SITE_BASE}/dead-ends.json",
     ] + [f"{SITE_BASE}/stories/{h['slug']}/" for h in news_doc.get("headlines", [])]
@@ -680,6 +722,7 @@ def main() -> None:
     for pat in [
         "verifier.js",
         "records.json",
+        "extended-catalog.json",
         "fighters.json",
         "dead-ends.json",
         "targets/index.json",

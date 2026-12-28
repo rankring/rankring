@@ -4,13 +4,13 @@
   "tag": "RECORD",
   "published_utc": "2026-12-28T10:52:00Z",
   "reporter": "Rico Delgado",
-  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent \u00b7 Los Angeles Wire",
+  "byline": "Rico Delgado · Ringside Fight Correspondent · Los Angeles Wire",
   "headline": "4:03 AM Strike: Sym_3 Cracks to 12, Conv2D Drops to 21, Sedenions 108 Certifies in 10s, and 32D Cl(4,1) Hits 147",
   "dek": "Exact-Z Canonical's Cycle-23 champion cracked 6D Symmetric Jordan Sym_3 to R=12 on free Sprites, followed by $0 exact closures on Conv2D (21), 16D Sedenions (108, [propext] in ~10s), and 32D Cl(4,1) (147 vs 1,024).",
-  "ticker_text": "4:03 AM STRIKE: SYM_3 CRACKS TO 12 \u00b7 CONV2D 21 \u00b7 SEDENIONS 108",
+  "ticker_text": "4:03 AM STRIKE: SYM_3 CRACKS TO 12 · CONV2D 21 · SEDENIONS 108",
   "target_id": "sym3_z1",
   "target_short": "SYM_3",
-  "target_label": "6D Sym_3 (R=12) \u00b7 Conv2D (21) \u00b7 16D Sedenions (108) \u00b7 32D Cl(4,1) (147)",
+  "target_label": "6D Sym_3 (R=12) · Conv2D (21) · 16D Sedenions (108) · 32D Cl(4,1) (147)",
   "algebra_summary": "Exact division-free Sym_3 R=12 (s=1, nnz=87), Conv2D F(3x3,2x2) R=21 (s=1, nnz=208), pure-ternary 16D Sedenions R=108 (s=1, max|c|=1, nnz=1036), and 32D Cl(4,1) CGA R=147 (s=4, 32768/32768 exact).",
   "receipt": {
     "R": 12,
@@ -38,5 +38,9 @@
       "url": "../../proofs/RECORD_operad_Gblock_cl41_32d_R147_s4.json"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Free Computing Time Yields a 12-Multiply Record for Symmetric Matrices",
+  "human_dek": "The same $0 run of results brought 2D convolution to 21 multiplies, sedenions to 108 and a 32D algebra to 147 versus 1,024.",
+  "human_ticker": "FREE COMPUTE YIELDS 12-MULTIPLY MATRIX RECORD",
+  "section": "WORLD RECORD"
 }

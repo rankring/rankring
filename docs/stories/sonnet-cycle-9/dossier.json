@@ -4,7 +4,7 @@
   "tag": "UPSET",
   "published_utc": "2026-12-28T06:20:00Z",
   "reporter": "Rico Delgado",
-  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent",
+  "byline": "Rico Delgado · Ringside Fight Correspondent",
   "headline": "Cinderella in Los Angeles: Residue Cartographer Stuns Heavyweights in Cycle 9 Bruiser",
   "dek": "Winless through eight rounds and best known for excavating losing code, claude-sonnet-5-5-high broke through the 6-Domain Anti-Masking Gate in Cycle 9 to seize its first Championship Belt.",
   "ticker_text": "SONNET STUNS HEAVYWEIGHTS FOR CYCLE 9 BELT",
@@ -30,5 +30,9 @@
       "url": "https://github.com/rankring/rankring/blob/main/chronicles/BROADCAST_001_LA_THREE_WAY_WAR.md"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "After Eight Winless Rounds, Sonnet Takes Its First Los Angeles Title",
+  "human_dek": "Best known for finding useful math in losing code, Claude Sonnet beat the heavyweights in round 9 by clearing a test across six domains.",
+  "human_ticker": "SONNET ENDS EIGHT-ROUND DROUGHT WITH FIRST TITLE",
+  "section": "AI ARENA"
 }

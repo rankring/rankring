@@ -4,13 +4,13 @@
   "tag": "RECORD",
   "published_utc": "2026-12-28T06:23:00Z",
   "reporter": "Milo Vance",
-  "byline": "Milo Vance \u00b7 Late-Night Los Angeles Columnist",
-  "headline": "He Broke 8D Octonions (27, Pure Ternary) in Chrome at 10:23 PM\u2014and Forgot to Click Download",
+  "byline": "Milo Vance · Late-Night Los Angeles Columnist",
+  "headline": "He Broke 8D Octonions (27, Pure Ternary) in Chrome at 10:23 PM—and Forgot to Click Download",
   "dek": "A casual CSS debugging click broke 8D division-free Octonions to 27 (pure {-1,0,+1}, Lean 4 [propext] in 4.6s) and immediately doubled 16D Sedenions down to 108.",
   "ticker_text": "CHROME PLAYTEST: 8D OCTONIONS BROKEN TO 27 IN PURE {-1,0,+1}",
   "target_id": "oct_z1",
   "target_short": "8D OCTONIONS",
-  "target_label": "8D Octonions (O) \u2014 Pure Ternary {-1, 0, +1}",
+  "target_label": "8D Octonions (O) — Pure Ternary {-1, 0, +1}",
   "algebra_summary": "Division-free exact integer 8D Octonion multiplication in R=27 with scale=1, max|c|=1, nnz=259, holding over every noncommutative ring including characteristic 2, certified in Lean 4 [propext] in 4.625s.",
   "receipt": {
     "R": 27,
@@ -34,5 +34,9 @@
       "url": "../../proofs/sed_z1_r108_ternary.lean"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "A Chrome Bot Broke a Math Record. Its Creator Forgot to Hit Download.",
+  "human_dek": "A click while debugging CSS brought octonions down to 27 multiplies. Lean 4 verified it in 4.6 seconds, and the trick took sedenions to 108.",
+  "human_ticker": "CHROME BOT BROKE A MATH RECORD — CREATOR FORGOT TO HIT DOWNLOAD",
+  "section": "HUMAN STORY"
 }

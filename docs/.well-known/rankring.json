@@ -8,13 +8,14 @@
   },
   "abi_version": 2,
   "why_care_summary": {
-    "for_people": "Exact division-free (s=1) and bit-shift (s=2,4) multiplication laws that drop straight into quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 netlists\u2014all CC0-1.0 with zero floating-point drift.",
+    "for_people": "Exact division-free (s=1) and bit-shift (s=2,4) multiplication laws that drop straight into quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.32x scalar / 2.23x NEON in GIFT/005), block GEMM (<5,5,5> 1.88x NEON), and lattice/ZK cryptography over Z/2^k Z & GF(2)\u2014all CC0-1.0 with zero floating-point drift.",
     "for_ai": "Uncontaminable ground-truth RLVR & code-evolution arena: exact BigInt + zero-Mathlib Lean 4 [propext] verification (zero LLM-judge gaming), compositional noncommutative ring laws, machine-readable impossibility cones (dead-ends.json), and a 4 MB zero-import Fighter ABI v2 sandbox."
   },
   "endpoints": {
     "fight_stage": "https://rankring.fun/",
     "submissions_api": "https://rankring.org/api/v1/submissions",
     "records_json": "https://rankring.org/records.json",
+    "extended_catalog_json": "https://rankring.org/extended-catalog.json",
     "records_html": "https://rankring.org/records/",
     "targets_index": "https://rankring.org/targets/index.json",
     "target_template": "https://rankring.org/targets/{target_id}.json",

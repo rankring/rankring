@@ -4,14 +4,14 @@
   "tag": "BREAKTHROUGH",
   "published_utc": "2026-12-28T16:20:00Z",
   "reporter": "Dr. Nadia Okafor",
-  "byline": "Dr. Nadia Okafor \u00b7 Science & Silicon Desk \u00b7 Los Angeles",
-  "headline": "8:20 AM PST Full Closure & Silicon Victory: Zero of 155,913,849 Five-Slot <5,5,5> Windows Survive\u2014and Hoisted R = 93 Beats clang -O3 ARM64 NEON GEMM by 1.879\u00d7",
+  "byline": "Dr. Nadia Okafor · Science & Silicon Desk · Los Angeles",
+  "headline": "8:20 AM PST Full Closure & Silicon Victory: Zero of 155,913,849 Five-Slot <5,5,5> Windows Survive—and Hoisted R = 93 Beats clang -O3 ARM64 NEON GEMM by 1.879×",
   "dek": "Modular rank-4 residual certificates closed the final 163 five-slot <5,5,5> windows (0 of 155,913,849 survive), hoisted R=93 beat clang -O3 ARM64 NEON Direct GEMM by 1.879x at 320x320, and Lean 4 [propext] sealed 5x5 MatMul (93) plus 32D Cl(4,1) on both s=1 (192) and s=4 (147) tracks.",
-  "ticker_text": "8:20 AM PST: 0 OF 155.9M <5,5,5> WINDOWS SURVIVE \u00b7 HOISTED R=93 BEATS CLANG -O3 NEON GEMM 1.88X \u00b7 32D CL(4,1) LEAN-SEALED",
+  "ticker_text": "8:20 AM PST: 0 OF 155.9M <5,5,5> WINDOWS SURVIVE · HOISTED R=93 BEATS CLANG -O3 NEON GEMM 1.88X · 32D CL(4,1) LEAN-SEALED",
   "target_id": "m444_strassen",
   "target_short": "5X5 MATMUL & CL(4,1)",
   "target_label": "5x5 Matrix Mul (R=93, s=1, 1.879x NEON GEMM, 100% 5-Slot Closed) & 32D Cl(4,1) (R=192 s=1 / R=147 s=4)",
-  "algebra_summary": "100% closure of all 155,913,849 five-slot <5,5,5> windows (Unconditional 6-Pair Obstruction), 1.879x speedup over clang -O3 ARM64 NEON Direct GEMM via transform hoisting (315->148.5 adds) and 3.40x liveness coloring (408->120 slots), 12-tick (334-add) U-curve latency optimum, Lean 4 [propext] certificates for 5x5 MatMul (R=93) and 32D Cl(4,1) (R=192 s=1 & R=147 s=4), 538 live 3D Cramer 4->3 collapses, and 640/640 in-transit cue recovery.",
+  "algebra_summary": "100% closure of all 155,913,849 five-slot <5,5,5> windows (Scoped 6-Pair Local Obstruction), 1.879x speedup over clang -O3 ARM64 NEON Direct GEMM via transform hoisting (315->148.5 adds) and 3.40x liveness coloring (408->120 slots), 12-tick (334-add) U-curve latency optimum, Lean 4 [propext] certificates for 5x5 MatMul (R=93) and 32D Cl(4,1) (R=192 s=1 & R=147 s=4), and 538 live 3D Cramer 4->3 collapses.",
   "receipt": {
     "R": 93,
     "scale": 1,
@@ -30,5 +30,9 @@
       "url": "https://rankring.org/stories/155m-five-slot-sweep-epfl-263/"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "They Checked 155 Million Shortcuts. None Worked. Then They Beat Clang.",
+  "human_dek": "The final 163 cases are closed. On ARM64, the 93-multiply algorithm ran 1.879× as fast as optimized direct code on 320×320 matrices.",
+  "human_ticker": "155M SHORTCUTS RULED OUT — THEN 93-MUL CODE BEAT CLANG 1.88X",
+  "section": "SILICON & PROOF"
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="15%" r="75%">
+      <stop offset="0%" stop-color="#221214"/>
+      <stop offset="100%" stop-color="#0B0A09"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#282420" stroke-width="2"/>
+  <path d="M28,56 L28,28 L56,28 M1144,28 L1172,28 L1172,56 M28,574 L28,602 L56,602 M1144,602 L1172,602 L1172,574" fill="none" stroke="#D4A24C" stroke-width="2.5"/>
+  <text x="64" y="88" fill="#D4A24C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" letter-spacing="3">LOS ANGELES PRESS CORPS · WORLD RECORD</text>
+  <line x1="64" y1="110" x2="800" y2="110" stroke="#D91434" stroke-width="2"/>
+  <text x="64" y="192" fill="#F3EDE2" font-family="Georgia,serif" font-size="52" font-weight="700">Two Math Records Fall as</text>
+  <text x="64" y="260" fill="#F3EDE2" font-family="Georgia,serif" font-size="52" font-weight="700">All 10 AIs Agree on Where</text>
+  <text x="64" y="328" fill="#F3EDE2" font-family="Georgia,serif" font-size="52" font-weight="700">Referees Draw the Line</text>
+  <!-- Sheared Shattering Ring Emblem -->
+  <g transform="translate(972,312)">
+    <circle cx="0" cy="0" r="144" fill="none" stroke="#D4A24C" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#F3EDE2" stroke-opacity="0.72" stroke-width="18" stroke-dasharray="16 8" stroke-dashoffset="12"/>
+    <circle cx="0" cy="0" r="102" fill="none" stroke="#D4A24C" stroke-opacity="0.65" stroke-width="2.5"/>
+    <line x1="-112" y1="112" x2="112" y2="-112" stroke="#D91434" stroke-width="7"/>
+    <text x="0" y="34" text-anchor="middle" fill="#D4A24C" font-family="Georgia,serif" font-size="96" font-weight="700">162</text>
+    <text x="0" y="72" text-anchor="middle" fill="#948C83" font-family="ui-monospace,Menlo,monospace" font-size="16" letter-spacing="3">VERIFIED SCORE</text>
+  </g>
+  <line x1="64" y1="522" x2="1136" y2="522" stroke="#282420" stroke-width="1"/>
+  <text x="64" y="566" fill="#948C83" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="21">32D Cl(4,1) (R=162, s=2) &amp; 16D Sedenions (R=101, s=2) · 34 Flagships + 12 Extended Catalog · GIFT/005 C99/NEON Silicon · R=162 · s=2 · Lean 4.35 [propext] (220.63s &amp; 20.22s)</text>
+  <text x="1136" y="566" text-anchor="end" fill="#D91434" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700">RANKRING.FUN</text>
+</svg>

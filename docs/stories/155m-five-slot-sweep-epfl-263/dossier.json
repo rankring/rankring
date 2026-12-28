@@ -4,31 +4,35 @@
   "tag": "PROOF",
   "published_utc": "2026-12-28T15:13:00Z",
   "reporter": "Dr. Nadia Okafor",
-  "byline": "Dr. Nadia Okafor \u00b7 Science & Mathematical Craft Desk \u00b7 Los Angeles",
-  "headline": "7:13 AM PST Proof Dispatch: 155,913,686 of 155,913,849 Five-Slot <5,5,5> Windows Closed\u2014Plus EPFL dec.v Cracks to 263 LUT-6s",
-  "dek": "Projective P^2(F_3) cone certificates closed 100% of Stapleton's 51.97M 5-slot windows (leaving 163/155.91M across 3 <5,5,5> R=93 laws), while general LUT-6 synthesis broke EPFL dec.v to 263.",
-  "ticker_text": "7:13 AM PST: 99.9999% OF 155.9M <5,5,5> WINDOWS CLOSED \u00b7 EPFL DEC.V HITS 263 LUT-6S",
+  "byline": "Dr. Nadia Okafor · Science & Mathematical Craft Desk · Los Angeles",
+  "headline": "7:13 AM PST Proof Dispatch: 155,913,686 of 155,913,849 Five-Slot <5,5,5> Windows Closed & 89 KB L1d Row-Strip Streaming",
+  "dek": "Projective P^2(F_3) cone certificates closed 100% of Stapleton's 51.97M 5-slot windows (leaving 163/155.91M across 3 <5,5,5> R=93 laws), while 89 KB L1d row-strip C99 streaming reached a 1.211x fused speedup.",
+  "ticker_text": "7:13 AM PST: 99.9999% OF 155.9M <5,5,5> FIVE-SLOT WINDOWS CLOSED · 89 KB L1D ROW-STRIP FUSION",
   "target_id": "m444_strassen",
-  "target_short": "MATMUL & LUT-6",
-  "target_label": "<5,5,5> 155.9M 5-Slot Obstruction (R=93) & EPFL 2026 dec.v (263 LUT-6s, Depth 2)",
-  "algebra_summary": "Complete P^2(F_3) 2380-vertex cone sweep across 155,913,849 five-slot subsets of three R=93 <5,5,5> schemes (100% of Stapleton closed, 163 open overall), -20% addition depth (45->36), 89 KB L1d row-strip fusion, and EPFL dec.v 263 LUT-6s / priority.v depth 4.",
+  "target_short": "5-SLOT SWEEP",
+  "target_label": "<5,5,5> 155.9M Scoped 5-Slot Obstruction (R=93) & 89 KB L1d Row-Strip Streaming",
+  "algebra_summary": "Complete P^2(F_3) 2380-vertex cone sweep across 155,913,849 five-slot subsets of three R=93 <5,5,5> schemes (100% of Stapleton closed, 163 open overall), -20% addition depth (45->36), and 89 KB L1d row-strip C99 streaming (1.211x fused speedup).",
   "receipt": {
     "R": 93,
     "scale": 1,
     "max_abs": 1,
     "nnz": 1187,
-    "track": "Hardware s=1 & EPFL K=6 LUT-6",
+    "track": "Hardware s=1 & Scoped Local Obstruction",
     "lean_status": "155,913,686 / 155,913,849 Closed"
   },
   "narrative_anchors": [
     {
-      "label": "Public Proof Wall",
-      "url": "https://github.com/rankring/rankring#world-records--achievements-ranked-by-importance"
+      "label": "Live Proof Wall",
+      "url": "https://rankring.org/records/"
     },
     {
-      "label": "Official Model Victories",
-      "url": "https://github.com/rankring/rankring/blob/main/chronicles/MODEL_VICTORIES.md"
+      "label": "8:20 AM PST Complete Closure",
+      "url": "https://rankring.org/stories/zero-of-155m-closed-188x-silicon/"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Only 163 Cases Remain in a Search Across 155,913,849 Matrix Shortcuts",
+  "human_dek": "Proofs ruled out 155,913,686 five-slot cases across three 5×5 algorithms. A separate 89 KB streaming technique delivered a 1.211× speedup.",
+  "human_ticker": "163 OF 155,913,849 MATRIX CASES STILL OPEN",
+  "section": "SILICON & PROOF"
 }

@@ -4,14 +4,14 @@
   "tag": "WORLD RECORD",
   "published_utc": "2026-12-28T16:45:00Z",
   "reporter": "Milo Vance",
-  "byline": "Milo Vance \u00b7 Algebra & Silicon Synthesis Beat \u00b7 Los Angeles",
-  "headline": "8:45 AM PST World-Record & Synthesis Wire: Zorn Idempotent Bridge Cracks Dyadic 8D Split-Octonions to 21, General 4-Level LUT-6 Drops priority.v to 128, and CISE Sweeps 64\u20130",
-  "dek": "An exact Peirce idempotent bridge dropped Zorn Vector-Matrices to R=21 (s=1) and dyadic 8D Split-Octonions from 23 to 21 (s=2), general 4-level LUT-6 synthesis cut EPFL priority.v area from 169 to 128 (-24.3%), CISE won 64/64 layouts, and RANKRING reached 24/24 downloadable zero-Mathlib Lean 4 proofs.",
-  "ticker_text": "8:45 AM PST: DYADIC 8D SPLIT-OCTONIONS CRACKS 23->21 VIA ZORN BRIDGE \u00b7 EPFL PRIORITY.V DROPS TO 128 LUT-6S \u00b7 24/24 LEAN PROOFS LIVE",
+  "byline": "Milo Vance · Algebra & Formal Proof Beat · Los Angeles",
+  "headline": "8:45 AM PST World-Record & Proof-Wall Wire: Zorn Idempotent Bridge Cracks Dyadic 8D Split-Octonions to 21, 24/24 Lean 4 Proofs Sealed, and Scoped 6-Slot <5,5,5> Cones Certified",
+  "dek": "An exact Peirce idempotent bridge dropped Zorn Vector-Matrices to R=21 (s=1) and dyadic 8D Split-Octonions from 23 to 21 (s=2), RANKRING sealed 24/24 inaugural zero-Mathlib Lean 4 proofs, and Lean 4 certified scoped 6-slot projective obstruction cones for <5,5,5>.",
+  "ticker_text": "8:45 AM PST: DYADIC 8D SPLIT-OCTONIONS CRACKS 23->21 VIA ZORN BRIDGE · 24/24 LEAN PROOFS LIVE · SCOPED 6-SLOT CONES SEALED",
   "target_id": "split_oct_z1",
-  "target_short": "SPLIT-OCT & LUT-6",
-  "target_label": "8D Zorn (R=21, s=1) & Dyadic Split-Octonions (R=21, s=2) \u00b7 EPFL priority.v (128 LUT-6s, Depth 4) \u00b7 24/24 Proof Wall",
-  "algebra_summary": "Exact Peirce idempotent Zorn Vector-Matrix bridge cracking Zorn to R=22 pure ternary (s=1) and R=21 (s=1) and dyadic 8D Split-Octonions from 23 to R=21 (s=2), 24/24 downloadable zero-Mathlib Lean 4 [propext] Proof Wall coverage (including Conv2D s=4 R=16, Biquaternions s=2 R=21, Cl(4,1) s=2 R=168), general 4-level LUT-6 synthesis dropping EPFL priority.v 169->128 (-41 LUT-6s, 2^128 ROBDD verified), Lean 6-slot P^2/P^3(F_3) cones, CISE 64-0 layout sweep (1535/1536), and Multi-Cut Hankel seeding 8-0.",
+  "target_short": "ZORN & SPLIT-OCT 21",
+  "target_label": "8D Zorn (R=21, s=1) & Dyadic Split-Octonions (R=21, s=2) · Scoped <5,5,5> 6-Slot Cones · 24/24 Inaugural Proof Wall",
+  "algebra_summary": "Exact Peirce idempotent Zorn Vector-Matrix bridge cracking Zorn to R=22 pure ternary (s=1) and R=21 (s=1) and dyadic 8D Split-Octonions from 23 to R=21 (s=2), 24/24 downloadable zero-Mathlib Lean 4 [propext] Proof Wall coverage, and standalone Lean 4 scoped 6-slot P^2/P^3(F_3) local-obstruction cones for <5,5,5>.",
   "receipt": {
     "R": 21,
     "scale": 2,
@@ -22,13 +22,17 @@
   },
   "narrative_anchors": [
     {
-      "label": "24/24 Live Proof Wall & BigInt Referee",
+      "label": "Live Proof Wall & BigInt Referee",
       "url": "https://rankring.org/records/"
     },
     {
-      "label": "8:20 AM PST 155.9M Closure Dispatch",
-      "url": "https://rankring.org/stories/zero-of-155m-closed-188x-silicon/"
+      "label": "10:50 AM PST 34-Record Expansion & 10-AI Split",
+      "url": "https://rankring.org/stories/cl41-162-sedenions-101-ten-ai-scope/"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "One Algebra Trick Brings Two 8D Number Systems Down to 21 Multiplies",
+  "human_dek": "A link between two forms of 8D math brought split-octonions down from 23 to 21. Lean 4 verified all 24 proofs in the inaugural collection.",
+  "human_ticker": "TWO 8D SYSTEMS HIT 21 MULTIPLIES, 24 PROOFS VERIFIED",
+  "section": "WORLD RECORD"
 }

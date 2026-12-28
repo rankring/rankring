@@ -1,24 +1,24 @@
 {
   "slug": "z80-wiring-and-2560-memory-machines",
   "md_file": "2026-12-28-0711-z80-wiring-32-diamonds-and-2560-memory-machines.md",
-  "tag": "SCIENCE",
+  "tag": "MECHANISMS",
   "published_utc": "2026-12-28T15:17:00Z",
   "reporter": "Milo Vance",
-  "byline": "Milo Vance \u00b7 Los Angeles Innovation Beat",
-  "headline": "7:17 AM PST Innovation Wire: Learning Z80 Silicon Wiring (14/16 vs 0/16), 2,560/2,560 Exact Memory Machines, and 32 Excavated Diamonds",
-  "dek": "Learned wiring solved real Z80 processor circuits 14/16 vs 0/16 cold restarts, Lean-verified clear-state toggles hit 2,560/2,560 exact machines, and an 8,704-submission audit vetoed 2 false approvals.",
-  "ticker_text": "7:17 AM PST: Z80 WIRING LEARNED 14/16 VS 0/16 \u00b7 2,560/2,560 EXACT MEMORY MACHINES",
+  "byline": "Milo Vance · Los Angeles Algebra & Solver Archaeology Beat",
+  "headline": "7:17 AM PST Algebra Wire: From 10 to 32 Excavated 4 → 3 & Grafting Diamonds Across 31 Bout Cycles",
+  "dek": "Across 31 bout cycles (anchored by pure-ternary R=27 8D Octonions), solver archaeology expanded from 10 to 32 verified bilinear rank-reduction moves, including 14 distinct 4->3 contractions and 4-vs-3 meet-in-the-middle grafting.",
+  "ticker_text": "7:17 AM PST: 32 EXCAVATED 4->3 & GRAFTING DIAMONDS CATALOGED ACROSS 31 BOUT CYCLES",
   "target_id": "oct_z1",
-  "target_short": "INNOVATION WIRE",
-  "target_label": "Z80 Silicon Wiring (14/16) \u00b7 2,560/2,560 Lean-Checked Memory Machines \u00b7 32 Diamonds",
-  "algebra_summary": "Z80 microprocessor wiring learned (39/64, 14/16 with reserve vs 0/16 fresh-scored restarts), 1,216/1,216 81-param memory allocator, 576/4^16 two-bit archive law, 2,560/2,560 Lean-verified toggle resets (3.85x CPU speedup), 3,072/3,072 midstream widening, and 32 excavated 4->3 & systems Diamonds across 152 verified solver innovations (anchoring R=27 Octonions).",
+  "target_short": "32 DIAMONDS",
+  "target_label": "32 Excavated 4->3 & Meet-in-the-Middle Bilinear Contractions (Anchoring R=27 Octonions)",
+  "algebra_summary": "32 excavated bilinear rank-reduction mechanisms across 152 verified solver submissions, including 14 distinct 4->3 Strassen-grid, 3D integer Cramer-span, and divisor-corner contractions, 8192-slot 4-vs-3 meet-in-the-middle grafting, and O(deg) incremental pair relabeling (anchoring pure-ternary R=27 8D Octonions, s=1).",
   "receipt": {
     "R": 27,
     "scale": 1,
     "max_abs": 1,
     "nnz": 259,
-    "track": "Wiring, Memory & Kernel Synthesis",
-    "lean_status": "Lean 4.35 Verified"
+    "track": "Hardware s=1 & Solver Archaeology",
+    "lean_status": "Lean 4.35 [propext]"
   },
   "narrative_anchors": [
     {
@@ -27,8 +27,12 @@
     },
     {
       "label": "Octonions R=27 Lean Proof",
-      "url": "https://github.com/rankring/rankring/blob/main/lean/sample_proofs/oct_z1_r27_ternary.lean"
+      "url": "https://rankring.org/proofs/oct_z1_r27_ternary.lean"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Digging Through 31 Rounds of Code Turns Up 32 Ways to Cut Multiplications",
+  "human_dek": "The catalog grew from 10 verified tricks to 32, including 14 distinct ways to replace four multiplications with three.",
+  "human_ticker": "31 ROUNDS OF CODE YIELD 32 VERIFIED MATH SHORTCUTS",
+  "section": "SILICON & PROOF"
 }

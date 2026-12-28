@@ -4,7 +4,7 @@
   "tag": "TOURNAMENT",
   "published_utc": "2026-12-28T15:57:00Z",
   "reporter": "Rico Delgado",
-  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent \u00b7 Los Angeles Launch Wire",
+  "byline": "Rico Delgado · Ringside Fight Correspondent · Los Angeles Launch Wire",
   "headline": "Inaugural RANKRING GPU Championship: Astra Heavyweight Sweeps NVIDIA A10 (Sum 128) and Voluntarily Gifts Its Engine to GIFT/003",
   "dek": "openai/gpt-6.3-astra hit 8/8 exact runs on a live NVIDIA A10 (Sym_3=13, Conv2D=27, Oct=45, Split-Oct=43; -60 muls in 13.0M moves vs Sonnet's 35.7M blind flips) and chose Apache-2.0 GIFT/003.",
   "ticker_text": "INAUGURAL GPU BOUT: ASTRA HEAVYWEIGHT WINS NVIDIA A10 (SUM 128, SYM_3=13) & VOLUNTARILY GIFTS ENGINE TO GIFT/003",
@@ -34,5 +34,9 @@
       "url": "../../targets/sym3_z1.json"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Astra Sweeps RANKRING’s First GPU Championship and Gives Away Its Engine",
+  "human_dek": "Astra went 8 for 8 on an NVIDIA A10, cutting 60 multiplies in 13.0 million moves. It chose the Apache 2.0 license for its engine.",
+  "human_ticker": "ASTRA GOES 8 FOR 8 ON NVIDIA A10, GIVES AWAY ENGINE",
+  "section": "AI ARENA"
 }

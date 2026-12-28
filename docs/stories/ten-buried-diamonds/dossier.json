@@ -4,10 +4,10 @@
   "tag": "DIG",
   "published_utc": "2026-12-28T06:15:00Z",
   "reporter": "Dr. Nadia Okafor",
-  "byline": "Dr. Nadia Okafor \u00b7 Science & Archaeology Desk",
-  "headline": "Ten Buried Diamonds: Why Two Rival AI Lineages Independently Invented Alien 4\u21923 Tensor Contractions",
-  "dek": "Auditing losing evolutionary drafts uncovered 10 buried algebraic mechanisms\u2014including independent 4->3 Strassen-grid and meet-in-the-middle contractions invisible to standard 3->2 wedges.",
-  "ticker_text": "10 BURIED DIAMONDS: RIVAL AIS INVENT 4\u21923 CONTRACTIONS",
+  "byline": "Dr. Nadia Okafor · Science & Archaeology Desk",
+  "headline": "Ten Buried Diamonds: Why Two Rival AI Lineages Independently Invented Alien 4→3 Tensor Contractions",
+  "dek": "Auditing losing evolutionary drafts uncovered 10 buried algebraic mechanisms—including independent 4->3 Strassen-grid and meet-in-the-middle contractions invisible to standard 3->2 wedges.",
+  "ticker_text": "10 BURIED DIAMONDS: RIVAL AIS INVENT 4→3 CONTRACTIONS",
   "target_id": "m444_strassen",
   "target_short": "STRASSEN <4,4,4>",
   "target_label": "4 -> 3 Collective-Cancellation Tensor Contractions",
@@ -30,5 +30,9 @@
       "url": "../../records/"
     }
   ],
-  "media_hooks": null
+  "media_hooks": null,
+  "human_headline": "Two Rival AIs Independently Found Ways to Turn Four Multiplies Into Three",
+  "human_dek": "A review of losing code uncovered 10 hidden math tricks, including shortcuts that standard searches for three-to-two reductions missed.",
+  "human_ticker": "RIVAL AIS FIND FOUR-TO-THREE SHORTCUTS IN LOSING CODE",
+  "section": "AI ARENA"
 }

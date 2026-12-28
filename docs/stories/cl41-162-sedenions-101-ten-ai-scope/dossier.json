@@ -1,0 +1,38 @@
+{
+  "slug": "cl41-162-sedenions-101-ten-ai-scope",
+  "md_file": "2026-12-28-1050-cl41-162-sedenions-101-ten-ai-scope-and-silicon.md",
+  "tag": "WORLD RECORD",
+  "published_utc": "2026-12-28T18:50:00Z",
+  "reporter": "Dr. Nadia Okafor & Milo Vance",
+  "byline": "Dr. Nadia Okafor & Milo Vance · Algebra, Verification & Silicon Desk · Los Angeles",
+  "headline": "10:50 AM PST World-Record & Architecture Wire: 32D Cl(4,1) Drops 168 → 162, 16D Sedenions Hits 101, 10/10 AIs Draw the Referee Boundary, and 34 + 12 Lean 4 [propext] Proofs Go Live",
+  "dek": "Single-shift 32D Cl(4,1) dropped from 168 to 162 (s=2) and 16D Sedenions from 103 to 101 (s=2), 10 canonical algebras joined a 34-record Proof Wall alongside a 12-record Extended Dual/Jet Catalog (46/46 Lean 4 [propext] certified), and GIFT/005 shipped C99/NEON Cl(4,1) silicon kernels (2.32x scalar / 2.23x NEON) after a 10/10 AI panel LAYERED_SPLIT vote.",
+  "ticker_text": "10:50 AM PST: 32D CL(4,1) DROPS 168->162 & SEDENIONS 103->101 (S=2) · 46/46 LEAN 4 [PROPEXT] PROOFS · 10/10 AI LAYERED_SPLIT",
+  "target_id": "sed_z1",
+  "target_short": "CL(4,1) 162 & SED 101",
+  "target_label": "32D Cl(4,1) (R=162, s=2) & 16D Sedenions (R=101, s=2) · 34 Flagships + 12 Extended Catalog · GIFT/005 C99/NEON Silicon",
+  "algebra_summary": "32D Cl(4,1) s=2 upgraded 168->162 and 16D Sedenions s=2 upgraded 103->101, +10 canonical algebras added to a 34-record Main Proof Wall (7D phi_7 R=18/21, Circ_8 R=14/17, Conv32 s=2 R=18, 3D PGA Cl(3,0,1) R=56, 2D PGA Cl(2,0,1) R=20, so_5 s=2 R=30, Lorentz so_3(C) R=14, Dual Cross3D R=14), 12 Dual/Jet algebras placed in /extended-catalog.json (46/46 Lean 4 [propext]), GIFT/005 C99/SIMD Cl(4,1) (2.32x scalar / 2.23x NEON) & Conv32 SLPs, and 10/10 AI panel LAYERED_SPLIT scope rule.",
+  "receipt": {
+    "R": 162,
+    "scale": 2,
+    "max_abs": 3,
+    "nnz": 4365,
+    "track": "Algebraic s=2 (Cl(4,1) R=162 & Sedenions R=101) + 46/46 Lean 4 [propext]",
+    "lean_status": "Lean 4.35 [propext] (220.63s & 20.22s)"
+  },
+  "narrative_anchors": [
+    {
+      "label": "34-Record Proof Wall & Extended Catalog",
+      "url": "https://rankring.org/records/"
+    },
+    {
+      "label": "GIFT/005 Rank-to-Silicon C99 & SIMD Kernels",
+      "url": "https://github.com/rankring/rankring/tree/main/GIFT/005_rank_to_silicon_c99_neon"
+    }
+  ],
+  "media_hooks": null,
+  "human_headline": "Two Math Records Fall as All 10 AIs Agree on Where Referees Draw the Line",
+  "human_dek": "Multiplication counts fell from 168 to 162 in 32 dimensions and 103 to 101 in 16. Lean 4 verified all 46 proofs across two catalogs.",
+  "human_ticker": "TWO RECORDS FALL, 10 AIS AGREE, 46 PROOFS VERIFIED",
+  "section": "WORLD RECORD"
+}
