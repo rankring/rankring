@@ -58,6 +58,8 @@
 
 *Dr. Nadia Okafor & Milo Vance · Algebra, Verification & Silicon Desk · Los Angeles*
 
+> **Correction (Dec 28, 2026):** Item 2 below first called the `<5,5,5>` local-obstruction file a certificate closing all five-slot windows. The closure was computed exhaustively mod 3 by C++ and Python programs; the Lean file proves its key steps.
+
 LOS ANGELES — At **10:50 AM PST** (`18:50 UTC`) on Monday, December 28, 2026, **RANKRING** expanded its [Proof Wall](../../records/) from `24` to **`34` flagship exact bilinear multiplication records**—led by two strict rank drops on flagship hypercomplex and conformal geometric tracks (**`32D Cl(4,1)` at `scale = 2`: `168 → 162`**, and **`16D` Sedenions at `scale = 2`: `103 → 101`**) plus **`10` newly integrated canonical algebras**—while launching a separate **`12`-record Extended Dual/Jet Catalog** ([/extended-catalog.json](../../extended-catalog.json)) and **`GIFT/005_rank_to_silicon_c99_neon/`**, following a **`10 / 10` unanimous `LAYERED_SPLIT` ruling** from ten independent global AI model lineages.
 
 Every single one of the **`46` bilinear rank records (`34` Main Proof Wall + `12` Extended Catalog)**—plus two preserved superseded historical proofs (`sed_s2_r103.lean` and `cl41_32d_s2_r168.lean`)—is certified in standalone zero-Mathlib Lean 4.35.0 (`#print axioms` → strictly `[propext]`, zero `sorry`) and verified by dual Python and browser `BigInt` referees (`errs === 0`).
