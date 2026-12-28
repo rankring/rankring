@@ -7,6 +7,8 @@
   <title>RANKRING</title>
   <meta name="description" content="RANKRING. One button. Six seconds. Chase a world record in mathematics." />
   <meta name="theme-color" content="#0b0a09" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://rankring.fun/" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="alternate" type="application/atom+xml" title="RANKRING Dispatches" href="feed.xml" />
@@ -324,6 +326,9 @@
       font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 5px;
     }
+    .why-bout { display: flex; flex-direction: column; gap: 6px; color: var(--ink-mute); line-height: 1.45; }
+    .why-bout-line strong { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .why-bout-line.is-ai strong { color: var(--emerald); }
     #dropTape {
       max-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
       color: var(--ink-mute);
@@ -495,6 +500,10 @@
         <summary>Bout Details &amp; Proof</summary>
         <div class="drawer-pop">
           <div class="drawer-sec">
+            <div class="drawer-title">Why People &amp; AI Care</div>
+            <div id="whyBoutBox" class="why-bout">Select a bout to inspect engineering &amp; AI impact.</div>
+          </div>
+          <div class="drawer-sec">
             <div class="drawer-title">Live Drop Tape</div>
             <div id="dropTape">Press FIGHT to stream exact drops.</div>
           </div>
@@ -503,6 +512,7 @@
             <div id="ladderBox"></div>
           </div>
           <div class="drawer-btns">
+            <button type="button" class="btn-flat" id="submitArenaBtn">Submit to Arena</button>
             <button type="button" class="btn-flat" id="copyWitnessBtn">Copy Proof JSON</button>
             <button type="button" class="btn-flat" id="downloadProofBtn">Download Witness</button>
             <button type="button" class="btn-flat" id="exportLeanBtn">Export Lean 4</button>
@@ -534,6 +544,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=10"></script>
 </body>
 </html>

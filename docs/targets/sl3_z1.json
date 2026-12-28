@@ -34,6 +34,8 @@
     "gauge-symmetry",
     "hardware-s1"
   ],
+  "why_people_care": "Exact division-free su(3)/sl_3 commutator (-52.4% vs 42 naive) for symbolic Lie-series integrators, modular gauge lattices, and char-2 algebraic coding.",
+  "why_ai_cares": "Probes the R_Q = 19 vs R_Z <= 20 integrality frontier on a fast 512-entry PGL_3-equivariant tensor where rational GL_3 moduli hit 19 but s=1 sits at 20.",
   "mobile_friendly": true,
   "difficulty": "RAPID",
   "triples": [

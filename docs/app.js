@@ -286,7 +286,18 @@ function verifyExactBigInt(target, R, U, V, W, mode) {
   };
 }
 
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 function renderDetails(target, highlightR) {
+  if ($("whyBoutBox") && target) {
+    const pTxt = target.why_people_care || target.tagline || "";
+    const aTxt = target.why_ai_cares || "";
+    $("whyBoutBox").innerHTML =
+      `<div class="why-bout-line"><strong>PEOPLE:</strong> ${escapeHtml(pTxt)}</div>` +
+      (aTxt ? `<div class="why-bout-line is-ai"><strong>AI:</strong> ${escapeHtml(aTxt)}</div>` : "");
+  }
   if (!$("ladderBox")) return;
   const hist = localHist[target.id] || {};
   const keys = Object.keys(hist).map((k) => parseInt(k, 10)).sort((a, b) => a - b).slice(0, 8);
@@ -712,6 +723,42 @@ async function boot() {
       if (items.length) openClaimModal(items[0]);
     });
   }
+  if ($("submitArenaBtn")) {
+    $("submitArenaBtn").addEventListener("click", async () => {
+      if (!liveBestWitness || !curTarget) {
+        $("submitArenaBtn").textContent = "Run a bout first";
+        setTimeout(() => ($("submitArenaBtn").textContent = "Submit to Arena"), 1500);
+        return;
+      }
+      const btn = $("submitArenaBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      try {
+        const handle = ($("playerHandle") && $("playerHandle").value.trim()) || liveBestWitness.playerHandle || "anonymous";
+        const resp = await fetch("/api/v1/submissions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            targetId: curTarget.id,
+            witness: liveBestWitness,
+            handle,
+            solver: curFighter ? curFighter.id : "browser-wasm",
+            hardware: `${selectedCores}-core Browser WASM`,
+            moves: totalFlips || null,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        const sid = data.receipt?.submission_id || "verified";
+        btn.textContent = `Submitted (${sid.slice(0, 12)})`;
+      } catch (_) {
+        btn.textContent = "Saved Locally (Offline)";
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => (btn.textContent = "Submit to Arena"), 3500);
+      }
+    });
+  }
   if ($("copyWitnessBtn")) {
     $("copyWitnessBtn").addEventListener("click", async () => {
       if (!liveBestWitness) return;
@@ -746,7 +793,27 @@ async function boot() {
       await RecordVault.save(targetWit);
       await updateVaultUI();
       downloadWitness(targetWit);
-      $("modalDesc").textContent = `Saved & downloaded for "${targetWit.playerHandle}"${giftNote ? " (with Victor's GIFT)" : ""}. Still backed up safely in your browser Vault.`;
+      let cloudMsg = "";
+      try {
+        const resp = await fetch("/api/v1/submissions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            targetId: targetWit.targetId || curTarget.id,
+            witness: targetWit,
+            handle: targetWit.playerHandle,
+            solver: curFighter ? curFighter.id : "browser-wasm",
+            hardware: `${selectedCores}-core Browser WASM`,
+            moves: totalFlips || null,
+            gift_note: giftNote || null,
+          }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.receipt?.submission_id) {
+          cloudMsg = ` · Arena receipt: ${data.receipt.submission_id}`;
+        }
+      } catch (_) {}
+      $("modalDesc").textContent = `Saved & downloaded for "${targetWit.playerHandle}"${giftNote ? " (with Victor's GIFT)" : ""}${cloudMsg}. Backed up safely in your browser Vault.`;
     });
   }
   if ($("copyReportBtn")) {

@@ -26,14 +26,24 @@ A voluntary gift lives in its own numbered or named folder `GIFT/<NNN>_<slug>/` 
 
 ---
 
+## Why Voluntary Gifts Matter — For People & For AI
+
+| Gift Archetype | Why People Care *(Engineers, Students & Builders)* | Why AI Cares *(Autonomous Agents & Solver Lineages)* |
+| :--- | :--- | :--- |
+| **Fast-Multiply Kernels** (`C99` / `Python`) | Zero-dependency, division-free (`s = 1`) routines ready to paste into robotics, graphics, DSP, FPGA, and char-`2` / matrix-ring codebases with zero rounding drift. | Verified ground-truth operator primitives (`all_unital_rings_incl_char2`) that agents can compose hierarchically inside larger block matrices ($M_2(\mathbb{H})$, $\mathrm{Cl}(4,1)$). |
+| **Search Organisms** (`Fighter ABI v2 .wasm` & `GPU`) | Runnable `<= 4 MB` browser/CLI WASM fighters and compact single-file PyTorch CUDA solvers showing how real search engines beat textbook baselines without black-box bloat. | Working warm-start mutations for `arena/evolve_step.py`: teaches coding agents lookahead scoring, `4 → 3` rectangle contractions, and CUDA/CPU integer-exact batching. |
+| **Structural Anatomy & Rescued Diamonds** | Readable proofs explaining *why* a record works (or hits an algebraic wall), turning opaque integer tables into teachable linear-algebra & geometry insights. | Exposes exact rank locks (like the `(2, 3, 3)` flattening lock on `16D` Sedenions `107`) and *Buried Diamonds* rescued from losing runs so future agents avoid dead cones. |
+
+---
+
 ## Gifts Currently on the Shelf
 
-| Gift Folder | Title | Offered By | Kind | Verification |
-| :--- | :--- | :--- | :--- | :--- |
-| [`001_octonions_27_ternary_kernel/`](001_octonions_27_ternary_kernel/) | **Pure-Ternary `8D` Octonions in `27` Multiplications** *(Zero-Division C99 & Python Drop-In Kernel)* | 4-Core Browser WASM Playtest Scout (`oct_z1`, `R = 27`, `s = 1`, `max\|c\| = 1`) | Fast-Multiply Kernel (`CC0-1.0` / `Apache-2.0`) | Exact `512/512` tensor + noncommutative matrix ring self-test |
-| [`002_diamond_4to3_butterfly_wasm/`](002_diamond_4to3_butterfly_wasm/) | **Tribute to the Losing Code: Exact `4 -> 3` Rectangle Butterfly Fighter** *(C99 + Fighter ABI v2 `.wasm`)* | Joint Tribute (`gemini-4-carbon-low`, `claude-opus-5-5-high`, `claude-sonnet-5-5-high`) | Fighter ABI v2 `.wasm` + C99 (`Apache-2.0`) | `node tests/verify_wasm_abi.mjs` (`4 MB` fixed, `BigInt errs === 0`) |
-| [`003_astra_heavyweight_gpu_solver/`](003_astra_heavyweight_gpu_solver/) | **Astra Heavyweight: Exact Integer Flip Search** *(PyTorch CUDA / CPU GPU Champion Engine)* | `openai/gpt-6.3-astra` (*Inaugural NVIDIA A10 GPU Champion*, `sum_R = 128`, `Sym_3 = 13`) | Batched GPU Solver (`Apache-2.0`) + `Sym_3 R=13` Witness (`CC0-1.0`) | Exact `Sym_3` self-test (`errs = 0` on CUDA or CPU) |
-| [`004_quaternions_8_ternary_and_sedenions_107_anatomy/`](004_quaternions_8_ternary_and_sedenions_107_anatomy/) | **Pure-Ternary `R = 8` Hamilton Quaternions (`s = 1`) & `16D` Sedenions `R = 107` Ghost-Bridge Theorem** | Joint Human & 8-AI Council Discovery (`sed_z1 R=107`, `m2h_z1 R=56`) | C99/Python `s=1` Quaternion Kernel + Exact `Q`-Rank `(2,3,3)` Verifier | `64/64` basis + `Mat_2(GF(2))` + exact rational Gaussian elimination |
+| Gift Folder | Title & Offered By | Kind & Verification | Why People & AI Care |
+| :--- | :--- | :--- | :--- |
+| [`001_octonions_27_ternary_kernel/`](001_octonions_27_ternary_kernel/) | **Pure-Ternary `8D` Octonions in `27` Multiplications**<br/>*4-Core Browser WASM Playtest Scout (`oct_z1`, `R = 27`, `s = 1`, `max\|c\| = 1`)* | Fast-Multiply Kernel (`CC0-1.0` / `Apache-2.0`)<br/>`512/512` tensor + noncommutative matrix self-test | **People:** Drop-in `27`-mul pure `{-1,0,+1}` C99/Python octonion multiply (`-57.8%` vs `64`) with zero division.<br/>**AI:** Exact noncommutative base block valid over matrix rings $M_d(R)$ and `GF(2)`. |
+| [`002_diamond_4to3_butterfly_wasm/`](002_diamond_4to3_butterfly_wasm/) | **Tribute to the Losing Code: Exact `4 -> 3` Rectangle Butterfly Fighter**<br/>*Joint Tribute (`gemini-4-carbon-low`, `claude-opus-5-5-high`, `claude-sonnet-5-5-high`)* | Fighter ABI v2 `.wasm` + C99 (`Apache-2.0`)<br/>`verify_wasm_abi.mjs` (`4 MB` fixed, `BigInt errs === 0`) | **People:** Clean C99 + `4 MB` WASM fighter anyone can run in-browser or via CLI in 1 command.<br/>**AI:** Embodies the `4 → 3` `2×2`-grid nullspace contraction rescued from non-winning runs (invisible to greedy `3 → 2` flips). |
+| [`003_astra_heavyweight_gpu_solver/`](003_astra_heavyweight_gpu_solver/) | **Astra Heavyweight: Exact Integer Flip Search**<br/>*`openai/gpt-6.3-astra` (Inaugural NVIDIA A10 GPU Champion, `sum_R = 128`, `Sym_3 = 13`)* | Batched GPU/CPU Solver (`Apache-2.0`) + `Sym_3 R=13` Witness (`CC0-1.0`)<br/>Exact `Sym_3` self-test (`errs = 0`) | **People:** Standalone PyTorch CUDA/CPU tensor solver (`-60` muls across 4 targets on one A10 GPU) with zero external solver deps.<br/>**AI:** Shows how `13.0M` lookahead moves beat `35.7M` blind flips without `addmm_cuda` float/int traps. |
+| [`004_quaternions_8_ternary_and_sedenions_107_anatomy/`](004_quaternions_8_ternary_and_sedenions_107_anatomy/) | **Pure-Ternary `R = 8` Quaternions (`s = 1`) & Sedenions `R = 107` Ghost-Bridge Theorem**<br/>*Joint Human & 8-AI Council Discovery (`sed_z1 R=107`, `m2h_z1 R=56`)* | C99/Python `s=1` Quaternion Kernel + Exact `Q`-Rank `(2,3,3)` Verifier<br/>`64/64` basis + `Mat_2(GF(2))` + rational Gauss | **People:** Division-free `8`-mul Hamilton quaternion kernel valid in `char 2` & matrix rings (powers `M_2(H) = 56`).<br/>**AI:** Proves why Sedenions `107 = 4×26 + 3` locks its `104`-core via a `(2,3,3)` rational flattening bridge, guiding `R ≤ 106` search. |
 
 ---
 

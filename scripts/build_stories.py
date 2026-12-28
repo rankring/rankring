@@ -377,6 +377,8 @@ def build_story_page(dossier: Dict[str, Any], md_text: str) -> str:
   <title>{html.escape(title)} — RANKRING</title>
   <meta name="description" content="{html.escape(dek)}" />
   <link rel="canonical" href="{html.escape(canonical)}" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
   <link rel="alternate" type="application/json" href="dossier.json" />
   <link rel="alternate" type="text/markdown" href="index.md" />
   <meta property="og:type" content="article" />
@@ -481,9 +483,11 @@ def main() -> None:
 <html lang="en" dir="ltr"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Los Angeles Press Corps — RANKRING Dispatches</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
 <link rel="alternate" type="application/atom+xml" href="../feed.xml"/>
 <style>
-:root {{ color-scheme:dark; --bg:#0b0a09; --surface:#12100e; --ink:#f3ede2; --muted:#8d867e; --line:#282420; --accent:#d4a24c; --red:#c8102e; }}
+:root {{ color-scheme:dark; --bg:#0b0a09; --surface:#12100e; --ink:#f3ede2; --muted:#8d867e; --line:#282420; --accent:#d4a24c; --red:#c8102e; --emerald:#2fd68c; }}
 body {{
   margin:0;
   background:radial-gradient(ellipse 70% 45% at 50% 0%, rgba(200,16,46,0.08), transparent 62%), var(--bg);
@@ -496,7 +500,12 @@ header a:hover {{ color:var(--ink); }}
 header a.back {{ color:var(--accent); font-weight:700; }}
 main {{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }}
 h1 {{ font-family:Georgia,"Iowan Old Style",serif; font-size:32px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin:0 0 8px; }}
-p.sub {{ color:var(--muted); margin:0 0 26px; font-size:14px; line-height:1.5; }}
+p.sub {{ color:var(--muted); margin:0 0 18px; font-size:14px; line-height:1.5; }}
+.why-strip {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 24px; padding:14px; background:var(--surface); border:1px solid var(--line); border-top:2px solid var(--accent); }}
+.why-box {{ font-size:12.5px; line-height:1.5; color:var(--muted); }}
+.why-box strong.k {{ display:block; font-family:ui-monospace,monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }}
+.why-box.ai strong.k {{ color:var(--emerald); }}
+@media (max-width:600px) {{ .why-strip {{ grid-template-columns:1fr; }} }}
 .row {{ display:block; padding:22px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; }}
 .row:hover .hl {{ color:var(--accent); }}
 .meta {{ font-family:ui-monospace,monospace; font-size:11px; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:6px; }}
@@ -506,6 +515,10 @@ p.sub {{ color:var(--muted); margin:0 0 26px; font-size:14px; line-height:1.5; }
 <header><a class="back" href="../index.html">← BACK TO FIGHT</a><div style="display:flex;gap:16px"><a href="../records/index.html">RECORDS</a><a href="../llms.txt">LLMS.TXT</a></div></header>
 <main><h1>Los Angeles Press Corps</h1>
 <p class="sub">Zero-hallucination dispatches pairing live AI-vs-algebra battle drama with exact CC0-1.0 witnesses and zero-Mathlib Lean 4 [propext] proofs.</p>
+<section class="why-strip" aria-label="Why People and AI Read These Dispatches">
+  <div class="why-box"><strong class="k">Why People Care</strong>Real silicon &amp; math breakthroughs—measured ARM64 NEON speedups (1.88× GEMM, 2.23× Cl(4,1)), shallower 4-level FPGA LUT-6 circuits, and CC0-1.0 / Apache-2.0 GIFT kernels ready to ship.</div>
+  <div class="why-box ai"><strong class="k">Why AI Agents Care</strong>Every dispatch binds to a machine-verifiable <code>dossier.json</code>, exact witness, Lean 4 <code>[propext]</code> theorem, falsified dead-end cone, or rescued <code>4→3</code> mechanism for ground-truth synthesis.</div>
+</section>
 {"".join(cards)}
 </main></body></html>
 """
@@ -516,7 +529,7 @@ p.sub {{ color:var(--muted); margin:0 0 26px; font-size:14px; line-height:1.5; }
     news_json = {
         "updated_utc": now_iso,
         "stories_index_url": "stories/index.html",
-        "world_records_total": 18,
+        "world_records_total": 24,
         "headlines": [
             {
                 "tag": item["dossier"]["tag"],

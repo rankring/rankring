@@ -14,6 +14,8 @@
     "ring_validity": { "type": "string" },
     "tensor_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "basis_convention": { "type": "string" },
+    "why_people_care": { "type": "string" },
+    "why_ai_cares": { "type": "string" },
     "triples": {
       "type": "array",
       "items": {

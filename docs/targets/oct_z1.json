@@ -37,6 +37,8 @@
     "pure-ternary",
     "hardware-s1"
   ],
+  "why_people_care": "Drop-in 27-mul pure-ternary {-1,0,+1} 8D octonion kernel (GIFT/001) for G_2 gauge physics, 8D spinor/color-space transforms, and nonassociative coding over integers or char 2.",
+  "why_ai_cares": "Flagship 512-entry G_2-symmetric WASM bounty: compact enough for 4 MB sub-second rollouts, hard enough that breaking R <= 26 is an open uncontaminable math frontier.",
   "mobile_friendly": true,
   "difficulty": "LEGENDARY",
   "triples": [

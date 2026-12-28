@@ -68,6 +68,8 @@ def build_brief(target_id: str, max_triples_preview: int = 32) -> dict:
         "prev_published": t["prev_published"],
         "open_target": t["open_target"],
         "lower_bound": t["lower_bound"],
+        "why_people_care": t.get("why_people_care"),
+        "why_ai_cares": t.get("why_ai_cares"),
         "warm_start_witness": wit_info,
         "dead_ends": dead_ends,
         "triples_preview": t["triples"][:max_triples_preview],
@@ -94,6 +96,15 @@ def render_markdown(b: dict) -> str:
         f"- **Open Bounty Target:** `R <= {b['open_target']}`" if b["open_target"] else "- **Open Bounty Target:** Provably optimal rank (minimize `nnz` additions / keep `max|c|=1`)",
         f"- **Known Lower Bound:** `{b['lower_bound']['value']}` ({b['lower_bound']['field']} — {b['lower_bound']['citation']})",
         f"- **Exact Equation:** `{b['verification_equation']}`",
+    ]
+    if b.get("why_people_care") or b.get("why_ai_cares"):
+        lines += [
+            "",
+            "## Why People & AI Care",
+            f"- **For People (Silicon & Math):** {b.get('why_people_care', '')}",
+            f"- **For AI (Synthesis & RLVR):** {b.get('why_ai_cares', '')}",
+        ]
+    lines += [
         "",
         "## Basis Convention & Symmetries",
         f"- **Basis:** {b['basis_convention']}",

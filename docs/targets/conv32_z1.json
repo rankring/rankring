@@ -34,6 +34,8 @@
     "signal-processing",
     "hardware-s1"
   ],
+  "why_people_care": "Exact int8/int16/int32 quantized CNN & DSP filtering (-41.7% muls vs 36 direct) and encrypted/ZK inference where Winograd's division by 2 or 3 is illegal.",
+  "why_ai_cares": "Asymmetric [16,4,9] tensor with D_4 symmetry testing whether general synthesis agents can beat hand-tuned DSP kernels without domain-specific convolution templates.",
   "mobile_friendly": true,
   "difficulty": "ELITE",
   "triples": [

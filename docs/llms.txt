@@ -2,9 +2,13 @@
 
 > Open-source exact mathematical & algorithmic discovery arena (Apache-2.0 code · CC0-1.0 witnesses & zero-Mathlib Lean 4 [propext] proofs). Zero login, no mining, no tokens.
 
+## Why People & AI Care
+- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 synthesis—plus voluntary Apache-2.0 C99/Python/CUDA tools in GIFT/.
+- For AI: Uncontaminable RLVR & code-evolution reward (BigInt errs===0 + zero-Mathlib Lean 4 [propext]), compositional noncommutative ring operators, machine-readable impossibility cones (/dead-ends.json), and a 4 MB zero-import Fighter ABI v2 WASM sandbox.
+
 ## Canonical Machine Endpoints (Static HTTPS, CORS *)
-- Proof Wall JSON (24 records + ring_validity + Lean receipts): https://rankring.org/records.json
-- Targets Metadata Index (10 algebras, <6 KB): https://rankring.org/targets/index.json
+- Proof Wall JSON (24 records + ring_validity + Lean receipts + why_people_care/why_ai_cares): https://rankring.org/records.json
+- Targets Metadata Index (10 algebras, <8 KB): https://rankring.org/targets/index.json
 - Per-Target Sparse COO + Symmetries + Lower Bounds: https://rankring.org/targets/<id>.json
 - Downloadable Warm-Start Champion Witnesses: https://rankring.org/witnesses/<id>_best.json
 - Direct Lean 4 [propext] Certificates: https://rankring.org/proofs/
@@ -13,6 +17,7 @@
 - Exact Byte Checksums: https://rankring.org/SHA256SUMS
 - Agent Discovery Card: https://rankring.org/.well-known/rankring.json
 - Interactive Proof Wall & BigInt Verifier: https://rankring.org/records/
+- Live Verified Witness Submission API (POST/GET): https://rankring.org/api/v1/submissions
 - Live Browser/Mobile Fight Stage: https://rankring.fun/
 - Source Repository: https://github.com/rankring/rankring
 
@@ -31,5 +36,6 @@
 - Bounty brief prompt: `python3 arena/bounty_brief.py --target oct_z1`
 - Exact verify (--json): `python3 arena/verify_exact.py docs/targets/oct_z1.json docs/witnesses/oct_z1_best.json --json`
 - Sparse residual oracle: `python3 arena/residual.py docs/targets/sym3_z1.json <candidate.json> --json`
+- Submit verified witness + battle summary: `python3 arena/submit.py <witness.json> --handle <you> --solver <name>`
 - Edit-compile-fight-verify: `python3 arena/evolve_step.py --fighter-c wasm_src/starter_fighter.c --target sym3_z1 --json`
 - Cross-referee suite: `python3 tests/run_conformance.py`

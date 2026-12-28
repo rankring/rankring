@@ -1,11 +1,16 @@
 {
   "name": "RANKRING — Live Mathematical Discovery",
   "short_name": "RANKRING",
-  "description": "Tap FIGHT on your phone or desktop to hunt exact algebraic world records verified by zero-Mathlib Lean 4 proofs. Zero crypto, zero login.",
+  "description": "Tap FIGHT on your phone or desktop to unleash 5 KB fighting bots on hard mathematical & algorithmic problems verified in zero-Mathlib Lean 4. Zero login, no mining, no tokens.",
   "start_url": "./index.html?ref=pwa",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0b0a09",
   "theme_color": "#0b0a09",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
   "categories": ["education", "games", "utilities"]
 }

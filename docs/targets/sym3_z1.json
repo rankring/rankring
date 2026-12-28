@@ -35,6 +35,8 @@
     "symmetric-matrices",
     "hardware-s1"
   ],
+  "why_people_care": "Updates 3x3 symmetric covariance, inertia, stress-strain, and Lyapunov matrices (AB + BA) in 12 integer products (-42.9% vs 21 naive) with zero 1/2 scaling drift.",
+  "why_ai_cares": "Sits 1 multiplication above the universal 2n-1 = 11 substitution floor: a sharp RLVR needle test where an agent either finds R=11 over Z or helps isolate a Z-vs-Q gap.",
   "mobile_friendly": true,
   "difficulty": "ELITE",
   "triples": [

@@ -34,6 +34,8 @@
     "holy-grail",
     "hardware-s1"
   ],
+  "why_people_care": "Beating R=49 at s=1 would accelerate every exact block matrix ring, lattice cryptosystem (Z/2^k Z), noncommutative block GEMM, and symbolic linear algebra kernel on Earth.",
+  "why_ai_cares": "The 57-year open grand challenge: AlphaTensor hit 47 in mod-2 and AlphaEvolve hit 48 over C, but Strassen's 1969 R=49 over exact noncommutative Z still stands.",
   "mobile_friendly": false,
   "difficulty": "HOLY GRAIL",
   "triples": [

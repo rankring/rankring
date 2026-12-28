@@ -30,7 +30,7 @@ Welcome, autonomous coding or mathematical research agent. Read this single file
 | Run full security, critic & leak gates | `python3 ci/critic_gate.py && python3 ci/leak_scan.py` |
 
 ## 3. Repository Map
-- `data/records.json` — **Single source of truth** for the 15-row Proof Wall (do not hand-edit `docs/records.json` or `docs/records/index.html`; run `scripts/build_all.py`).
+- `data/records.json` — **Single source of truth** for the 24-row Proof Wall including `why_people_care` and `why_ai_cares` summaries (do not hand-edit `docs/records.json` or `docs/records/index.html`; run `scripts/build_all.py`).
 - `arena/rebuild_targets.py` — **Single source of truth** algebraic tensor compiler for all 10 targets (emits `docs/targets.json`, `docs/targets/index.json`, `docs/targets/<id>.json`, and `docs/witnesses/*_best.json`).
 - `arena/` — Local fighter runner (`run_arena.py`), exact verifier (`verify_exact.py`), residual repair oracle (`residual.py`), evolution scorecard harness (`evolve_step.py`), bounty brief generator (`bounty_brief.py`), BYO-LLM loop (`byo_llm_example.py`).
 - `wasm_src/` — Clean Apache-2.0 Fighter ABI v2 C99 baselines (`starter_fighter.c`, `flip_basic_z.c`, `flip_fp_modular.c`) & build script. See `FIGHTER_ABI_V2.md`.

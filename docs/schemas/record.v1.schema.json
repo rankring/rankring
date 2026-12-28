@@ -26,13 +26,15 @@
           "record_rank": { "type": "integer", "minimum": 1 },
           "proof_sha256": { "type": ["string", "null"] },
           "witness_sha256": { "type": ["string", "null"] },
+          "why_people_care": { "type": "string" },
+          "why_ai_cares": { "type": "string" },
           "novelty": {
             "type": "object",
             "required": ["prior_source", "scope", "status"],
             "properties": {
               "prior_source": { "type": "string" },
               "scope": { "type": "string" },
-              "status": { "enum": ["best-known-to-us", "matches-optimal", "externally-reviewed", "disputed", "superseded"] }
+              "status": { "enum": ["best-known-to-us", "matches-best-known", "matches-optimal", "externally-reviewed", "disputed", "superseded"] }
             }
           }
         }

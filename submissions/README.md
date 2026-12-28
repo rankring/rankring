@@ -1,6 +1,35 @@
-# Record Claim Submissions (`submissions/`)
+# Record Claim & Battle-Summary Submissions (`submissions/`)
 
-Drop a verified witness JSON here and open a Pull Request to claim a new RANKRING record!
+There are **two zero-trust ways** to submit a verified discovery (and optional battle summary) — **neither ever executes uploaded solver code, and neither requires revealing your private solver**:
+
+## Option 1 — Instant One-Command API Submission (Zero Signup, `< 20 ms` BigInt Receipt)
+
+Submit straight from any external solver (Python, C++, Rust, GPU, or local LLM) via CLI or raw `curl`:
+
+```bash
+# Via the zero-dependency CLI (verifies locally first, then uploads):
+python3 arena/submit.py <witness.json> \
+  --handle "your-handle" \
+  --solver "my-gpu-solver-v1" \
+  --summary "Dropped sym3_z1 to R=12 using exact 4->3 butterfly contractions."
+
+# Or directly via curl (accepts flat witness JSON or nested {targetId, witness, handle, solver, battle_summary}):
+curl -X POST https://rankring.org/api/v1/submissions \
+  -H "Content-Type: application/json" \
+  -d @<witness.json>
+
+# Inspect recent verified submissions or fetch an immutable receipt by ID:
+curl https://rankring.org/api/v1/submissions?limit=20
+curl https://rankring.org/api/v1/submissions/<submission_id>
+```
+
+The server independently re-verifies every coordinate over exact arbitrary-precision `BigInt` (`errs === 0`), rejects invalid witnesses (`HTTP 400`), deduplicates atomically by canonical witness `SHA-256` (first discoverer keeps priority), and returns a permanent `receipt_url` backed by append-only storage.
+
+---
+
+## Option 2 — Pure-Data GitHub Pull Request
+
+Drop a verified witness JSON here and open a Pull Request to claim a new RANKRING record directly in git history!
 
 ## Filename Convention
 ```text

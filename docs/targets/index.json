@@ -22,6 +22,8 @@
       "lower_bound_value": 15,
       "mobile_friendly": true,
       "difficulty": "LEGENDARY",
+      "why_people_care": "Drop-in 27-mul pure-ternary {-1,0,+1} 8D octonion kernel (GIFT/001) for G_2 gauge physics, 8D spinor/color-space transforms, and nonassociative coding over integers or char 2.",
+      "why_ai_cares": "Flagship 512-entry G_2-symmetric WASM bounty: compact enough for 4 MB sub-second rollouts, hard enough that breaking R <= 26 is an open uncontaminable math frontier.",
       "url": "targets/oct_z1.json"
     },
     {
@@ -44,6 +46,8 @@
       "lower_bound_value": 11,
       "mobile_friendly": true,
       "difficulty": "ELITE",
+      "why_people_care": "Updates 3x3 symmetric covariance, inertia, stress-strain, and Lyapunov matrices (AB + BA) in 12 integer products (-42.9% vs 21 naive) with zero 1/2 scaling drift.",
+      "why_ai_cares": "Sits 1 multiplication above the universal 2n-1 = 11 substitution floor: a sharp RLVR needle test where an agent either finds R=11 over Z or helps isolate a Z-vs-Q gap.",
       "url": "targets/sym3_z1.json"
     },
     {
@@ -66,6 +70,8 @@
       "lower_bound_value": 16,
       "mobile_friendly": true,
       "difficulty": "ELITE",
+      "why_people_care": "Exact int8/int16/int32 quantized CNN & DSP filtering (-41.7% muls vs 36 direct) and encrypted/ZK inference where Winograd's division by 2 or 3 is illegal.",
+      "why_ai_cares": "Asymmetric [16,4,9] tensor with D_4 symmetry testing whether general synthesis agents can beat hand-tuned DSP kernels without domain-specific convolution templates.",
       "url": "targets/conv32_z1.json"
     },
     {
@@ -88,6 +94,8 @@
       "lower_bound_value": 15,
       "mobile_friendly": true,
       "difficulty": "ELITE",
+      "why_people_care": "Division-free 8D split-composition arithmetic (-62.5% vs 64 schoolbook) for Lorentzian (3+1)D twistor physics and isotropic quadratic-form geometry over Z and GF(2).",
+      "why_ai_cares": "Contrasts non-compact split G_2 (R=24) against compact Octonions (R=27), testing whether agents exploit zero-divisor & Peirce-idempotent structure at s=1.",
       "url": "targets/split_oct_z1.json"
     },
     {
@@ -110,6 +118,8 @@
       "lower_bound_value": 15,
       "mobile_friendly": true,
       "difficulty": "RAPID",
+      "why_people_care": "Exact division-free su(3)/sl_3 commutator (-52.4% vs 42 naive) for symbolic Lie-series integrators, modular gauge lattices, and char-2 algebraic coding.",
+      "why_ai_cares": "Probes the R_Q = 19 vs R_Z <= 20 integrality frontier on a fast 512-entry PGL_3-equivariant tensor where rational GL_3 moduli hit 19 but s=1 sits at 20.",
       "url": "targets/sl3_z1.json"
     },
     {
@@ -132,6 +142,8 @@
       "lower_bound_value": 9,
       "mobile_friendly": true,
       "difficulty": "RAPID",
+      "why_people_care": "Degree-4 polynomial product (-48% vs 25 schoolbook) for lattice cryptography (R_q), CRC/BCH codes, and multi-precision limbs where Toom-3's division by 6 fails.",
+      "why_ai_cares": "Clean 1D [5,5,9] benchmark measuring how close integer synthesis (R=13) can get to the s=1 Winograd/Mignotte-Schnorr barrier (>= 11) without rational interpolation.",
       "url": "targets/poly5_z1.json"
     },
     {
@@ -154,6 +166,8 @@
       "lower_bound_value": 9,
       "mobile_friendly": true,
       "difficulty": "WARMUP",
+      "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
+      "why_ai_cares": "Zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): verifies in <1s that a custom Fighter ABI v2 solver reaches exact optimality.",
       "url": "targets/conv2d_2x2.json"
     },
     {
@@ -176,6 +190,8 @@
       "lower_bound_value": 19,
       "mobile_friendly": true,
       "difficulty": "HEAVYWEIGHT",
+      "why_people_care": "4x4 symmetric covariance, Kalman Riccati, spacetime metric, and quadric updates (AB + BA) in 26 integer products (-67.5% vs 80 naive, -55.2% vs 58 prior).",
+      "why_ai_cares": "Heavyweight 1,000-entry O(4)-symmetric benchmark with an open [19, 26] optimality gap where symmetry-aware & 4->3 contractions crush greedy pair flips.",
       "url": "targets/sym4_z1.json"
     },
     {
@@ -198,6 +214,8 @@
       "lower_bound_value": 32,
       "mobile_friendly": false,
       "difficulty": "HOLY GRAIL",
+      "why_people_care": "Beating R=49 at s=1 would accelerate every exact block matrix ring, lattice cryptosystem (Z/2^k Z), noncommutative block GEMM, and symbolic linear algebra kernel on Earth.",
+      "why_ai_cares": "The 57-year open grand challenge: AlphaTensor hit 47 in mod-2 and AlphaEvolve hit 48 over C, but Strassen's 1969 R=49 over exact noncommutative Z still stands.",
       "url": "targets/m444_strassen.json"
     },
     {
@@ -220,6 +238,8 @@
       "lower_bound_value": 31,
       "mobile_friendly": false,
       "difficulty": "ABYSS",
+      "why_people_care": "16D hypercomplex & coupled block-signal multiplication in 107 pure {-1,0,+1} products (-58.2% vs 256 schoolbook) with zero division, valid over char 2 and matrices.",
+      "why_ai_cares": "4,096-entry abyss that broke the 4x27=108 recursive doubling wall and exposed a Q-flattening rank (2,3,3) lock\u2014training agents to escape rigid block decompositions.",
       "url": "targets/sed_z1.json"
     }
   ]

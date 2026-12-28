@@ -36,6 +36,8 @@
     "hardware-s1",
     "16d-frontier"
   ],
+  "why_people_care": "16D hypercomplex & coupled block-signal multiplication in 107 pure {-1,0,+1} products (-58.2% vs 256 schoolbook) with zero division, valid over char 2 and matrices.",
+  "why_ai_cares": "4,096-entry abyss that broke the 4x27=108 recursive doubling wall and exposed a Q-flattening rank (2,3,3) lock\u2014training agents to escape rigid block decompositions.",
   "mobile_friendly": false,
   "difficulty": "ABYSS",
   "triples": [

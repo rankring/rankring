@@ -35,6 +35,8 @@
     "pure-ternary",
     "hardware-s1"
   ],
+  "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
+  "why_ai_cares": "Zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): verifies in <1s that a custom Fighter ABI v2 solver reaches exact optimality.",
   "mobile_friendly": true,
   "difficulty": "WARMUP",
   "triples": [

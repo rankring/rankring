@@ -6,6 +6,7 @@ License: Apache-2.0 · Zero runtime dependencies (Python 3.9+ stdlib).
 Subcommands:
   rankring verify   <target.json> <witness.json> [--json]
   rankring residual <target.json> <witness.json> [--json]
+  rankring submit   <witness.json> [--handle NAME] [--solver NAME] [--summary TEXT]
   rankring brief    --target <id> [--json]
   rankring fight    --target <id> --wasm <file.wasm> [--time-sec N]
   rankring evolve   --fighter-c <file.c> --target <id> [--json]
@@ -24,6 +25,7 @@ ARENA_DIR = Path(__file__).resolve().parent
 COMMANDS = {
     "verify": ARENA_DIR / "verify_exact.py",
     "residual": ARENA_DIR / "residual.py",
+    "submit": ARENA_DIR / "submit.py",
     "brief": ARENA_DIR / "bounty_brief.py",
     "fight": ARENA_DIR / "run_arena.py",
     "evolve": ARENA_DIR / "evolve_step.py",
@@ -38,6 +40,7 @@ def main(argv: list[str] | None = None) -> None:
             "Usage:\n"
             "  rankring verify   <target.json> <witness.json> [--json]\n"
             "  rankring residual <target.json> <witness.json> [--json]\n"
+            "  rankring submit   <witness.json> [--handle NAME] [--solver NAME]\n"
             "  rankring brief    --target <id> [--json]\n"
             "  rankring fight    --target <id> --wasm <file.wasm> [--time-sec 5]\n"
             "  rankring evolve   --fighter-c <file.c> --target <id> [--json]\n"

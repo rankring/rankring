@@ -73,6 +73,20 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
         nnz_s = f"nnz={r['nnz']}" if r.get("nnz") is not None else ""
         maxc_s = f"max|c|={r['max_abs_coeff']}" if r.get("max_abs_coeff") is not None else ""
         meta_bits = " · ".join(x for x in [f"dims {dims_s}", ring_badge, axioms_txt, nnz_s, maxc_s, f"status: {novelty_status}"] if x)
+        why_html = ""
+        if r.get("why_people_care") or r.get("why_ai_cares"):
+            why_rows = []
+            if r.get("why_people_care"):
+                why_rows.append(
+                    f'<div class="why-row"><span class="why-badge why-people">FOR PEOPLE</span>'
+                    f'<span>{html.escape(r["why_people_care"])}</span></div>'
+                )
+            if r.get("why_ai_cares"):
+                why_rows.append(
+                    f'<div class="why-row"><span class="why-badge why-ai">FOR AI</span>'
+                    f'<span>{html.escape(r["why_ai_cares"])}</span></div>'
+                )
+            why_html = f'<div class="rec-why">{"".join(why_rows)}</div>'
 
         rows_html.append(
             f'<article class="rec-card" data-track="{html.escape(track)}">'
@@ -89,6 +103,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
             f'  <p class="rec-sub">{html.escape(r["headline"])}</p>'
             f'  <div class="rec-meta">{html.escape(meta_bits)}</div>'
             f'  <div class="rec-prior"><strong>Prior / Scope:</strong> {html.escape(r["novelty"]["prior_source"])} — {html.escape(r["novelty"]["scope"])}</div>'
+            f'  {why_html}'
             f'  <div class="rec-links">{"".join(links)}</div>'
             f'</article>'
         )
@@ -107,6 +122,8 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
   <title>PROOF WALL — RANKRING WORLD RECORDS</title>
   <meta name="description" content="Machine-verifiable exact algebraic world records separated by Hardware (s=1) and Algebraic (s>1) tracks, with client-side BigInt referee and Lean 4 export." />
   <meta name="theme-color" content="#0b0a09" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <style>
     :root {{
       color-scheme: dark;
@@ -176,7 +193,44 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
     }}
     .rec-sub {{ margin: 0 0 10px; font-size: 14px; color: var(--ink); opacity: 0.88; line-height: 1.45; }}
     .rec-meta {{ font-family: var(--f-mono); font-size: 11px; color: var(--gold); margin-bottom: 6px; }}
-    .rec-prior {{ font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }}
+    .rec-prior {{ font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }}
+    .why-panel {{
+      margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line-hi);
+      border-top: 2px solid var(--gold); padding: 16px 18px;
+    }}
+    .why-panel-head {{
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin: 0 0 12px;
+    }}
+    .why-cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
+    .why-col {{
+      background: var(--bg); border: 1px solid var(--line); padding: 12px 14px;
+      font-size: 12.8px; line-height: 1.5; color: var(--ink);
+    }}
+    .why-col h3 {{
+      margin: 0 0 8px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+    }}
+    .why-col.is-ai h3 {{ color: var(--emerald); }}
+    .why-col ul {{ margin: 0; padding-inline-start: 16px; color: var(--muted); }}
+    .why-col li {{ margin-bottom: 6px; }}
+    .why-col li strong {{ color: var(--ink); }}
+    .rec-why {{
+      display: grid; gap: 6px; margin: 0 0 12px; padding: 10px 12px;
+      background: var(--bg); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.45;
+    }}
+    .why-row {{ display: grid; grid-template-columns: 88px 1fr; gap: 10px; align-items: baseline; color: var(--ink); }}
+    .why-badge {{
+      font-family: var(--f-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em;
+      padding: 2px 6px; border: 1px solid var(--line-hi); text-align: center; text-transform: uppercase;
+    }}
+    .why-people {{ color: var(--gold); border-color: rgba(212,162,76,0.45); }}
+    .why-ai {{ color: var(--emerald); border-color: rgba(47,214,140,0.45); }}
+    @media (max-width: 680px) {{
+      .why-cols {{ grid-template-columns: 1fr; }}
+      .why-row {{ grid-template-columns: 1fr; gap: 3px; }}
+      .why-badge {{ justify-self: start; }}
+    }}
     .rec-links {{ display: flex; gap: 8px; flex-wrap: wrap; }}
     .chip {{
       font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
@@ -250,6 +304,28 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
       <a href="../.well-known/rankring.json">/.well-known/rankring.json</a>
     </div>
 
+    <section class="why-panel" aria-label="Why People and AI Should Care">
+      <div class="why-panel-head">AT A GLANCE — WHY BOTH PEOPLE AND AI SHOULD CARE</div>
+      <div class="why-cols">
+        <div class="why-col">
+          <h3>FOR PEOPLE · ENGINEERS, SCIENTISTS &amp; BUILDERS</h3>
+          <ul>
+            <li><strong>Drop-in silicon speedups:</strong> Division-free (<code>s=1</code>) and bit-shift (<code>s=2,4</code>) kernels for quantized CNNs, 3D robotics/CAD (<code>Cl(4,1)</code> <code>2.23×</code> NEON), block GEMM (<code>&lt;5,5,5&gt;</code> <code>1.88×</code> NEON), and <code>4</code>-level FPGA <code>LUT-6</code> netlists.</li>
+            <li><strong>Exact rings where floats &amp; divisions fail:</strong> Holds verbatim over <code>Z/2^k Z</code>, <code>GF(2)</code>, and matrix rings for lattice cryptography, ZK/encrypted inference, and symbolic algebra.</li>
+            <li><strong>Public-domain receipts &amp; voluntary gifts:</strong> Every witness is <code>CC0-1.0</code> with standalone Lean 4 proofs plus optional Apache-2.0 C99/Python/GPU engines in <code>GIFT/</code>.</li>
+          </ul>
+        </div>
+        <div class="why-col is-ai">
+          <h3>FOR AI · AUTONOMOUS AGENTS, RLVR &amp; PROVERS</h3>
+          <ul>
+            <li><strong>Unfakeable ground-truth reward:</strong> Coordinate-exact <code>BigInt</code> (<code>errs === 0</code>) + zero-Mathlib Lean 4 (<code>[propext]</code>) eliminates LLM-judge bias, memorization shortcuts, and float illusions.</li>
+            <li><strong>Compositional operator toolchest:</strong> Noncommutative <code>s=1</code> pure-ternary laws nest recursively inside matrices (<code>M_d(R)</code>), tensors, and Boolean circuits without overflow.</li>
+            <li><strong>Anti-loop impossibility memory &amp; 4 MB sandbox:</strong> <code>dead-ends.json</code>, <code>P^2(F_3)</code> cones, <code>(2,3,3)</code> rank locks, and <code>Fighter ABI v2</code> train agents to prune dead cones and rescue <code>4→3</code> Buried Diamonds.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <div class="tabs" role="tablist">
       <button type="button" class="tab is-active" data-filter="all">ALL RECORDS ({len(records)})</button>
       <button type="button" class="tab" data-filter="R_Z_hardware">HARDWARE s=1 ({hw_cnt})</button>
@@ -274,6 +350,12 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
       <div class="ref-row">
         <button type="button" class="btn btn-red" id="runVerifyBtn">VERIFY EXACT BIGINT</button>
         <button type="button" class="btn" id="exportLeanBtn" disabled>EXPORT LEAN 4 (.LEAN)</button>
+        <button type="button" class="btn" id="submitApiBtn" disabled>SUBMIT TO ARENA API</button>
+      </div>
+      <div class="ref-row" id="subMetaRow" style="display:none;">
+        <input id="subHandle" type="text" maxlength="48" placeholder="Handle / Name (optional)" style="background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);font-family:var(--f-mono);font-size:12px;padding:8px 10px;flex:1;min-width:150px;" />
+        <input id="subSolver" type="text" maxlength="80" placeholder="Solver / Model (optional)" style="background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);font-family:var(--f-mono);font-size:12px;padding:8px 10px;flex:1;min-width:160px;" />
+        <input id="subSummary" type="text" maxlength="300" placeholder="Short battle summary (optional)" style="background:var(--bg);color:var(--ink);border:1px solid var(--line-hi);font-family:var(--f-mono);font-size:12px;padding:8px 10px;flex:2;min-width:220px;" />
       </div>
       <div id="refOut">Ready. Runs 100% locally in your browser using shared ../verifier.js (same referee tested by the 8-fixture cross-referee conformance suite).</div>
     </section>
@@ -299,6 +381,8 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
     const txt = document.getElementById("witInput");
     const out = document.getElementById("refOut");
     const leanBtn = document.getElementById("exportLeanBtn");
+    const subBtn = document.getElementById("submitApiBtn");
+    const subMetaRow = document.getElementById("subMetaRow");
     let lastValid = null;
 
     document.getElementById("loadBestBtn").addEventListener("click", async () => {{
@@ -327,6 +411,8 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
     document.getElementById("runVerifyBtn").addEventListener("click", async () => {{
       lastValid = null;
       leanBtn.disabled = true;
+      subBtn.disabled = true;
+      subMetaRow.style.display = "none";
       out.className = "";
       out.textContent = "Verifying in exact arbitrary-precision BigInt ...";
       try {{
@@ -344,10 +430,40 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
         if (v.ok) {{
           lastValid = {{ target, wit, v }};
           leanBtn.disabled = false;
+          subBtn.disabled = false;
+          subMetaRow.style.display = "flex";
         }}
       }} catch (e) {{
         out.className = "is-err";
         out.textContent = `ERROR: ${{e.message || e}}`;
+      }}
+    }});
+
+    subBtn.addEventListener("click", async () => {{
+      if (!lastValid) return;
+      subBtn.disabled = true;
+      subBtn.textContent = "SUBMITTING...";
+      try {{
+        const resp = await fetch("/api/v1/submissions", {{
+          method: "POST",
+          headers: {{ "Content-Type": "application/json" }},
+          body: JSON.stringify({{
+            targetId: lastValid.target.id,
+            witness: lastValid.wit,
+            handle: (document.getElementById("subHandle")?.value || "").trim() || "anonymous",
+            solver: (document.getElementById("subSolver")?.value || "").trim() || "external-solver",
+            battle_summary: (document.getElementById("subSummary")?.value || "").trim() || null,
+          }}),
+        }});
+        const data = await resp.json();
+        out.className = resp.ok && data.ok ? "is-ok" : "is-err";
+        out.textContent = JSON.stringify(data, null, 2);
+      }} catch (e) {{
+        out.className = "is-err";
+        out.textContent = `SUBMIT ERROR: ${{e.message || e}}`;
+      }} finally {{
+        subBtn.disabled = false;
+        subBtn.textContent = "SUBMIT TO ARENA API";
       }}
     }});
 
@@ -427,9 +543,13 @@ def main() -> None:
         "",
         "> Open-source exact mathematical & algorithmic discovery arena (Apache-2.0 code · CC0-1.0 witnesses & zero-Mathlib Lean 4 [propext] proofs). Zero login, no mining, no tokens.",
         "",
+        "## Why People & AI Care",
+        "- For People: CC0-1.0 division-free (s=1) & bit-shift (s=2,4) kernels for quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 synthesis—plus voluntary Apache-2.0 C99/Python/CUDA tools in GIFT/.",
+        "- For AI: Uncontaminable RLVR & code-evolution reward (BigInt errs===0 + zero-Mathlib Lean 4 [propext]), compositional noncommutative ring operators, machine-readable impossibility cones (/dead-ends.json), and a 4 MB zero-import Fighter ABI v2 WASM sandbox.",
+        "",
         "## Canonical Machine Endpoints (Static HTTPS, CORS *)",
-        f"- Proof Wall JSON ({len(rec_doc['records'])} records + ring_validity + Lean receipts): {SITE_BASE}/records.json",
-        f"- Targets Metadata Index (10 algebras, <6 KB): {SITE_BASE}/targets/index.json",
+        f"- Proof Wall JSON ({len(rec_doc['records'])} records + ring_validity + Lean receipts + why_people_care/why_ai_cares): {SITE_BASE}/records.json",
+        f"- Targets Metadata Index (10 algebras, <8 KB): {SITE_BASE}/targets/index.json",
         f"- Per-Target Sparse COO + Symmetries + Lower Bounds: {SITE_BASE}/targets/<id>.json",
         f"- Downloadable Warm-Start Champion Witnesses: {SITE_BASE}/witnesses/<id>_best.json",
         f"- Direct Lean 4 [propext] Certificates: {SITE_BASE}/proofs/",
@@ -438,6 +558,7 @@ def main() -> None:
         f"- Exact Byte Checksums: {SITE_BASE}/SHA256SUMS",
         f"- Agent Discovery Card: {SITE_BASE}/.well-known/rankring.json",
         f"- Interactive Proof Wall & BigInt Verifier: {SITE_BASE}/records/",
+        f"- Live Verified Witness Submission API (POST/GET): {SITE_BASE}/api/v1/submissions",
         f"- Live Browser/Mobile Fight Stage: {FIGHT_BASE}/",
         f"- Source Repository: {REPO_BASE}",
         "",
@@ -452,6 +573,7 @@ def main() -> None:
         "- Bounty brief prompt: `python3 arena/bounty_brief.py --target oct_z1`",
         "- Exact verify (--json): `python3 arena/verify_exact.py docs/targets/oct_z1.json docs/witnesses/oct_z1_best.json --json`",
         "- Sparse residual oracle: `python3 arena/residual.py docs/targets/sym3_z1.json <candidate.json> --json`",
+        "- Submit verified witness + battle summary: `python3 arena/submit.py <witness.json> --handle <you> --solver <name>`",
         "- Edit-compile-fight-verify: `python3 arena/evolve_step.py --fighter-c wasm_src/starter_fighter.c --target sym3_z1 --json`",
         "- Cross-referee suite: `python3 tests/run_conformance.py`",
     ]
@@ -466,8 +588,10 @@ def main() -> None:
         "crypto": "strictly-none",
         "licenses": {"code": "Apache-2.0", "witnesses_and_proofs": "CC0-1.0"},
         "abi_version": 2,
+        "why_care_summary": rec_doc.get("why_care_summary"),
         "endpoints": {
             "fight_stage": f"{FIGHT_BASE}/",
+            "submissions_api": f"{SITE_BASE}/api/v1/submissions",
             "records_json": f"{SITE_BASE}/records.json",
             "records_html": f"{SITE_BASE}/records/",
             "targets_index": f"{SITE_BASE}/targets/index.json",
@@ -504,12 +628,16 @@ def main() -> None:
                 "lower_bound": t["lower_bound_value"],
                 "tensor_sha256": t["tensor_sha256"],
                 "mobile_friendly": t["mobile_friendly"],
+                "why_people_care": t.get("why_people_care"),
+                "why_ai_cares": t.get("why_ai_cares"),
             }
             for t in t_index
         ],
         "api": {
-            "mode": "static_phase0",
-            "note": "All live endpoints are static CORS-enabled GET/HEAD resources. Submit new records via pure-data PR to submissions/.",
+            "mode": "live_verified_submissions_v1",
+            "submissions_endpoint": f"{SITE_BASE}/api/v1/submissions",
+            "max_body_bytes": 262144,
+            "note": "POST static witness JSON + optional battle_summary to /api/v1/submissions for instant BigInt verification (errs === 0, zero code execution) and an immutable CC0-1.0 receipt URL. Pure-data GitHub PRs to submissions/ are also supported.",
         },
     }
     (DOCS / ".well-known" / "rankring.json").write_text(json.dumps(agent_card, indent=2) + "\n", encoding="utf-8")

@@ -44,7 +44,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "sedenions-107-pure-ternary"
+      "story_slug": "sedenions-107-pure-ternary",
+      "why_people_care": "Exact 16D hypercomplex & coupled block-signal multiplication in 107 pure {-1,0,+1} products (-58.2% vs 256 schoolbook) with zero division, valid over GF(2) and matrix rings where zero divisors break division formulas.",
+      "why_ai_cares": "Proves autonomous search can break recursive human 4x27=108 doubling walls and exposes a Q-flattening rank (2,3,3) lock (4x26+3) that trains agents to escape local block traps."
     },
     {
       "rank_order": 2,
@@ -84,7 +86,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=2, requires 2 invertible)",
         "status": "best-known-to-us"
       },
-      "story_slug": "three-extra-rows"
+      "story_slug": "three-extra-rows",
+      "why_people_care": "Fastest known 16D Cayley-Dickson product when a single >>1 bit-shift is available (-59.8% vs 256), beating 4x26=104 recursive doubling with zero odd prime divisions.",
+      "why_ai_cares": "Tests multi-track Pareto synthesis (s=1 vs s=2): discovering cross-quadrant dyadic cancellations that recursive 8D sub-solvers provably cannot express."
     },
     {
       "rank_order": 3,
@@ -124,7 +128,9 @@
         "scope": "Algebraic dyadic Z[1/4] (s=4, requires 2 invertible)",
         "status": "best-known-to-us"
       },
-      "story_slug": "zero-of-155m-closed-188x-silicon"
+      "story_slug": "zero-of-155m-closed-188x-silicon",
+      "why_people_care": "Accelerates 3D robotics kinematics, CAD/game rigid-body motors, and sphere/ray/plane intersections by -85.6% muls (147 vs 1,024 schoolbook) via one >>2 shift (2.23x faster than clang -O3 NEON per product).",
+      "why_ai_cares": "32,768-entry (32x32x32) structural synthesis benchmark requiring Wedderburn M_4(C) block factorization (3x49) rather than blind local flips, sealed in zero-Mathlib Lean 4."
     },
     {
       "rank_order": 4,
@@ -164,7 +170,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "zero-of-155m-closed-188x-silicon"
+      "story_slug": "zero-of-155m-closed-188x-silicon",
+      "why_people_care": "Division-free 32D conformal geometric algebra in pure {-1,0,+1} (-81.25% vs 1,024) for fixed-point FPGAs, int32/int64 robotics controllers, and exact integer CAD predicates with zero shift loss.",
+      "why_ai_cares": "Certifies exact central-pseudoscalar factorization over arbitrary noncommutative rings including char 2, stress-testing reflection proof checkers across 32,768 entries."
     },
     {
       "rank_order": 5,
@@ -204,7 +212,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=2, single >>1 shift)",
         "status": "best-known-to-us"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Single-shift (>>1) 32D Cl(4,1) kernel saving 24 multiplications beyond s=1 (168 vs 192, -83.6% vs 1,024) while preserving 1 extra bit of fixed-point headroom over s=4.",
+      "why_ai_cares": "Evaluates precision-budgeted synthesis\u2014constructing the exact s=2 Pareto bridge between s=1 (192) and s=4 (147) under strict Z[1/2] ring-validity rules."
     },
     {
       "rank_order": 6,
@@ -244,7 +254,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "octonions-27-chrome"
+      "story_slug": "octonions-27-chrome",
+      "why_people_care": "Drop-in 27-mul pure-ternary {-1,0,+1} 8D octonion kernel (GIFT/001) for G_2 gauge physics, 8D spinor/color-space transforms, and nonassociative coding over integers or char 2.",
+      "why_ai_cares": "Flagship 512-entry G_2-symmetric WASM bounty (order 1,344): compact enough for sub-second 4 MB browser rollouts, hard enough that R <= 26 remains an open math frontier."
     },
     {
       "rank_order": 7,
@@ -284,7 +296,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "sedenions-107-pure-ternary"
+      "story_slug": "sedenions-107-pure-ternary",
+      "why_people_care": "Computes 4D Euclidean Dirac/Clifford spinors Cl(4,0) and coupled 2x2 quaternion transforms in 56 pure {-1,0,+1} multiplications (-56.25% vs 128 naive) with zero division.",
+      "why_ai_cares": "Demonstrates noncommutative operator composition: nesting a pure-ternary R=8 quaternion law (GIFT/004) inside Strassen's R=7 2x2 scheme because s=1 never assumes ab = ba."
     },
     {
       "rank_order": 8,
@@ -324,7 +338,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "matches-best-known"
       },
-      "story_slug": "zero-of-155m-closed-188x-silicon"
+      "story_slug": "zero-of-155m-closed-188x-silicon",
+      "why_people_care": "Exact 5x5 block GEMM, lattice/post-quantum cryptography over Z/2^k Z & GF(2), and FEM stencil blocks (-25.6% muls vs 125; hoisted ARM64 NEON kernel beats clang -O3 GEMM by 1.879x at 320x320).",
+      "why_ai_cares": "Unites constructive SLP + register-liveness optimization with exhaustive impossibility (0 / 155,913,849 5-slot windows survive via P^2(F_3) cones), teaching agents to prove subspaces dead."
     },
     {
       "rank_order": 9,
@@ -364,7 +380,9 @@
         "scope": "Exact division-free Z (s=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "sym3-12-strike"
+      "story_slug": "sym3-12-strike",
+      "why_people_care": "Updates 3x3 symmetric covariance, inertia, stress-strain, and Lyapunov matrices (AB + BA) in 12 exact integer products (-42.9% vs 21 naive) with zero 1/2 scaling drift.",
+      "why_ai_cares": "Sits 1 multiplication above the universal 2n-1 = 11 substitution floor: a razor-sharp RLVR target where an agent either finds R=11 over Z or helps prove an arithmetic Z-vs-Q gap."
     },
     {
       "rank_order": 10,
@@ -404,7 +422,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "sym3-12-strike"
+      "story_slug": "sym3-12-strike",
+      "why_people_care": "Exact int8/int16/int32 quantized 2D CNN & DSP tile filtering (-41.7% muls vs 36 direct) and homomorphic/ZK encrypted inference where Winograd's division by 2 or 3 is illegal.",
+      "why_ai_cares": "Asymmetric [16,4,9] D_4-equivariant tensor testing whether domain-agnostic synthesis agents beat hand-tuned DSP schedules without built-in convolution templates."
     },
     {
       "rank_order": 11,
@@ -444,7 +464,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=4, two-bit shift, valid whenever 2 is invertible)",
         "status": "matches-optimal"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Matches Winograd's theoretical 16-mul minimum (-55.6% vs 36) using only a 2-bit shift (>>2)\u2014eliminating Cook-Toom's division-by-3 rounding drift on fixed-point NPUs/DSPs (1.19x-1.32x over -O3 NEON at C>=64).",
+      "why_ai_cares": "Clean benchmark for denominator-constrained optimal synthesis: hitting a rational Q lower bound inside dyadic Z[1/2] with zero odd prime inversions."
     },
     {
       "rank_order": 12,
@@ -484,7 +506,9 @@
         "scope": "Algebraic rational track (s>1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "sonnet-cycle-9"
+      "story_slug": "sonnet-cycle-9",
+      "why_people_care": "Minimum known 19-mul su(3)/sl_3 Lie commutator [A,B] (-54.8% vs 42 naive) for floating-point QCD lattice physics, 3-level qutrit simulation, and projective camera integrators.",
+      "why_ai_cares": "Stress-tests >2^53 arbitrary-precision BigInt verification (s = 2,941,848,625,322,880) and continuous GL_3 moduli-orbit descent where IEEE-754 floats silently corrupt witnesses."
     },
     {
       "rank_order": 13,
@@ -524,7 +548,9 @@
         "scope": "Exact division-free Z (s=1), valid over all unital rings incl. char 2",
         "status": "matches-best-known"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Division-free integer Chevalley [A,B] commutator (-52.4% vs 42 naive) for exact symbolic Lie-series integrators, modular gauge lattices, and char-2 algebraic coding.",
+      "why_ai_cares": "Fast 512-entry PGL_3-symmetric benchmark isolating the R_Q = 19 vs R_Z <= 20 integrality gap: can an agent close R=19 at s=1 or prove 20 optimal over Z?"
     },
     {
       "rank_order": 14,
@@ -564,7 +590,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=2, requires 2 invertible)",
         "status": "best-known-to-us"
       },
-      "story_slug": "octonions-27-chrome"
+      "story_slug": "octonions-27-chrome",
+      "why_people_care": "26-multiplication 8D octonion kernel needing only a single >>1 bit-shift (-59.4% vs 64 schoolbook), serving as the fast fixed-point building block for 16D hypercomplex pipelines.",
+      "why_ai_cares": "Pinpoints the 1-bit dyadic scaling gain (s=2 R=26 vs s=1 R=27) and provides the 26-mul sub-block compressed to 103 in dyadic 16D Sedenions."
     },
     {
       "rank_order": 15,
@@ -604,7 +632,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "ten-buried-diamonds"
+      "story_slug": "ten-buried-diamonds",
+      "why_people_care": "Computes 6D skew-symmetric rotation, conformal SO(6) ~= SU(4)/Z_2 multipole, and coupled phase-space Lie brackets in 63 pure {-1,0,+1} products (-47.5% vs 120 naive).",
+      "why_ai_cares": "Unlocked by rescued 4->3 Buried Diamonds excavated from non-winning solver runs\u2014demonstrating why agent swarms should mine failed trajectories for reusable contractions."
     },
     {
       "rank_order": 16,
@@ -644,7 +674,9 @@
         "scope": "Exact division-free Z (s=1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "ten-buried-diamonds"
+      "story_slug": "ten-buried-diamonds",
+      "why_people_care": "Evaluates 4x4 traceless commutators [A,B] (3D projective PGL_4 graphics & two-qubit su(4) Hamiltonian dynamics) in 50 division-free integer products (-41.2% vs 85 prior).",
+      "why_ai_cares": "3,375-entry Jacobi-constrained tensor benchmark where 4->3 Strassen-box and meet-in-the-middle contractions decisively outperform greedy 3->2 pair flips."
     },
     {
       "rank_order": 17,
@@ -684,7 +716,9 @@
         "scope": "Exact division-free Z (s=1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "sym3-12-strike"
+      "story_slug": "sym3-12-strike",
+      "why_people_care": "Updates 4x4 symmetric covariance, Kalman Riccati, spacetime metric, and homogeneous quadric matrices (AB + BA) in 26 integer products (-67.5% vs 80 naive, -55.2% vs 58).",
+      "why_ai_cares": "Heavyweight 1,000-entry O(4)-symmetric target with an open [19, 26] optimality window rewarding global symmetry-breaking and nullspace contractions."
     },
     {
       "rank_order": 18,
@@ -724,7 +758,9 @@
         "scope": "Exact division-free Z (s=1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "octonions-27-chrome"
+      "story_slug": "octonions-27-chrome",
+      "why_people_care": "Division-free 8D split-octonion product (-62.5% vs 64 schoolbook) for (3+1)D Lorentzian twistor physics and isotropic quadratic-form arithmetic over Z and GF(2).",
+      "why_ai_cares": "Contrasts non-compact split G_2 (R=24) against compact G_2 (R=27), testing whether agents exploit zero-divisor geometry when norm positivity is removed."
     },
     {
       "rank_order": 19,
@@ -764,7 +800,9 @@
         "scope": "Exact division-free Z (s=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Multiplies 2x2 scalar-plus-3D-vector Zorn matrices (bundling dot & cross products) in 21 division-free integer products (-34.4% vs 32 table nonzeros) across all unital rings.",
+      "why_ai_cares": "Demonstrates 69 simultaneous 3D Cramer 4->3 determinant collapses in Peirce idempotent coordinates\u2014teaching agents that basis transforms unlock hidden rank drops."
     },
     {
       "rank_order": 20,
@@ -804,7 +842,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=2, single bit-shift, zero odd divisions)",
         "status": "best-known-to-us"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Reaches 21 multiplications on 8D split-octonions (-67.2% vs 64) using only a single >>1 shift and zero odd prime divisions\u2014matching the rational Q record in fixed-point arithmetic.",
+      "why_ai_cares": "Proves cross-algebra isomorphism transfer: conjugating Zorn(Z) (R=21, s=1) across a Peirce idempotent bridge immediately cracked dyadic Split-Octonions from 23 to 21."
     },
     {
       "rank_order": 21,
@@ -844,7 +884,9 @@
         "scope": "Algebraic dyadic Z[1/2] (s=2, single bit-shift)",
         "status": "best-known-to-us"
       },
-      "story_slug": "zorn-21-lut6-128-cise-64-0"
+      "story_slug": "zorn-21-lut6-128-cise-64-0",
+      "why_people_care": "Accelerates 3D rigid-body screw motions (SE(3) dual/complexified quaternions & relativistic EM bivectors) to 21 muls (-67.2% vs 64, -3 below 3x8=24 Kronecker) via one >>1 shift.",
+      "why_ai_cares": "Strict sub-multiplicative witness R(H x C) = 21 < 3 x 8 = 24: trains agents to discover joint cross-factor cancellations beyond separate sub-algebra recipes."
     },
     {
       "rank_order": 22,
@@ -884,7 +926,9 @@
         "scope": "Exact division-free Z (s=1, max|c|=1)",
         "status": "best-known-to-us"
       },
-      "story_slug": "sonnet-cycle-9"
+      "story_slug": "sonnet-cycle-9",
+      "why_people_care": "Exact 5D rotation / de Sitter so_5 ~= sp_4 Lie commutator in 34 pure {-1,0,+1} division-free products for symplectic optics, rigid-body, and spinor integrators.",
+      "why_ai_cares": "Holdout 1,000-entry pure-ternary Lie target inside the 6-Domain Anti-Masking Gate so evolved search organisms must generalize across algebra families."
     },
     {
       "rank_order": 23,
@@ -924,7 +968,9 @@
         "scope": "Exact division-free Z (s=1), valid over all unital rings incl. char 2",
         "status": "best-known-to-us"
       },
-      "story_slug": "sonnet-cycle-9"
+      "story_slug": "sonnet-cycle-9",
+      "why_people_care": "Exact 5x5 degree-4 polynomial product (-48% vs 25 schoolbook) for lattice cryptography (R_q), CRC/BCH codes, and multi-precision limbs where Toom-3's division by 6 fails.",
+      "why_ai_cares": "Canonical 1D [5,5,9] convolution benchmark testing how close s=1 integer synthesis (R=13) can push toward the division-free Winograd barrier (>= 11)."
     },
     {
       "rank_order": 24,
@@ -964,7 +1010,13 @@
         "scope": "Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2",
         "status": "matches-optimal"
       },
-      "story_slug": "sym3-12-strike"
+      "story_slug": "sym3-12-strike",
+      "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary {-1,0,+1} 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
+      "why_ai_cares": "Fast zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): confirms in <1s that a new Fighter ABI v2 organism finds true optimality."
     }
-  ]
+  ],
+  "why_care_summary": {
+    "for_people": "Exact division-free (s=1) and bit-shift (s=2,4) multiplication laws that drop straight into quantized CNNs, 3D robotics/CAD (Cl(4,1) 2.23x NEON), block GEMM (<5,5,5> 1.88x NEON), lattice/ZK cryptography over Z/2^k Z & GF(2), and 4-level FPGA LUT-6 netlists\u2014all CC0-1.0 with zero floating-point drift.",
+    "for_ai": "Uncontaminable ground-truth RLVR & code-evolution arena: exact BigInt + zero-Mathlib Lean 4 [propext] verification (zero LLM-judge gaming), compositional noncommutative ring laws, machine-readable impossibility cones (dead-ends.json), and a 4 MB zero-import Fighter ABI v2 sandbox."
+  }
 }

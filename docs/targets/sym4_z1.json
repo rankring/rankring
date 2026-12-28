@@ -35,6 +35,8 @@
     "symmetric-matrices",
     "hardware-s1"
   ],
+  "why_people_care": "4x4 symmetric covariance, Kalman Riccati, spacetime metric, and quadric updates (AB + BA) in 26 integer products (-67.5% vs 80 naive, -55.2% vs 58 prior).",
+  "why_ai_cares": "Heavyweight 1,000-entry O(4)-symmetric benchmark with an open [19, 26] optimality gap where symmetry-aware & 4->3 contractions crush greedy pair flips.",
   "mobile_friendly": true,
   "difficulty": "HEAVYWEIGHT",
   "triples": [

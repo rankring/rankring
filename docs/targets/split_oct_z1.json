@@ -35,6 +35,8 @@
     "split-composition",
     "hardware-s1"
   ],
+  "why_people_care": "Division-free 8D split-composition arithmetic (-62.5% vs 64 schoolbook) for Lorentzian (3+1)D twistor physics and isotropic quadratic-form geometry over Z and GF(2).",
+  "why_ai_cares": "Contrasts non-compact split G_2 (R=24) against compact Octonions (R=27), testing whether agents exploit zero-divisor & Peirce-idempotent structure at s=1.",
   "mobile_friendly": true,
   "difficulty": "ELITE",
   "triples": [

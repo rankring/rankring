@@ -34,6 +34,8 @@
     "polynomial-arithmetic",
     "hardware-s1"
   ],
+  "why_people_care": "Degree-4 polynomial product (-48% vs 25 schoolbook) for lattice cryptography (R_q), CRC/BCH codes, and multi-precision limbs where Toom-3's division by 6 fails.",
+  "why_ai_cares": "Clean 1D [5,5,9] benchmark measuring how close integer synthesis (R=13) can get to the s=1 Winograd/Mignotte-Schnorr barrier (>= 11) without rational interpolation.",
   "mobile_friendly": true,
   "difficulty": "RAPID",
   "triples": [
