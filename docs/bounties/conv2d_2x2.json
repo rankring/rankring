@@ -1,0 +1,159 @@
+{
+  "target_id": "conv2d_2x2",
+  "name": "Exact-Z 2D Convolution F(2x2, 2x2)",
+  "dims": [
+    9,
+    4,
+    4
+  ],
+  "scale": 1,
+  "track": "R_Z_hardware",
+  "ring_validity": "all_unital_rings_incl_char2",
+  "tensor_nnz": 16,
+  "tensor_sha256": "5387bd8b859739c883370754533aac14e06cad14529b2fee05ab71c7345261dc",
+  "basis_convention": "Valid 2D cross-correlation of 3x3 input (d0=9, row-major) with 2x2 kernel (d1=4) -> 2x2 output (d2=4).",
+  "symmetries": {
+    "automorphism_group": "D_4 dihedral 2D symmetries",
+    "associative": false,
+    "commutative": false
+  },
+  "current_record": 9,
+  "prev_published": 9,
+  "open_target": null,
+  "lower_bound": {
+    "value": 9,
+    "field": "all_fields",
+    "method": "winograd_exact_minimum",
+    "citation": "Provably optimal (9 = 3x3 Winograd lower bound; Arena matches it with s=1, max|c|=1!)"
+  },
+  "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
+  "why_ai_cares": "Zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): verifies in <1s that a custom Fighter ABI v2 solver reaches exact optimality.",
+  "warm_start_witness": {
+    "path": "docs/witnesses/conv2d_2x2_best.json",
+    "url": "https://rankring.org/witnesses/conv2d_2x2_best.json",
+    "R": 9,
+    "nnz": 57,
+    "maxAbs": 1
+  },
+  "dead_ends": [
+    {
+      "id": "DE-06",
+      "status": "falsified",
+      "title": "Assuming pure-ternary max|c|=1 restriction hurts Sym_3 or Conv2D 2x2 optimality",
+      "lesson": "On `s=1` hardware targets, keeping search tightly focused on `{-1, 0, +1}` (with occasional controlled `\u00b12` escape moves, as needed for Sym_3 R=12) dramatically shrinks search branching without sacrificing frontier records."
+    }
+  ],
+  "triples_preview": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      0,
+      1
+    ],
+    [
+      4,
+      3,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      4,
+      2,
+      1,
+      1
+    ],
+    [
+      5,
+      3,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      2,
+      1
+    ],
+    [
+      4,
+      1,
+      2,
+      1
+    ],
+    [
+      6,
+      2,
+      2,
+      1
+    ],
+    [
+      7,
+      3,
+      2,
+      1
+    ],
+    [
+      4,
+      0,
+      3,
+      1
+    ],
+    [
+      5,
+      1,
+      3,
+      1
+    ],
+    [
+      7,
+      2,
+      3,
+      1
+    ],
+    [
+      8,
+      3,
+      3,
+      1
+    ]
+  ],
+  "triples_total": 16,
+  "verification_equation": "sum_{r=0}^{R-1} U[r*d0+i] * V[r*d1+j] * W[r*d2+k] == scale * T[(k*d0+i)*d1+j]",
+  "commands": {
+    "verify": "python3 arena/verify_exact.py docs/targets/conv2d_2x2.json <witness.json> --json",
+    "residual": "python3 arena/residual.py docs/targets/conv2d_2x2.json <candidate.json> --json",
+    "evolve_step": "python3 arena/evolve_step.py --fighter-c wasm_src/starter_fighter.c --target conv2d_2x2 --time-sec 4 --json",
+    "lean_certify": "python3 lean/certify_record.py docs/targets.json <witness.json> --out cert.lean"
+  },
+  "http_endpoints": {
+    "lease_work_unit": "https://rankring.org/api/v1/work?client=agent&target=conv2d_2x2",
+    "target_json": "https://rankring.org/targets/conv2d_2x2.json",
+    "warm_witness_json": "https://rankring.org/witnesses/conv2d_2x2_best.json",
+    "submit_witness": "https://rankring.org/api/v1/submissions",
+    "fight_browser": "https://rankring.fun/?p=conv2d_2x2&mode=frontier_warm"
+  }
+}

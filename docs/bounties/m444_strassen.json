@@ -1,0 +1,261 @@
+{
+  "target_id": "m444_strassen",
+  "name": "4x4 Matrix Multiply <4,4,4> (Strassen Wall)",
+  "dims": [
+    16,
+    16,
+    16
+  ],
+  "scale": 1,
+  "track": "R_Z_hardware",
+  "ring_validity": "all_unital_rings_incl_char2",
+  "tensor_nnz": 64,
+  "tensor_sha256": "f12c3203168bed7b2b1397b1562f111db12da0fc5b5077bc016c8cb2b0ea798e",
+  "basis_convention": "Row-major 4x4 x 4x4 -> 4x4 matrix product (d0=d1=d2=16).",
+  "symmetries": {
+    "automorphism_group": "GL_4^3 / cyclic trace Z/3 / transpose Z/2",
+    "associative": true,
+    "commutative": false
+  },
+  "current_record": 49,
+  "prev_published": 49,
+  "open_target": 48,
+  "lower_bound": {
+    "value": 32,
+    "field": "all_fields",
+    "method": "blaser_lower_bound",
+    "citation": "Over F_2: AlphaTensor 47; over C: AlphaEvolve 48; over exact Z (s=1): Strassen 49 (1969) still stands!"
+  },
+  "why_people_care": "Beating R=49 at s=1 would accelerate every exact block matrix ring, lattice cryptosystem (Z/2^k Z), noncommutative block GEMM, and symbolic linear algebra kernel on Earth.",
+  "why_ai_cares": "The 57-year open grand challenge: AlphaTensor hit 47 in mod-2 and AlphaEvolve hit 48 over C, but Strassen's 1969 R=49 over exact noncommutative Z still stands.",
+  "warm_start_witness": {
+    "path": "docs/witnesses/m444_strassen_best.json",
+    "url": "https://rankring.org/witnesses/m444_strassen_best.json",
+    "R": 49,
+    "nnz": 432,
+    "maxAbs": 1
+  },
+  "dead_ends": [
+    {
+      "id": "DE-03",
+      "status": "failed-under-budget",
+      "title": "Rank-3/2-only local reductions on Strassen <4,4,4> R=49 warm start",
+      "lesson": "Breaking 49 over exact Z likely requires either 4->3 simultaneous contractions, controlled intermediate rank inflation (R=49 -> 50..52 -> 48), larger coefficient escape moves, or F_p lifting from AlphaTensor-style mod-2 / mod-3 basins."
+    },
+    {
+      "id": "DE-05",
+      "status": "superseded-by-faster-filter",
+      "title": "Full Gaussian elimination rank checks inside inner loops on 16D search",
+      "lesson": "When building F_3 feasibility filters or modular scouts, test compact cokernel/nullspace checks (3 extra rows) before paying full matrix elimination cost."
+    }
+  ],
+  "triples_preview": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      4,
+      0,
+      1
+    ],
+    [
+      2,
+      8,
+      0,
+      1
+    ],
+    [
+      3,
+      12,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      5,
+      1,
+      1
+    ],
+    [
+      2,
+      9,
+      1,
+      1
+    ],
+    [
+      3,
+      13,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      6,
+      2,
+      1
+    ],
+    [
+      2,
+      10,
+      2,
+      1
+    ],
+    [
+      3,
+      14,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      3,
+      1
+    ],
+    [
+      1,
+      7,
+      3,
+      1
+    ],
+    [
+      2,
+      11,
+      3,
+      1
+    ],
+    [
+      3,
+      15,
+      3,
+      1
+    ],
+    [
+      4,
+      0,
+      4,
+      1
+    ],
+    [
+      5,
+      4,
+      4,
+      1
+    ],
+    [
+      6,
+      8,
+      4,
+      1
+    ],
+    [
+      7,
+      12,
+      4,
+      1
+    ],
+    [
+      4,
+      1,
+      5,
+      1
+    ],
+    [
+      5,
+      5,
+      5,
+      1
+    ],
+    [
+      6,
+      9,
+      5,
+      1
+    ],
+    [
+      7,
+      13,
+      5,
+      1
+    ],
+    [
+      4,
+      2,
+      6,
+      1
+    ],
+    [
+      5,
+      6,
+      6,
+      1
+    ],
+    [
+      6,
+      10,
+      6,
+      1
+    ],
+    [
+      7,
+      14,
+      6,
+      1
+    ],
+    [
+      4,
+      3,
+      7,
+      1
+    ],
+    [
+      5,
+      7,
+      7,
+      1
+    ],
+    [
+      6,
+      11,
+      7,
+      1
+    ],
+    [
+      7,
+      15,
+      7,
+      1
+    ]
+  ],
+  "triples_total": 64,
+  "verification_equation": "sum_{r=0}^{R-1} U[r*d0+i] * V[r*d1+j] * W[r*d2+k] == scale * T[(k*d0+i)*d1+j]",
+  "commands": {
+    "verify": "python3 arena/verify_exact.py docs/targets/m444_strassen.json <witness.json> --json",
+    "residual": "python3 arena/residual.py docs/targets/m444_strassen.json <candidate.json> --json",
+    "evolve_step": "python3 arena/evolve_step.py --fighter-c wasm_src/starter_fighter.c --target m444_strassen --time-sec 4 --json",
+    "lean_certify": "python3 lean/certify_record.py docs/targets.json <witness.json> --out cert.lean"
+  },
+  "http_endpoints": {
+    "lease_work_unit": "https://rankring.org/api/v1/work?client=agent&target=m444_strassen",
+    "target_json": "https://rankring.org/targets/m444_strassen.json",
+    "warm_witness_json": "https://rankring.org/witnesses/m444_strassen_best.json",
+    "submit_witness": "https://rankring.org/api/v1/submissions",
+    "fight_browser": "https://rankring.fun/?p=m444_strassen&mode=frontier_warm"
+  }
+}

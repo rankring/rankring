@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rankring.org/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/contribute/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/records/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/stories/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/llms.txt</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/openapi.json</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/records.json</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/extended-catalog.json</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/targets/index.json</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/dead-ends.json</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/oct_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/sym3_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/conv32_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/split_oct_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/sl3_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/poly5_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/conv2d_2x2.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/sym4_z1.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/m444_strassen.md</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://rankring.org/bounties/sed_z1.md</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/stories/cl41-162-sedenions-101-ten-ai-scope/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/stories/zorn-21-lut6-128-cise-64-0/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://rankring.org/stories/zero-of-155m-closed-188x-silicon/</loc><lastmod>2026-12-28</lastmod></url>

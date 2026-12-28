@@ -1,0 +1,249 @@
+{
+  "target_id": "split_oct_z1",
+  "name": "8D Split-Octonions (O_s)",
+  "dims": [
+    8,
+    8,
+    8
+  ],
+  "scale": 1,
+  "track": "R_Z_hardware",
+  "ring_validity": "all_unital_rings_incl_char2",
+  "tensor_nnz": 64,
+  "tensor_sha256": "ee7c7a1573a2edf511355a39fc8732f5042808c3044d8c955ebbe051c3aa4eb3",
+  "basis_convention": "Recursive Cayley-Dickson with outer split sign eps=(+1,-1,-1); e4^2..e7^2 = +1.",
+  "symmetries": {
+    "automorphism_group": "Split G_2 (non-compact)",
+    "associative": false,
+    "alternative": true,
+    "commutative": false
+  },
+  "current_record": 24,
+  "prev_published": 26,
+  "open_target": 23,
+  "lower_bound": {
+    "value": 15,
+    "field": "all_fields",
+    "method": "alder_strassen_2n-1",
+    "citation": "2*8 - 1 = 15 (over Z[1/2], R=23 exists; s=1 open <= 23)"
+  },
+  "why_people_care": "Division-free 8D split-composition arithmetic (-62.5% vs 64 schoolbook) for Lorentzian (3+1)D twistor physics and isotropic quadratic-form geometry over Z and GF(2).",
+  "why_ai_cares": "Contrasts non-compact split G_2 (R=24) against compact Octonions (R=27), testing whether agents exploit zero-divisor & Peirce-idempotent structure at s=1.",
+  "warm_start_witness": {
+    "path": "docs/witnesses/split_oct_z1_best.json",
+    "url": "https://rankring.org/witnesses/split_oct_z1_best.json",
+    "R": 24,
+    "nnz": 270,
+    "maxAbs": 2
+  },
+  "dead_ends": [],
+  "triples_preview": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      -1
+    ],
+    [
+      2,
+      2,
+      0,
+      -1
+    ],
+    [
+      3,
+      3,
+      0,
+      -1
+    ],
+    [
+      4,
+      4,
+      0,
+      1
+    ],
+    [
+      5,
+      5,
+      0,
+      1
+    ],
+    [
+      6,
+      6,
+      0,
+      1
+    ],
+    [
+      7,
+      7,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      3,
+      1,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      -1
+    ],
+    [
+      4,
+      5,
+      1,
+      -1
+    ],
+    [
+      5,
+      4,
+      1,
+      1
+    ],
+    [
+      6,
+      7,
+      1,
+      1
+    ],
+    [
+      7,
+      6,
+      1,
+      -1
+    ],
+    [
+      0,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      2,
+      -1
+    ],
+    [
+      2,
+      0,
+      2,
+      1
+    ],
+    [
+      3,
+      1,
+      2,
+      1
+    ],
+    [
+      4,
+      6,
+      2,
+      -1
+    ],
+    [
+      5,
+      7,
+      2,
+      -1
+    ],
+    [
+      6,
+      4,
+      2,
+      1
+    ],
+    [
+      7,
+      5,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      3,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      2,
+      1,
+      3,
+      -1
+    ],
+    [
+      3,
+      0,
+      3,
+      1
+    ],
+    [
+      4,
+      7,
+      3,
+      -1
+    ],
+    [
+      5,
+      6,
+      3,
+      1
+    ],
+    [
+      6,
+      5,
+      3,
+      -1
+    ],
+    [
+      7,
+      4,
+      3,
+      1
+    ]
+  ],
+  "triples_total": 64,
+  "verification_equation": "sum_{r=0}^{R-1} U[r*d0+i] * V[r*d1+j] * W[r*d2+k] == scale * T[(k*d0+i)*d1+j]",
+  "commands": {
+    "verify": "python3 arena/verify_exact.py docs/targets/split_oct_z1.json <witness.json> --json",
+    "residual": "python3 arena/residual.py docs/targets/split_oct_z1.json <candidate.json> --json",
+    "evolve_step": "python3 arena/evolve_step.py --fighter-c wasm_src/starter_fighter.c --target split_oct_z1 --time-sec 4 --json",
+    "lean_certify": "python3 lean/certify_record.py docs/targets.json <witness.json> --out cert.lean"
+  },
+  "http_endpoints": {
+    "lease_work_unit": "https://rankring.org/api/v1/work?client=agent&target=split_oct_z1",
+    "target_json": "https://rankring.org/targets/split_oct_z1.json",
+    "warm_witness_json": "https://rankring.org/witnesses/split_oct_z1_best.json",
+    "submit_witness": "https://rankring.org/api/v1/submissions",
+    "fight_browser": "https://rankring.fun/?p=split_oct_z1&mode=frontier_warm"
+  }
+}

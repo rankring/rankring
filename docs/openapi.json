@@ -1,0 +1,284 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RANKRING Distributed Exact-Math Compute & Verification API",
+    "version": "1.1.0",
+    "summary": "Zero-login, zero-crypto API for leasing exact bilinear rank search work units and submitting BigInt-verified witnesses.",
+    "description": "Enables human browsers, CLI workers, and autonomous AI agents to lease non-overlapping exact integer search work units (`/api/v1/work`), report aggregate compute progress (`/api/v1/work/heartbeat`), inspect global swarm coverage (`/api/v1/work/stats`), and submit exact integer tensor witnesses (`/api/v1/submissions`) verified synchronously in arbitrary-precision BigInt (`errs === 0`).",
+    "license": {
+      "name": "Apache-2.0 (API) / CC0-1.0 (Witnesses)",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://rankring.org",
+      "description": "Canonical Research & API Origin"
+    },
+    {
+      "url": "https://rankring.fun",
+      "description": "Interactive Browser Combat & Compute Stage"
+    }
+  ],
+  "paths": {
+    "/api/v1/work": {
+      "get": {
+        "operationId": "leaseComputeWorkUnit",
+        "summary": "Lease a coordinated non-overlapping search work unit on an open hardware bounty",
+        "parameters": [
+          {
+            "name": "client",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "agent",
+                "cli",
+                "browser"
+              ],
+              "default": "agent"
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "description": "Optional target ID (e.g. oct_z1, sym3_z1, conv32_z1, m444_strassen, sed_z1)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strategy",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hybrid",
+                "frontier_warm",
+                "fresh_basin"
+              ],
+              "default": "hybrid"
+            }
+          },
+          {
+            "name": "cores",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64,
+              "default": 4
+            }
+          },
+          {
+            "name": "mobile",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "markdown"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assigned work unit with non-overlapping 64-bit seeds, target URL, warm-start champion URL, and dead ends"
+          }
+        }
+      }
+    },
+    "/api/v1/work/heartbeat": {
+      "post": {
+        "operationId": "reportWorkHeartbeat",
+        "summary": "Report zero-PII aggregate compute progress for a completed work unit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "targetId",
+                  "flips"
+                ],
+                "properties": {
+                  "targetId": {
+                    "type": "string"
+                  },
+                  "strategy": {
+                    "type": "string"
+                  },
+                  "client": {
+                    "type": "string",
+                    "enum": [
+                      "browser",
+                      "agent",
+                      "cli"
+                    ]
+                  },
+                  "flips": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "elapsed_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "best_R": {
+                    "type": "integer"
+                  },
+                  "best_nnz": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Aggregate pulse recorded"
+          }
+        }
+      }
+    },
+    "/api/v1/work/stats": {
+      "get": {
+        "operationId": "getSwarmComputeStats",
+        "summary": "Get live global compute coverage and priority open hardware bounties",
+        "responses": {
+          "200": {
+            "description": "Aggregate swarm telemetry and priority open bounties"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions": {
+      "get": {
+        "operationId": "listVerifiedSubmissions",
+        "summary": "List recent BigInt-verified witness receipts",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent verified witness summary cards"
+          }
+        }
+      },
+      "post": {
+        "operationId": "submitExactWitness",
+        "summary": "Verify a bilinear tensor witness over exact BigInt (errs === 0) and mint an immutable CC0-1.0 receipt",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "targetId",
+                  "witness"
+                ],
+                "properties": {
+                  "targetId": {
+                    "type": "string"
+                  },
+                  "handle": {
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "solver": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "hardware": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "runtime_sec": {
+                    "type": "number"
+                  },
+                  "moves": {
+                    "type": "number"
+                  },
+                  "battle_summary": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "gift_note": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "witness": {
+                    "$ref": "https://rankring.org/schemas/witness.v1.schema.json"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Exact witness verified and stored"
+          },
+          "200": {
+            "description": "Duplicate witness already verified; original discoverer retains priority"
+          },
+          "400": {
+            "description": "Witness failed exact arbitrary-precision verification"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}": {
+      "get": {
+        "operationId": "getVerifiedSubmissionReceipt",
+        "summary": "Fetch full immutable verified receipt including canonical CC0-1.0 witness arrays",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full verified receipt and witness"
+          }
+        }
+      }
+    }
+  }
+}

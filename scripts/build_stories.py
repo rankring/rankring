@@ -187,6 +187,7 @@ def make_og_svg(title: str, receipt_line: str, badge: str, score_num: Any) -> st
         for i, line in enumerate(wrapped)
     )
     score_s = html.escape(str(score_num))
+    short_rec = receipt_line if len(receipt_line) <= 58 else receipt_line[:55].rstrip() + "..."
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="g" cx="50%" cy="15%" r="75%">
@@ -203,14 +204,15 @@ def make_og_svg(title: str, receipt_line: str, badge: str, score_num: Any) -> st
   <!-- Sheared Shattering Ring Emblem -->
   <g transform="translate(972,312)">
     <circle cx="0" cy="0" r="144" fill="none" stroke="#D4A24C" stroke-opacity="0.22" stroke-width="1.5"/>
+    <line x1="-126" y1="126" x2="126" y2="-126" stroke="#D91434" stroke-opacity="0.55" stroke-width="6"/>
     <circle cx="0" cy="0" r="120" fill="none" stroke="#F3EDE2" stroke-opacity="0.72" stroke-width="18" stroke-dasharray="16 8" stroke-dashoffset="12"/>
     <circle cx="0" cy="0" r="102" fill="none" stroke="#D4A24C" stroke-opacity="0.65" stroke-width="2.5"/>
-    <line x1="-112" y1="112" x2="112" y2="-112" stroke="#D91434" stroke-width="7"/>
-    <text x="0" y="34" text-anchor="middle" fill="#D4A24C" font-family="Georgia,serif" font-size="96" font-weight="700">{score_s}</text>
-    <text x="0" y="72" text-anchor="middle" fill="#948C83" font-family="ui-monospace,Menlo,monospace" font-size="16" letter-spacing="3">VERIFIED SCORE</text>
+    <circle cx="0" cy="0" r="88" fill="#0B0A09" fill-opacity="0.88"/>
+    <text x="0" y="28" text-anchor="middle" fill="#D4A24C" font-family="Georgia,serif" font-size="94" font-weight="700">{score_s}</text>
+    <text x="0" y="64" text-anchor="middle" fill="#948C83" font-family="ui-monospace,Menlo,monospace" font-size="14" letter-spacing="2.5">VERIFIED SCORE</text>
   </g>
   <line x1="64" y1="522" x2="1136" y2="522" stroke="#282420" stroke-width="1"/>
-  <text x="64" y="566" fill="#948C83" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="21">{html.escape(receipt_line)}</text>
+  <text x="64" y="566" fill="#948C83" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20">{html.escape(short_rec)}</text>
   <text x="1136" y="566" text-anchor="end" fill="#D91434" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700">RANKRING.FUN</text>
 </svg>
 """
@@ -467,9 +469,10 @@ def build_story_page(dossier: Dict[str, Any], md_text: str, related: List[Dict[s
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">← LA PRESS CORPS</a>
-    <nav style="display:flex;align-items:center;gap:14px">
-      <a href="../../records/index.html">RECORDS</a>
-      <a class="fight-pill" href="{FIGHT_BASE}/?p={html.escape(target_id)}&story={html.escape(slug)}">PLAY LIVE ▸</a>
+    <nav style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <a href="../../contribute/index.html" style="color:var(--emerald);font-weight:700">CONTRIBUTE</a>
+      <a href="../../records/index.html">PROOF WALL</a>
+      <a class="fight-pill" href="../../?p={html.escape(target_id)}&amp;mode=frontier_warm&amp;story={html.escape(slug)}">FIGHT &amp; COMPUTE ▸</a>
     </nav>
   </header>
   <main>
@@ -511,7 +514,7 @@ def build_story_page(dossier: Dict[str, Any], md_text: str, related: List[Dict[s
     </aside>
   </main>
   <div class="sticky-cta">
-    <a class="fight-btn" href="{html.escape(fight_href)}">FIGHT THIS ON YOUR DEVICE</a>
+    <a class="fight-btn" href="../../?p={html.escape(target_id)}&amp;mode=frontier_warm&amp;story={html.escape(slug)}">CONTRIBUTE COMPUTE ON THIS TARGET</a>
     <button class="share-btn" type="button" id="shareBtn">SHARE</button>
   </div>
   <script>
@@ -605,6 +608,13 @@ def main() -> None:
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>The Los Angeles Press Corps — RANKRING Dispatches</title>
   <meta name="description" content="Human-first reporting on AI fighting bots breaking decades-old mathematical and silicon records — backed by exact Lean 4 proofs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Los Angeles Press Corps — RANKRING Dispatches" />
+  <meta property="og:description" content="Human-first reporting on AI fighting bots breaking decades-old mathematical and silicon records — backed by exact Lean 4 proofs." />
+  <meta property="og:url" content="{SITE_BASE}/stories/" />
+  <meta property="og:image" content="{SITE_BASE}/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="{SITE_BASE}/stories/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" />
@@ -791,11 +801,12 @@ def main() -> None:
 </head>
 <body>
   <header class="nav-bar">
-    <a class="back" href="{FIGHT_BASE}/">← RANKRING ARENA</a>
-    <nav class="nav-right">
+    <a class="back" href="../">← RANKRING ARENA</a>
+    <nav class="nav-right" style="flex-wrap:wrap">
+      <a href="../contribute/index.html" style="color:var(--emerald);font-weight:700">CONTRIBUTE &amp; AGENTS</a>
       <a href="../records/index.html">PROOF WALL</a>
       <a href="../llms.txt">LLMS.TXT</a>
-      <a class="nav-fight" href="{FIGHT_BASE}/">FIGHT LIVE ▸</a>
+      <a class="nav-fight" href="../?autopilot=1">CONTRIBUTE COMPUTE ▸</a>
     </nav>
   </header>
 
@@ -824,7 +835,7 @@ def main() -> None:
         <div class="cover-by">{html.escape(cd['byline'])} · VERIFIED SCORE R={crec['R']} · LEAN 4 [PROPEXT]</div>
         <div class="cover-actions">
           <a class="btn-gold" href="{html.escape(cd['slug'])}/">READ COVER STORY →</a>
-          <a class="btn-red" href="{FIGHT_BASE}/?p={html.escape(cd['target_id'])}">PLAY THIS PROBLEM ▸</a>
+          <a class="btn-red" href="../?p={html.escape(cd['target_id'])}&amp;mode=frontier_warm">HUNT THIS RECORD ▸</a>
         </div>
       </div>
     </section>

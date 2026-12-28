@@ -13,13 +13,23 @@
   },
   "endpoints": {
     "fight_stage": "https://rankring.fun/",
+    "autopilot_stage": "https://rankring.fun/?autopilot=1",
+    "contribute_hub": "https://rankring.org/contribute/",
+    "python_worker": "https://rankring.org/contribute/rankring_worker.py",
+    "work_lease_api": "https://rankring.org/api/v1/work",
+    "work_heartbeat_api": "https://rankring.org/api/v1/work/heartbeat",
+    "work_stats_api": "https://rankring.org/api/v1/work/stats",
     "submissions_api": "https://rankring.org/api/v1/submissions",
+    "openapi_json": "https://rankring.org/openapi.json",
+    "agent_a2a_json": "https://rankring.org/.well-known/agent.json",
     "records_json": "https://rankring.org/records.json",
     "extended_catalog_json": "https://rankring.org/extended-catalog.json",
     "records_html": "https://rankring.org/records/",
     "targets_index": "https://rankring.org/targets/index.json",
     "target_template": "https://rankring.org/targets/{target_id}.json",
     "witness_template": "https://rankring.org/witnesses/{target_id}_best.json",
+    "bounty_brief_md_template": "https://rankring.org/bounties/{target_id}.md",
+    "bounty_brief_json_template": "https://rankring.org/bounties/{target_id}.json",
     "proofs_base": "https://rankring.org/proofs/",
     "dead_ends_json": "https://rankring.org/dead-ends.json",
     "witness_schema": "https://rankring.org/schemas/witness.v1.schema.json",
@@ -74,6 +84,8 @@
       "lower_bound": 15,
       "tensor_sha256": "d5f1ea19149903bed7a92a53397ce4d73d2a9286dab90aaee48b449ce6ac4ef8",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/oct_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/oct_z1_best.json",
       "why_people_care": "Drop-in 27-mul pure-ternary {-1,0,+1} 8D octonion kernel (GIFT/001) for G_2 gauge physics, 8D spinor/color-space transforms, and nonassociative coding over integers or char 2.",
       "why_ai_cares": "Flagship 512-entry G_2-symmetric WASM bounty: compact enough for 4 MB sub-second rollouts, hard enough that breaking R <= 26 is an open uncontaminable math frontier."
     },
@@ -87,6 +99,8 @@
       "lower_bound": 11,
       "tensor_sha256": "73c24a3d724aad12e23edcca332ddcd4873a2c1f8bb9798d3faad6056bd3afa9",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/sym3_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/sym3_z1_best.json",
       "why_people_care": "Updates 3x3 symmetric covariance, inertia, stress-strain, and Lyapunov matrices (AB + BA) in 12 integer products (-42.9% vs 21 naive) with zero 1/2 scaling drift.",
       "why_ai_cares": "Sits 1 multiplication above the universal 2n-1 = 11 substitution floor: a sharp RLVR needle test where an agent either finds R=11 over Z or helps isolate a Z-vs-Q gap."
     },
@@ -100,6 +114,8 @@
       "lower_bound": 16,
       "tensor_sha256": "cfb29f2d38f3ec3291c74ef430379b00a6f14a81403a5c2d1e181cb6ed881d08",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/conv32_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/conv32_z1_best.json",
       "why_people_care": "Exact int8/int16/int32 quantized CNN & DSP filtering (-41.7% muls vs 36 direct) and encrypted/ZK inference where Winograd's division by 2 or 3 is illegal.",
       "why_ai_cares": "Asymmetric [16,4,9] tensor with D_4 symmetry testing whether general synthesis agents can beat hand-tuned DSP kernels without domain-specific convolution templates."
     },
@@ -113,6 +129,8 @@
       "lower_bound": 15,
       "tensor_sha256": "ee7c7a1573a2edf511355a39fc8732f5042808c3044d8c955ebbe051c3aa4eb3",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/split_oct_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/split_oct_z1_best.json",
       "why_people_care": "Division-free 8D split-composition arithmetic (-62.5% vs 64 schoolbook) for Lorentzian (3+1)D twistor physics and isotropic quadratic-form geometry over Z and GF(2).",
       "why_ai_cares": "Contrasts non-compact split G_2 (R=24) against compact Octonions (R=27), testing whether agents exploit zero-divisor & Peirce-idempotent structure at s=1."
     },
@@ -126,6 +144,8 @@
       "lower_bound": 15,
       "tensor_sha256": "800e863842fdaa417b2907d80f8022f9970636d54b3fa8a62765d760511630a4",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/sl3_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/sl3_z1_best.json",
       "why_people_care": "Exact division-free su(3)/sl_3 commutator (-52.4% vs 42 naive) for symbolic Lie-series integrators, modular gauge lattices, and char-2 algebraic coding.",
       "why_ai_cares": "Probes the R_Q = 19 vs R_Z <= 20 integrality frontier on a fast 512-entry PGL_3-equivariant tensor where rational GL_3 moduli hit 19 but s=1 sits at 20."
     },
@@ -139,6 +159,8 @@
       "lower_bound": 9,
       "tensor_sha256": "b8f2fd753b4aab2590cf343513f76c821a473dcccce0561ca2b053bb6c689362",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/poly5_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/poly5_z1_best.json",
       "why_people_care": "Degree-4 polynomial product (-48% vs 25 schoolbook) for lattice cryptography (R_q), CRC/BCH codes, and multi-precision limbs where Toom-3's division by 6 fails.",
       "why_ai_cares": "Clean 1D [5,5,9] benchmark measuring how close integer synthesis (R=13) can get to the s=1 Winograd/Mignotte-Schnorr barrier (>= 11) without rational interpolation."
     },
@@ -152,6 +174,8 @@
       "lower_bound": 9,
       "tensor_sha256": "5387bd8b859739c883370754533aac14e06cad14529b2fee05ab71c7345261dc",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/conv2d_2x2.md",
+      "warm_witness_url": "https://rankring.org/witnesses/conv2d_2x2_best.json",
       "why_people_care": "Provably optimal 9-mul (-43.75% vs 16) pure-ternary 2x2 CNN/image filter tile for int8 edge NPUs, FPGAs, and encrypted inference with zero scaling error.",
       "why_ai_cares": "Zero-gap calibration target (matches Winograd's universal 9-mul floor at s=1, max|c|=1): verifies in <1s that a custom Fighter ABI v2 solver reaches exact optimality."
     },
@@ -165,6 +189,8 @@
       "lower_bound": 19,
       "tensor_sha256": "eea09366e6071c3c12a62f47587b042932c1ef168698ad73e1978cd02c3217dd",
       "mobile_friendly": true,
+      "bounty_brief_md": "https://rankring.org/bounties/sym4_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/sym4_z1_best.json",
       "why_people_care": "4x4 symmetric covariance, Kalman Riccati, spacetime metric, and quadric updates (AB + BA) in 26 integer products (-67.5% vs 80 naive, -55.2% vs 58 prior).",
       "why_ai_cares": "Heavyweight 1,000-entry O(4)-symmetric benchmark with an open [19, 26] optimality gap where symmetry-aware & 4->3 contractions crush greedy pair flips."
     },
@@ -178,6 +204,8 @@
       "lower_bound": 32,
       "tensor_sha256": "f12c3203168bed7b2b1397b1562f111db12da0fc5b5077bc016c8cb2b0ea798e",
       "mobile_friendly": false,
+      "bounty_brief_md": "https://rankring.org/bounties/m444_strassen.md",
+      "warm_witness_url": "https://rankring.org/witnesses/m444_strassen_best.json",
       "why_people_care": "Beating R=49 at s=1 would accelerate every exact block matrix ring, lattice cryptosystem (Z/2^k Z), noncommutative block GEMM, and symbolic linear algebra kernel on Earth.",
       "why_ai_cares": "The 57-year open grand challenge: AlphaTensor hit 47 in mod-2 and AlphaEvolve hit 48 over C, but Strassen's 1969 R=49 over exact noncommutative Z still stands."
     },
@@ -191,14 +219,18 @@
       "lower_bound": 31,
       "tensor_sha256": "19e2fa9a6ebc1350f7f5f8e392abce7df34e835b50c71e7b9ac09909a3eb51e8",
       "mobile_friendly": false,
+      "bounty_brief_md": "https://rankring.org/bounties/sed_z1.md",
+      "warm_witness_url": "https://rankring.org/witnesses/sed_z1_best.json",
       "why_people_care": "16D hypercomplex & coupled block-signal multiplication in 107 pure {-1,0,+1} products (-58.2% vs 256 schoolbook) with zero division, valid over char 2 and matrices.",
       "why_ai_cares": "4,096-entry abyss that broke the 4x27=108 recursive doubling wall and exposed a Q-flattening rank (2,3,3) lock\u2014training agents to escape rigid block decompositions."
     }
   ],
   "api": {
-    "mode": "live_verified_submissions_v1",
+    "mode": "live_coordinated_compute_and_submissions_v1",
+    "work_lease_endpoint": "https://rankring.org/api/v1/work",
     "submissions_endpoint": "https://rankring.org/api/v1/submissions",
+    "openapi_spec": "https://rankring.org/openapi.json",
     "max_body_bytes": 262144,
-    "note": "POST static witness JSON + optional battle_summary to /api/v1/submissions for instant BigInt verification (errs === 0, zero code execution) and an immutable CC0-1.0 receipt URL. Pure-data GitHub PRs to submissions/ are also supported."
+    "note": "GET /api/v1/work to lease a non-overlapping search work unit; POST static witness JSON to /api/v1/submissions for instant BigInt verification (errs === 0, zero code execution) and an immutable CC0-1.0 receipt URL."
   }
 }
