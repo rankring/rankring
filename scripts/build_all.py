@@ -63,7 +63,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
             links.append(f'<a class="chip" href="../{html.escape(r["witness_file"])}">WITNESS JSON</a>')
         if r.get("target_id"):
             links.append(f'<a class="chip" href="../targets/{html.escape(r["target_id"])}.json">TARGET COO</a>')
-            links.append(f'<a class="chip chip-fight" href="../index.html?p={html.escape(r["target_id"])}">FIGHT THIS ▸</a>')
+            links.append(f'<a class="chip chip-fight" href="{FIGHT_BASE}/?p={html.escape(r["target_id"])}">FIGHT THIS ▸</a>')
         if r.get("story_slug"):
             links.append(f'<a class="chip" href="../stories/{html.escape(r["story_slug"])}/">DISPATCH</a>')
 
@@ -278,7 +278,7 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
 </head>
 <body>
   <header>
-    <a class="back" href="../index.html">← BACK TO FIGHT</a>
+    <a class="back" href="{FIGHT_BASE}/">← BACK TO FIGHT</a>
     <nav class="nav-r">
       <a href="../stories/index.html">DISPATCHES</a>
       <a href="../records.json">RECORDS.JSON</a>

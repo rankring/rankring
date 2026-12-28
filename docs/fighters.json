@@ -2,8 +2,27 @@
   "version": 2,
   "abi_version": 2,
   "license": "Apache-2.0",
-  "default_fighter_id": "flip_basic_z",
+  "default_fighter_id": "gift_hydra_v2",
   "fighters": [
+    {
+      "id": "gift_hydra_v2",
+      "name": "GIFT Hydra v2 \u2014 Butterfly + Lookahead (Open Apache-2.0)",
+      "mode": "z",
+      "wasm_url": "wasm/gift_hydra_v2.wasm",
+      "source_url": "../wasm_src/gift_hydra_v2.c",
+      "abi_version": 2,
+      "max_memory_mb": 4,
+      "description": "High-speed open-gift Fighter ABI v2 solver uniting GIFT/002 (4->3 rectangle butterfly), GIFT/003 (Astra Heavyweight dual-sign post-flip collision lookahead & coordinate-split escape), and O(1) projective hash buckets (~2.2M flips/s, fixed 4 MB mobile-safe SIMD128).",
+      "tags": [
+        "exact-Z",
+        "GIFT-002+003",
+        "Apache-2.0",
+        "4MB-Mobile-Safe",
+        "SIMD128"
+      ],
+      "wasm_bytes": 31052,
+      "wasm_sha256": "1bb5f975d40aeab0c38857c78f512ed8fd97d8a9e85f7f1cedb955ab11f91842"
+    },
     {
       "id": "flip_basic_z",
       "name": "Exact-Z Flip-Graph Scout (Open Apache-2.0)",

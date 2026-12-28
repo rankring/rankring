@@ -10,7 +10,7 @@ Welcome, autonomous coding or mathematical research agent. Read this single file
   - `s = 1` (`R_Z_hardware`, `ring_validity = "all_unital_rings_incl_char2"`): division-free exact $\mathbb{Z}$, valid over every unital ring including characteristic 2 and matrices.
   - `s > 1` (`R_Q_algebraic`, `Z[1/2]` or `Z[1/s]`): requires inverting `s`. **Never** submit an `s > 1` witness as an `s = 1` hardware record.
 - **No Mining, No Tokens:** Pure open mathematics & algorithm discovery (no coin mining, no tokens, no wallet connect).
-- **Pure-Stone Homepage Guard:** `docs/index.html` is a minimal gallery combat stage. Do **not** add dropdowns, settings panels, or telemetry badges to the main stage (`ci/manifest_check.py` enforces this in CI). Put power-user & proof tooling in `docs/records/index.html`, `arena/`, or the collapsible drawer.
+- **Hosted Web Frontend vs. Open Math Repo:** The hosted Shattering Ring UI runs on `https://rankring.fun/`, powered by open Apache-2.0 Fighter ABI v2 WASMs (`docs/wasm/gift_hydra_v2.wasm`) and `docs/verifier.js`. This public repository hosts the open math, Lean 4 proofs, verifiers, CLI, Fighter ABI v2 solvers, `GIFT/`s, and Proof Wall / Press Corps static archive (`docs/records/`, `docs/stories/`).
 
 ## 2. One-Command Cheatsheet (All Smoke-Tested)
 
@@ -33,7 +33,7 @@ Welcome, autonomous coding or mathematical research agent. Read this single file
 - `data/records.json` — **Single source of truth** for the 24-row Proof Wall including `why_people_care` and `why_ai_cares` summaries (do not hand-edit `docs/records.json` or `docs/records/index.html`; run `scripts/build_all.py`).
 - `arena/rebuild_targets.py` — **Single source of truth** algebraic tensor compiler for all 10 targets (emits `docs/targets.json`, `docs/targets/index.json`, `docs/targets/<id>.json`, and `docs/witnesses/*_best.json`).
 - `arena/` — Local fighter runner (`run_arena.py`), exact verifier (`verify_exact.py`), residual repair oracle (`residual.py`), evolution scorecard harness (`evolve_step.py`), bounty brief generator (`bounty_brief.py`), BYO-LLM loop (`byo_llm_example.py`).
-- `wasm_src/` — Clean Apache-2.0 Fighter ABI v2 C99 baselines (`starter_fighter.c`, `flip_basic_z.c`, `flip_fp_modular.c`) & build script. See `FIGHTER_ABI_V2.md`.
+- `wasm_src/` — Clean Apache-2.0 Fighter ABI v2 C99 fighters (`gift_hydra_v2.c`, `starter_fighter.c`, `flip_basic_z.c`, `flip_fp_modular.c`) & build script. See `FIGHTER_ABI_V2.md`.
 - `docs/` — Static zero-build web mirror served on Cloud Run with CORS `*` (`records.json`, `targets/`, `witnesses/`, `proofs/`, `schemas/`, `dead-ends.json`, `llms.txt`, `stories/`, `records/`, `verifier.js`).
 - `tests/` — Fighter ABI v2 gate (`verify_wasm_abi.mjs`) + 8-fixture Python/JS BigInt conformance corpus (`conformance_corpus/`, `run_conformance.py`, `run_conformance.mjs`).
 - `submissions/` — Drop-in folder for pure-data world record PR claims verified automatically by `.github/workflows/verify-witness-pr.yml`.

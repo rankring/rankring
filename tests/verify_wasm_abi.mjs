@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // RANKRING — Automated Fighter ABI v2 + Exact BigInt Verification Gate (Apache-2.0)
 // Usage:
-//   node tests/verify_wasm_abi.mjs                                 (test all 3 public WASMs)
+//   node tests/verify_wasm_abi.mjs                                 (test all 4 public WASMs)
 //   node tests/verify_wasm_abi.mjs --wasm my.wasm --mode z         (test a custom Fighter ABI v2 binary)
 //   node tests/verify_wasm_abi.mjs --wasm my.wasm --mode z --json  (machine-readable scorecard)
 import fs from "node:fs";
@@ -113,6 +113,7 @@ try {
     const abs = path.resolve(process.cwd(), args.wasm);
     report.push(await testWasm(abs, args.mode, args));
   } else {
+    report.push(await testWasm(path.join(ROOT, "docs/wasm/gift_hydra_v2.wasm"), "z", args));
     report.push(await testWasm(path.join(ROOT, "docs/wasm/flip_basic_z_mobile.wasm"), "z", args));
     report.push(await testWasm(path.join(ROOT, "docs/wasm/flip_fp_mobile.wasm"), "fp", args));
     report.push(await testWasm(path.join(ROOT, "docs/wasm/starter_fighter.wasm"), "z", args));

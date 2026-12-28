@@ -37,6 +37,7 @@ STORIES_DIR.mkdir(parents=True, exist_ok=True)
 WELL_KNOWN_DIR.mkdir(parents=True, exist_ok=True)
 
 SITE_BASE = "https://rankring.org"
+FIGHT_BASE = "https://rankring.fun"
 REPO_BASE = "https://github.com/rankring/rankring"
 
 
@@ -317,7 +318,7 @@ def build_story_page(dossier: Dict[str, Any], md_text: str) -> str:
     tag = dossier["tag"]
     rec = dossier["receipt"]
     canonical = f"{SITE_BASE}/stories/{slug}/"
-    fight_href = f"../../index.html?p={target_id}&story={slug}&ref=story"
+    fight_href = f"{FIGHT_BASE}/?p={target_id}&story={slug}&ref=story"
 
     # Build receipt line & links
     r_parts = [f"R {rec['R']}", f"s {rec['scale']}"]
@@ -395,11 +396,11 @@ def build_story_page(dossier: Dict[str, Any], md_text: str) -> str:
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../../index.html">RANKRING</a>
+    <a class="brand" href="{FIGHT_BASE}/">RANKRING</a>
     <nav style="display:flex;gap:16px">
       <a href="../../records/index.html">RECORDS</a>
       <a href="../index.html">DISPATCHES</a>
-      <a href="../../index.html?p={html.escape(target_id)}&story={html.escape(slug)}">FIGHT</a>
+      <a href="{FIGHT_BASE}/?p={html.escape(target_id)}&story={html.escape(slug)}">FIGHT</a>
     </nav>
   </header>
   <main>
@@ -512,7 +513,7 @@ p.sub {{ color:var(--muted); margin:0 0 18px; font-size:14px; line-height:1.5; }
 .hl {{ font-size:23px; font-weight:800; line-height:1.22; letter-spacing:0.03em; text-transform:uppercase; margin-bottom:6px; color:var(--ink); }}
 .dek {{ font-size:14.5px; color:var(--muted); line-height:1.5; }}
 </style></head><body>
-<header><a class="back" href="../index.html">← BACK TO FIGHT</a><div style="display:flex;gap:16px"><a href="../records/index.html">RECORDS</a><a href="../llms.txt">LLMS.TXT</a></div></header>
+<header><a class="back" href="{FIGHT_BASE}/">← BACK TO FIGHT</a><div style="display:flex;gap:16px"><a href="../records/index.html">RECORDS</a><a href="../llms.txt">LLMS.TXT</a></div></header>
 <main><h1>Los Angeles Press Corps</h1>
 <p class="sub">Zero-hallucination dispatches pairing live AI-vs-algebra battle drama with exact CC0-1.0 witnesses and zero-Mathlib Lean 4 [propext] proofs.</p>
 <section class="why-strip" aria-label="Why People and AI Read These Dispatches">

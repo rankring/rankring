@@ -104,23 +104,26 @@ def main() -> None:
         if needle not in llms:
             errs.append(f"docs/llms.txt missing '{needle}'")
 
-    # 6. Pure-Stone Minimal-Stage Guard (#108) on docs/index.html
-    idx_html = (DOCS / "index.html").read_text(encoding="utf-8")
-    if 'data-arm="stone"' not in idx_html:
-        errs.append("Minimal-Stage Guard: docs/index.html must default to data-arm='stone'")
-    if "skinToggle" in idx_html or 'data-arm="poster"' in idx_html:
-        errs.append("Minimal-Stage Guard: forbidden poster skin or #skinToggle detected in docs/index.html")
-    frame_m = re.search(r'<div class="frame">(.*?)</div>\s*</main>', idx_html, re.DOTALL)
-    if not frame_m:
-        errs.append("Minimal-Stage Guard: could not locate .frame combat stage in docs/index.html")
-    else:
-        frame_html = frame_m.group(1)
-        if "<select" in frame_html or "<input" in frame_html:
-            errs.append("Minimal-Stage Guard: forbidden <select> or <input> crept onto the main .frame stage!")
-        btn_ids = re.findall(r'<button[^>]+id="([^"]+)"', frame_html)
-        expected_btns = ["boutLabel", "coresBtn", "fightBtn", "idleBtn", "pushBtn"]
-        if btn_ids != expected_btns:
-            errs.append(f"Minimal-Stage Guard: main stage buttons drifted! got={btn_ids}, expected={expected_btns}")
+    # 6. Pure-Stone Minimal-Stage Guard (#108) on docs/index.html (when co-hosted in docs/)
+    stage_status = "PRIVATE_WEB_SPLIT"
+    if (DOCS / "index.html").exists():
+        stage_status = "PASS"
+        idx_html = (DOCS / "index.html").read_text(encoding="utf-8")
+        if 'data-arm="stone"' not in idx_html:
+            errs.append("Minimal-Stage Guard: docs/index.html must default to data-arm='stone'")
+        if "skinToggle" in idx_html or 'data-arm="poster"' in idx_html:
+            errs.append("Minimal-Stage Guard: forbidden poster skin or #skinToggle detected in docs/index.html")
+        frame_m = re.search(r'<div class="frame">(.*?)</div>\s*</main>', idx_html, re.DOTALL)
+        if not frame_m:
+            errs.append("Minimal-Stage Guard: could not locate .frame combat stage in docs/index.html")
+        else:
+            frame_html = frame_m.group(1)
+            if "<select" in frame_html or "<input" in frame_html:
+                errs.append("Minimal-Stage Guard: forbidden <select> or <input> crept onto the main .frame stage!")
+            btn_ids = re.findall(r'<button[^>]+id="([^"]+)"', frame_html)
+            expected_btns = ["boutLabel", "coresBtn", "fightBtn", "idleBtn", "pushBtn"]
+            if btn_ids != expected_btns:
+                errs.append(f"Minimal-Stage Guard: main stage buttons drifted! got={btn_ids}, expected={expected_btns}")
 
     if errs:
         print(f"MANIFEST_CHECK_FAILED ({len(errs)} issues):")
@@ -130,7 +133,7 @@ def main() -> None:
 
     print(
         f"MANIFEST_CHECK_PASSED (records={len(pub_rec['records'])}, targets={len(t_bundle)}, "
-        f"checksums={len(sums_lines)}, minimal_stage_guard=PASS)"
+        f"checksums={len(sums_lines)}, minimal_stage_guard={stage_status})"
     )
 
 

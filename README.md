@@ -142,7 +142,7 @@ Want your algorithm to run inside the live web/mobile Arena (complete with the r
 
 **How data crosses the wall between JavaScript and your WASM:**
 ```text
-Browser Worker (docs/worker.js)
+Browser Worker (rankring.fun or any custom Fighter ABI v2 host)
   1. Reads arena_get_buf_ptr(1)  ──► copies flattened Int32 arrays [U | V | W] into WASM RAM
   2. Calls arena_init(d0, d1, d2, R0, scale, maxCoeff, seed, targetIdx)
   3. Loops arena_step_ms(mode, 25) every frame
@@ -151,7 +151,7 @@ Browser Worker (docs/worker.js)
   5. Independent JS BigInt checks EVERY entry: sum_r U[r,i]*V[r,j]*W[r,k] === scale * T[k,i,j]
 ```
 
-**Start from our 160-line clean Apache-2.0 template ([`wasm_src/starter_fighter.c`](wasm_src/starter_fighter.c)):**
+**Start from our open-gift C99 fighters — either the minimal 160-line template ([`wasm_src/starter_fighter.c`](wasm_src/starter_fighter.c)) or the flagship ~2.2M flips/s [`wasm_src/gift_hydra_v2.c`](wasm_src/gift_hydra_v2.c) (which unites [`GIFT/002`](GIFT/002_diamond_4to3_butterfly_wasm/) `4 → 3` butterflies with [`GIFT/003`](GIFT/003_astra_heavyweight_gpu_solver/) Astra dual-sign collision lookahead, Apache-2.0):**
 ```bash
 # 1. Copy the starter fighter and put your own search logic inside arena_step_ms()
 cp wasm_src/starter_fighter.c wasm_src/my_alien.c
@@ -182,9 +182,9 @@ python3 arena/byo_llm_example.py --target oct_z1 \
   --llm-cmd "ollama run qwen2.5-coder:32b" --time-sec 6
 ```
 
-### Path C — Reskin or Build Your Own Visual Arena Stage
+### Path C — Build Your Own Visual Arena Stage or Client
 
-Want to replace the obsidian wireframe stage with an arcade boss health bar, orbital constellation, or custom visualizer? The entire live client is a zero-build static frontend ([`docs/index.html`](docs/index.html) + [`docs/app.js`](docs/app.js)) listening to clean `postMessage` combat events (`DROP`, `TICK`, `DONE`) from [`docs/worker.js`](docs/worker.js)—fork it and skin the ring however you want with zero bundler required.
+Want to wrap the open Apache-2.0 fighting bots (`docs/wasm/gift_hydra_v2.wasm`, `docs/wasm/starter_fighter.wasm`) in your own arcade HUD, terminal TUI, or orbital visualizer? Every browser and CLI client speaks the same fixed `4 MB` [`FIGHTER_ABI_V2.md`](FIGHTER_ABI_V2.md) contract and verifies witnesses with [`docs/verifier.js`](docs/verifier.js) (`verifyWitnessExact` + `generateStandaloneLean4`) — while the hosted Shattering Ring arena runs live at [`rankring.fun`](https://rankring.fun/).
 
 ---
 
@@ -195,9 +195,9 @@ Want to replace the obsidian wireframe stage with an arcade boss health bar, orb
 pip install -e .
 # Now available: `rankring verify`, `rankring residual`, `rankring submit`, `rankring brief`, `rankring fight`
 
-# 1. Launch the mobile-first web Arena locally (zero build step!)
+# 1. Serve the local Proof Wall, BigInt Verifier & Dispatches (zero build step!)
 python3 -m http.server 8787 --directory docs
-# Open http://127.0.0.1:8787/  (or /records/ for the Proof Wall & live BigInt verifier)
+# Open http://127.0.0.1:8787/records/ (Proof Wall & BigInt verifier) or https://rankring.fun/ (live fight stage)
 
 # 2. Generate a token-tight prompt brief for any bounty (symmetries, bounds, dead ends, ABI)
 python3 arena/bounty_brief.py --target sym3_z1

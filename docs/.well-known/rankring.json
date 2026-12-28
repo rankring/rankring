@@ -29,6 +29,14 @@
   },
   "public_wasm": [
     {
+      "id": "gift_hydra_v2",
+      "url": "https://rankring.org/wasm/gift_hydra_v2.wasm",
+      "mode": "z",
+      "max_memory_bytes": 4194304,
+      "wasm_bytes": 31052,
+      "wasm_sha256": "1bb5f975d40aeab0c38857c78f512ed8fd97d8a9e85f7f1cedb955ab11f91842"
+    },
+    {
       "id": "flip_basic_z",
       "url": "https://rankring.org/wasm/flip_basic_z_mobile.wasm",
       "mode": "z",

@@ -1,0 +1,49 @@
+{
+  "schema": "rankring-gift/v1",
+  "gift_id": "005_rank_to_silicon_c99_neon",
+  "title": "Rank-to-Silicon Shared-Addition SLPs & Drop-In C99 / 128-Bit SIMD Kernels (32D Cl(4,1) 2.32x Scalar / 2.23x NEON & Conv32)",
+  "offered_by": "RANKRING Engineering Desk (Guided by the 10-AI Architectural Review Panel)",
+  "offered_at_utc": "2026-12-28T18:45:00Z",
+  "optional_offering": true,
+  "victor_bout": {
+    "target_id": "cl41_32d_z1",
+    "R": 192,
+    "prior_R": 1024,
+    "scale": 1,
+    "track": "R_Z_hardware",
+    "cycle_or_event": "Round 3 10-AI Architectural Split: Quarantining Hardware SLP Kernels in GIFT/",
+    "witness_path": "docs/proofs/cl41_32d_z1_r192_ternary_witness.json"
+  },
+  "dedication": "A witness proves an exact rank bound; a volunteered straight-line kernel proves it runs fast in silicon without blurring the referee.",
+  "licenses": {
+    "code": "Apache-2.0",
+    "mathematics": "CC0-1.0"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "kind": "mechanism_note_markdown",
+      "sha256": "ff9ed07d2df73fd314f0c7b433e974eddc581b78742694ec10af79fada64ef76",
+      "bytes": 3649
+    },
+    {
+      "path": "cl41_cga32_silicon.c",
+      "kind": "fast_multiply_kernel_c99",
+      "sha256": "18b305d469d23e733700c94b53635b573892fe655e6c9a32d294dfc9335723dc",
+      "bytes": 161737
+    },
+    {
+      "path": "conv32_slp_dags.json",
+      "kind": "slp_dag_bundle_json",
+      "sha256": "6e3c9b738179723533f403671d0378b9afa1e9825e4aaed260acf6120c9a8eef",
+      "bytes": 11230
+    },
+    {
+      "path": "verify_rank_to_silicon.py",
+      "kind": "fast_multiply_kernel_python",
+      "sha256": "083d86cceb0394db5565ea738e0b29de877b64b15066bf5d98e769adce870899",
+      "bytes": 5229,
+      "selftest_arg": "--selftest"
+    }
+  ]
+}
