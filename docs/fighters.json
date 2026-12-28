@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "abi_version": 2,
+  "license": "Apache-2.0",
+  "default_fighter_id": "flip_basic_z",
+  "fighters": [
+    {
+      "id": "flip_basic_z",
+      "name": "Exact-Z Flip-Graph Scout (Open Apache-2.0)",
+      "mode": "z",
+      "wasm_url": "wasm/flip_basic_z_mobile.wasm",
+      "source_url": "../wasm_src/flip_basic_z.c",
+      "abi_version": 2,
+      "max_memory_mb": 4,
+      "description": "Clean open-source textbook Kauers-Moosbauer exact-integer flip-graph solver compiled to 5 KB gzipped SIMD128 WebAssembly (fixed 4 MB mobile anti-jetsam heap, zero WASI).",
+      "tags": [
+        "exact-Z",
+        "Apache-2.0",
+        "4MB-Mobile-Safe",
+        "SIMD128"
+      ],
+      "wasm_bytes": 15496,
+      "wasm_sha256": "bd66be9896d964c2f67db602ea74b6af1c8a3ea76dfea07aed88742432cb9777"
+    },
+    {
+      "id": "flip_fp_modular",
+      "name": "Modular F_3 Flip-Graph Scout (Open Apache-2.0)",
+      "mode": "fp",
+      "wasm_url": "wasm/flip_fp_mobile.wasm",
+      "source_url": "../wasm_src/flip_fp_modular.c",
+      "abi_version": 2,
+      "max_memory_mb": 4,
+      "description": "Clean open-source finite-field (F_2 / F_3) bilinear flip-graph scout exploring low-rank modular basins for downstream lifting (6.8 KB gzipped, fixed 4 MB heap).",
+      "tags": [
+        "modular-F3",
+        "Apache-2.0",
+        "4MB-Mobile-Safe",
+        "SIMD128"
+      ],
+      "wasm_bytes": 25144,
+      "wasm_sha256": "37dcd246d6d4b1a73c4232ea41a60d7ee04168a82f88f36680bb9cb1d36fe5ad"
+    },
+    {
+      "id": "starter_fighter",
+      "name": "Starter Fighter Template (BYO-Solver / LLM)",
+      "mode": "z",
+      "wasm_url": "wasm/starter_fighter.wasm",
+      "source_url": "../wasm_src/starter_fighter.c",
+      "abi_version": 2,
+      "max_memory_mb": 4,
+      "description": "Minimal 130-line documented C99 template implementing Fighter ABI v2 so anyone (human or AI agent) can build and drop in a custom solver.",
+      "tags": [
+        "template",
+        "Apache-2.0",
+        "BYO-LLM"
+      ],
+      "wasm_bytes": 4969,
+      "wasm_sha256": "23a7367ec3fda390e0c2d0334bc30270694949b18e63533fb3d9f56ce33e0a6b"
+    }
+  ]
+}

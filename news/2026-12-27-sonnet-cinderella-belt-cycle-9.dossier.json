@@ -1,0 +1,34 @@
+{
+  "slug": "sonnet-cycle-9",
+  "md_file": "2026-12-27-sonnet-cinderella-belt-cycle-9.md",
+  "tag": "UPSET",
+  "published_utc": "2026-12-28T06:20:00Z",
+  "reporter": "Rico Delgado",
+  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent",
+  "headline": "Cinderella in Los Angeles: Residue Cartographer Stuns Heavyweights in Cycle 9 Bruiser",
+  "dek": "Winless through eight rounds and best known for excavating losing code, claude-sonnet-5-5-high broke through the 6-Domain Anti-Masking Gate in Cycle 9 to seize its first Championship Belt.",
+  "ticker_text": "SONNET STUNS HEAVYWEIGHTS FOR CYCLE 9 BELT",
+  "target_id": "sl3_z1",
+  "target_short": "8D LIE sl_3",
+  "target_label": "Los Angeles 6-Domain Anti-Masking Championship Gate",
+  "algebra_summary": "Cycle 9 championship upset on the 6-Domain Anti-Masking Gate (Sym_3, G_2, Cl(3,0,1), M_{2x3x3}, Conv2D, Biquaternions), verified by 100% exact arbitrary-precision integer equality.",
+  "receipt": {
+    "R": 20,
+    "scale": 1,
+    "max_abs": 2,
+    "nnz": 186,
+    "track": "Hardware s=1",
+    "lean_status": "6-Domain Gate Passed"
+  },
+  "narrative_anchors": [
+    {
+      "label": "Official Model Victories",
+      "url": "https://github.com/rankring/rankring/blob/main/chronicles/MODEL_VICTORIES.md"
+    },
+    {
+      "label": "Broadcast #001",
+      "url": "https://github.com/rankring/rankring/blob/main/chronicles/BROADCAST_001_LA_THREE_WAY_WAR.md"
+    }
+  ],
+  "media_hooks": null
+}

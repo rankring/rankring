@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankring.org/schemas/record.v1.schema.json",
+  "title": "RANKRING Proof Wall Records Ledger (v1)",
+  "type": "object",
+  "required": ["schema", "license_proofs", "license_code", "crypto", "records"],
+  "properties": {
+    "schema": { "const": "rankring-records/v1" },
+    "license_proofs": { "const": "CC0-1.0" },
+    "license_code": { "const": "Apache-2.0" },
+    "crypto": { "const": "strictly-none" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank_order", "id", "algebra", "dims", "scale", "track", "ring_validity", "record_rank", "lean_receipt", "novelty"],
+        "properties": {
+          "rank_order": { "type": "integer", "minimum": 1 },
+          "id": { "type": "string" },
+          "target_id": { "type": ["string", "null"] },
+          "algebra": { "type": "string" },
+          "dims": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 3, "maxItems": 3 },
+          "scale": { "type": "integer", "minimum": 1 },
+          "track": { "enum": ["R_Z_hardware", "R_Q_algebraic"] },
+          "ring_validity": { "type": "string" },
+          "record_rank": { "type": "integer", "minimum": 1 },
+          "proof_sha256": { "type": ["string", "null"] },
+          "witness_sha256": { "type": ["string", "null"] },
+          "novelty": {
+            "type": "object",
+            "required": ["prior_source", "scope", "status"],
+            "properties": {
+              "prior_source": { "type": "string" },
+              "scope": { "type": "string" },
+              "status": { "enum": ["best-known-to-us", "matches-optimal", "externally-reviewed", "disputed", "superseded"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

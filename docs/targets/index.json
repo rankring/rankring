@@ -1,0 +1,226 @@
+{
+  "schema": "rankring-targets-index/v1",
+  "count": 10,
+  "targets": [
+    {
+      "id": "oct_z1",
+      "name": "8D Octonions (O)",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 64,
+      "tensor_sha256": "d5f1ea19149903bed7a92a53397ce4d73d2a9286dab90aaee48b449ce6ac4ef8",
+      "init_R": 64,
+      "prev_published": 29,
+      "world_record": 27,
+      "open_target": 26,
+      "lower_bound_value": 15,
+      "mobile_friendly": true,
+      "difficulty": "LEGENDARY",
+      "url": "targets/oct_z1.json"
+    },
+    {
+      "id": "sym3_z1",
+      "name": "6D Symmetric Jordan Sym_3",
+      "dims": [
+        6,
+        6,
+        6
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 27,
+      "tensor_sha256": "73c24a3d724aad12e23edcca332ddcd4873a2c1f8bb9798d3faad6056bd3afa9",
+      "init_R": 24,
+      "prev_published": 13,
+      "world_record": 12,
+      "open_target": 11,
+      "lower_bound_value": 11,
+      "mobile_friendly": true,
+      "difficulty": "ELITE",
+      "url": "targets/sym3_z1.json"
+    },
+    {
+      "id": "conv32_z1",
+      "name": "2D Convolution F(3x3, 2x2)",
+      "dims": [
+        16,
+        4,
+        9
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 36,
+      "tensor_sha256": "cfb29f2d38f3ec3291c74ef430379b00a6f14a81403a5c2d1e181cb6ed881d08",
+      "init_R": 36,
+      "prev_published": 22,
+      "world_record": 21,
+      "open_target": 20,
+      "lower_bound_value": 16,
+      "mobile_friendly": true,
+      "difficulty": "ELITE",
+      "url": "targets/conv32_z1.json"
+    },
+    {
+      "id": "split_oct_z1",
+      "name": "8D Split-Octonions (O_s)",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 64,
+      "tensor_sha256": "ee7c7a1573a2edf511355a39fc8732f5042808c3044d8c955ebbe051c3aa4eb3",
+      "init_R": 64,
+      "prev_published": 26,
+      "world_record": 24,
+      "open_target": 23,
+      "lower_bound_value": 15,
+      "mobile_friendly": true,
+      "difficulty": "ELITE",
+      "url": "targets/split_oct_z1.json"
+    },
+    {
+      "id": "sl3_z1",
+      "name": "8D Lie Bracket sl_3",
+      "dims": [
+        8,
+        8,
+        8
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 44,
+      "tensor_sha256": "800e863842fdaa417b2907d80f8022f9970636d54b3fa8a62765d760511630a4",
+      "init_R": 42,
+      "prev_published": 20,
+      "world_record": 20,
+      "open_target": 19,
+      "lower_bound_value": 15,
+      "mobile_friendly": true,
+      "difficulty": "RAPID",
+      "url": "targets/sl3_z1.json"
+    },
+    {
+      "id": "poly5_z1",
+      "name": "Degree-4 Exact-Z Poly Mul (Poly_5)",
+      "dims": [
+        5,
+        5,
+        9
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 25,
+      "tensor_sha256": "b8f2fd753b4aab2590cf343513f76c821a473dcccce0561ca2b053bb6c689362",
+      "init_R": 25,
+      "prev_published": 14,
+      "world_record": 13,
+      "open_target": 12,
+      "lower_bound_value": 9,
+      "mobile_friendly": true,
+      "difficulty": "RAPID",
+      "url": "targets/poly5_z1.json"
+    },
+    {
+      "id": "conv2d_2x2",
+      "name": "Exact-Z 2D Convolution F(2x2, 2x2)",
+      "dims": [
+        9,
+        4,
+        4
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 16,
+      "tensor_sha256": "5387bd8b859739c883370754533aac14e06cad14529b2fee05ab71c7345261dc",
+      "init_R": 16,
+      "prev_published": 9,
+      "world_record": 9,
+      "open_target": null,
+      "lower_bound_value": 9,
+      "mobile_friendly": true,
+      "difficulty": "WARMUP",
+      "url": "targets/conv2d_2x2.json"
+    },
+    {
+      "id": "sym4_z1",
+      "name": "10D Symmetric Jordan Algebra Sym_4",
+      "dims": [
+        10,
+        10,
+        10
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 64,
+      "tensor_sha256": "eea09366e6071c3c12a62f47587b042932c1ef168698ad73e1978cd02c3217dd",
+      "init_R": 58,
+      "prev_published": 58,
+      "world_record": 26,
+      "open_target": 25,
+      "lower_bound_value": 19,
+      "mobile_friendly": true,
+      "difficulty": "HEAVYWEIGHT",
+      "url": "targets/sym4_z1.json"
+    },
+    {
+      "id": "m444_strassen",
+      "name": "4x4 Matrix Multiply <4,4,4> (Strassen Wall)",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 64,
+      "tensor_sha256": "f12c3203168bed7b2b1397b1562f111db12da0fc5b5077bc016c8cb2b0ea798e",
+      "init_R": 49,
+      "prev_published": 49,
+      "world_record": 49,
+      "open_target": 48,
+      "lower_bound_value": 32,
+      "mobile_friendly": false,
+      "difficulty": "HOLY GRAIL",
+      "url": "targets/m444_strassen.json"
+    },
+    {
+      "id": "sed_z1",
+      "name": "16D Sedenions (S) \u2014 The Abyss",
+      "dims": [
+        16,
+        16,
+        16
+      ],
+      "scale": 1,
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "tensor_nnz": 256,
+      "tensor_sha256": "19e2fa9a6ebc1350f7f5f8e392abce7df34e835b50c71e7b9ac09909a3eb51e8",
+      "init_R": 108,
+      "prev_published": 115,
+      "world_record": 107,
+      "open_target": 106,
+      "lower_bound_value": 31,
+      "mobile_friendly": false,
+      "difficulty": "ABYSS",
+      "url": "targets/sed_z1.json"
+    }
+  ]
+}

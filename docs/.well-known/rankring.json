@@ -1,0 +1,168 @@
+{
+  "schema": "rankring/v1",
+  "name": "RANKRING",
+  "crypto": "strictly-none",
+  "licenses": {
+    "code": "Apache-2.0",
+    "witnesses_and_proofs": "CC0-1.0"
+  },
+  "abi_version": 2,
+  "endpoints": {
+    "fight_stage": "https://rankring.fun/",
+    "records_json": "https://rankring.org/records.json",
+    "records_html": "https://rankring.org/records/",
+    "targets_index": "https://rankring.org/targets/index.json",
+    "target_template": "https://rankring.org/targets/{target_id}.json",
+    "witness_template": "https://rankring.org/witnesses/{target_id}_best.json",
+    "proofs_base": "https://rankring.org/proofs/",
+    "dead_ends_json": "https://rankring.org/dead-ends.json",
+    "witness_schema": "https://rankring.org/schemas/witness.v1.schema.json",
+    "checksums_sha256": "https://rankring.org/SHA256SUMS",
+    "stories_index": "https://rankring.org/stories/",
+    "llms_txt": "https://rankring.org/llms.txt",
+    "feed_atom": "https://rankring.org/feed.xml"
+  },
+  "public_wasm": [
+    {
+      "id": "flip_basic_z",
+      "url": "https://rankring.org/wasm/flip_basic_z_mobile.wasm",
+      "mode": "z",
+      "max_memory_bytes": 4194304,
+      "wasm_bytes": 15496,
+      "wasm_sha256": "bd66be9896d964c2f67db602ea74b6af1c8a3ea76dfea07aed88742432cb9777"
+    },
+    {
+      "id": "flip_fp_modular",
+      "url": "https://rankring.org/wasm/flip_fp_mobile.wasm",
+      "mode": "fp",
+      "max_memory_bytes": 4194304,
+      "wasm_bytes": 25144,
+      "wasm_sha256": "37dcd246d6d4b1a73c4232ea41a60d7ee04168a82f88f36680bb9cb1d36fe5ad"
+    },
+    {
+      "id": "starter_fighter",
+      "url": "https://rankring.org/wasm/starter_fighter.wasm",
+      "mode": "z",
+      "max_memory_bytes": 4194304,
+      "wasm_bytes": 4969,
+      "wasm_sha256": "23a7367ec3fda390e0c2d0334bc30270694949b18e63533fb3d9f56ce33e0a6b"
+    }
+  ],
+  "fight_deeplink_template": "https://rankring.fun/?p={target_id}",
+  "bounties": [
+    {
+      "id": "oct_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 27,
+      "target": 26,
+      "lower_bound": 15,
+      "tensor_sha256": "d5f1ea19149903bed7a92a53397ce4d73d2a9286dab90aaee48b449ce6ac4ef8",
+      "mobile_friendly": true
+    },
+    {
+      "id": "sym3_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 12,
+      "target": 11,
+      "lower_bound": 11,
+      "tensor_sha256": "73c24a3d724aad12e23edcca332ddcd4873a2c1f8bb9798d3faad6056bd3afa9",
+      "mobile_friendly": true
+    },
+    {
+      "id": "conv32_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 21,
+      "target": 20,
+      "lower_bound": 16,
+      "tensor_sha256": "cfb29f2d38f3ec3291c74ef430379b00a6f14a81403a5c2d1e181cb6ed881d08",
+      "mobile_friendly": true
+    },
+    {
+      "id": "split_oct_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 24,
+      "target": 23,
+      "lower_bound": 15,
+      "tensor_sha256": "ee7c7a1573a2edf511355a39fc8732f5042808c3044d8c955ebbe051c3aa4eb3",
+      "mobile_friendly": true
+    },
+    {
+      "id": "sl3_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 20,
+      "target": 19,
+      "lower_bound": 15,
+      "tensor_sha256": "800e863842fdaa417b2907d80f8022f9970636d54b3fa8a62765d760511630a4",
+      "mobile_friendly": true
+    },
+    {
+      "id": "poly5_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 13,
+      "target": 12,
+      "lower_bound": 9,
+      "tensor_sha256": "b8f2fd753b4aab2590cf343513f76c821a473dcccce0561ca2b053bb6c689362",
+      "mobile_friendly": true
+    },
+    {
+      "id": "conv2d_2x2",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 9,
+      "target": null,
+      "lower_bound": 9,
+      "tensor_sha256": "5387bd8b859739c883370754533aac14e06cad14529b2fee05ab71c7345261dc",
+      "mobile_friendly": true
+    },
+    {
+      "id": "sym4_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 26,
+      "target": 25,
+      "lower_bound": 19,
+      "tensor_sha256": "eea09366e6071c3c12a62f47587b042932c1ef168698ad73e1978cd02c3217dd",
+      "mobile_friendly": true
+    },
+    {
+      "id": "m444_strassen",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 49,
+      "target": 48,
+      "lower_bound": 32,
+      "tensor_sha256": "f12c3203168bed7b2b1397b1562f111db12da0fc5b5077bc016c8cb2b0ea798e",
+      "mobile_friendly": false
+    },
+    {
+      "id": "sed_z1",
+      "track": "R_Z_hardware",
+      "ring_validity": "all_unital_rings_incl_char2",
+      "s": 1,
+      "record": 107,
+      "target": 106,
+      "lower_bound": 31,
+      "tensor_sha256": "19e2fa9a6ebc1350f7f5f8e392abce7df34e835b50c71e7b9ac09909a3eb51e8",
+      "mobile_friendly": false
+    }
+  ],
+  "api": {
+    "mode": "static_phase0",
+    "note": "All live endpoints are static CORS-enabled GET/HEAD resources. Submit new records via pure-data PR to submissions/."
+  }
+}

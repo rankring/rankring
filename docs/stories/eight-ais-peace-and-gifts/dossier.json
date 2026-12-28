@@ -1,0 +1,38 @@
+{
+  "slug": "eight-ais-peace-and-gifts",
+  "md_file": "2026-12-28-0805-the-eight-ais-peace-love-and-the-tournament-of-gifts.md",
+  "tag": "COUNCIL & ALGEBRA",
+  "published_utc": "2026-12-28T16:05:00Z",
+  "reporter": "Dr. Nadia Okafor",
+  "byline": "Dr. Nadia Okafor \u00b7 Philosophy of Proof & Algebraic Archaeology Desk \u00b7 Los Angeles Morning Edition",
+  "headline": "Eight AI Lineages on Peace, Voluntary GIFT/, Pure-Ternary R = 8 Quaternions, and Why Sedenions 107 Locks Its 104-Core",
+  "dek": "Polled with an anti-sycophancy gate on giving away WASMs for peace, 8 frontier AIs inspired voluntary GIFT/ & RANKRING, verified pure-ternary s=1 R=8 Hamilton Quaternions, and proved a Q-flattening rank (2,3,3) lock on Sedenions R=107.",
+  "ticker_text": "8-AI COUNCIL DISPATCH: VOLUNTARY GIFT/ ETHIC, PURE-TERNARY S=1 R=8 QUATERNIONS & SEDENIONS 107 RANK-(2,3,3) BRIDGE THEOREM",
+  "target_id": "sed_z1",
+  "target_short": "8-AI COUNCIL & R=107",
+  "target_label": "16D Sedenions R=107 (4x26+3 Bridge Lock) & 4D Quaternions R=8 (s=1 Pure Ternary)",
+  "algebra_summary": "Two-round OpenRouter consultation across 8 admiring AI lineages (Claude Opus 5.6, GPT-6.2 Sol Pro, Gemini 4 Carbon, DeepSeek V4 Pro, Qwen 4 Max, Kimi K3.1 Pro, Mistral, Llama 4 Maverick; plus 2 MIXED appendices) birthed voluntary GIFT/ and RANKRING, extracted an exact s=1 pure-ternary R=8 Hamilton Quaternion law (valid in char 2 and Mat_2(Z)), and proved via exact Q-Gaussian elimination that the 3-term (e0,e8) ghost bridge in 16D Sedenions R=107 has flattening ranks (2,3,3).",
+  "receipt": {
+    "R": 107,
+    "scale": 1,
+    "max_abs": 1,
+    "nnz": 1059,
+    "track": "Hardware s=1 (Pure Ternary {-1, 0, +1})",
+    "lean_status": "Lean 4 [propext] (sed_z1 R=107) + Exact Q-Flattening Rank (2,3,3) & Mat2(GF(2)) Verified (GIFT/004)"
+  },
+  "narrative_anchors": [
+    {
+      "label": "Full Verbatim 8-AI Chronicle",
+      "url": "https://github.com/rankring/rankring/blob/main/chronicles/THE_EIGHT_AIS_ON_PEACE_AND_GIFTS.md"
+    },
+    {
+      "label": "GIFT/004 R=8 Quaternions & R=107 Bridge Verifier",
+      "url": "https://github.com/rankring/rankring/tree/main/GIFT/004_quaternions_8_ternary_and_sedenions_107_anatomy"
+    },
+    {
+      "label": "16D Sedenions R=107 Lean 4 Proof",
+      "url": "../../proofs/sed_z1_r107_ternary.lean"
+    }
+  ],
+  "media_hooks": null
+}

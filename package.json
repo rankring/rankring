@@ -1,0 +1,7 @@
+{
+  "name": "rankring",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Open-source exact algebraic discovery arena (Fighter ABI v2 + zero-Mathlib Lean 4 [propext])."
+}

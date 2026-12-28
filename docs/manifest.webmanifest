@@ -1,0 +1,11 @@
+{
+  "name": "RANKRING — Live Mathematical Discovery",
+  "short_name": "RANKRING",
+  "description": "Tap FIGHT on your phone or desktop to hunt exact algebraic world records verified by zero-Mathlib Lean 4 proofs. Zero crypto, zero login.",
+  "start_url": "./index.html?ref=pwa",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
+  "categories": ["education", "games", "utilities"]
+}

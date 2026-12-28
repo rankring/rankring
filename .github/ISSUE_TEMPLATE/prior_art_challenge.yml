@@ -1,0 +1,30 @@
+name: Prior-Art / Literature Novelty Challenge
+description: Report prior published art or dispute the novelty scope of any record on the RANKRING Proof Wall.
+title: "[Prior Art] <record_id>: <prior paper or result>"
+labels: ["prior-art", "records"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lean 4 certifies arithmetic correctness (`errs == 0`), **not** literature search. If prior art achieves an equal or lower rank for the exact same `(algebra, ring_validity, scale)`, tell us here so we can update credits and `novelty.status` transparently.
+  - type: input
+    id: record_id
+    attributes:
+      label: Record ID (from docs/records.json)
+      placeholder: e.g. oct_z1_r27, sym3_z1_r12, conv32_z1_r21
+    validations:
+      required: true
+  - type: input
+    id: ring_scope
+    attributes:
+      label: Exact Ring & Scale of Prior Art
+      placeholder: e.g. division-free Z (s=1), dyadic Z[1/2] (s=2), rational Q, or F_2
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: Citation, DOI/arXiv URL, and Basis Mapping Notes
+      description: Include the exact paper/repo link, claimed rank, and whether any basis transformation or scaling is required.
+    validations:
+      required: true

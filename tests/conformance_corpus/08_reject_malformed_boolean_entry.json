@@ -1,0 +1,52 @@
+{
+  "name": "08_reject_malformed_boolean_entry",
+  "description": "JSON boolean inside U array must fail with exitCode=2 (schema/type error)",
+  "expected": {
+    "ok": false,
+    "exitCode": 2
+  },
+  "target": {
+    "id": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 1,
+    "triples": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "witness": {
+    "targetId": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 1,
+    "R": 1,
+    "U": [
+      true,
+      0
+    ],
+    "V": [
+      1,
+      0
+    ],
+    "W": [
+      1
+    ]
+  }
+}

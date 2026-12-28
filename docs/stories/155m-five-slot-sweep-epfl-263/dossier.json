@@ -1,0 +1,34 @@
+{
+  "slug": "155m-five-slot-sweep-epfl-263",
+  "md_file": "2026-12-28-0713-155m-five-slot-sweep-stapleton-closed-epfl-dec-263.md",
+  "tag": "PROOF",
+  "published_utc": "2026-12-28T15:13:00Z",
+  "reporter": "Dr. Nadia Okafor",
+  "byline": "Dr. Nadia Okafor \u00b7 Science & Mathematical Craft Desk \u00b7 Los Angeles",
+  "headline": "7:13 AM PST Proof Dispatch: 155,913,686 of 155,913,849 Five-Slot <5,5,5> Windows Closed\u2014Plus EPFL dec.v Cracks to 263 LUT-6s",
+  "dek": "Projective P^2(F_3) cone certificates closed 100% of Stapleton's 51.97M 5-slot windows (leaving 163/155.91M across 3 <5,5,5> R=93 laws), while general LUT-6 synthesis broke EPFL dec.v to 263.",
+  "ticker_text": "7:13 AM PST: 99.9999% OF 155.9M <5,5,5> WINDOWS CLOSED \u00b7 EPFL DEC.V HITS 263 LUT-6S",
+  "target_id": "m444_strassen",
+  "target_short": "MATMUL & LUT-6",
+  "target_label": "<5,5,5> 155.9M 5-Slot Obstruction (R=93) & EPFL 2026 dec.v (263 LUT-6s, Depth 2)",
+  "algebra_summary": "Complete P^2(F_3) 2380-vertex cone sweep across 155,913,849 five-slot subsets of three R=93 <5,5,5> schemes (100% of Stapleton closed, 163 open overall), -20% addition depth (45->36), 89 KB L1d row-strip fusion, and EPFL dec.v 263 LUT-6s / priority.v depth 4.",
+  "receipt": {
+    "R": 93,
+    "scale": 1,
+    "max_abs": 1,
+    "nnz": 1187,
+    "track": "Hardware s=1 & EPFL K=6 LUT-6",
+    "lean_status": "155,913,686 / 155,913,849 Closed"
+  },
+  "narrative_anchors": [
+    {
+      "label": "Public Proof Wall",
+      "url": "https://github.com/rankring/rankring#world-records--achievements-ranked-by-importance"
+    },
+    {
+      "label": "Official Model Victories",
+      "url": "https://github.com/rankring/rankring/blob/main/chronicles/MODEL_VICTORIES.md"
+    }
+  ],
+  "media_hooks": null
+}

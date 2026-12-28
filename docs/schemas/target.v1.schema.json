@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankring.org/schemas/target.v1.schema.json",
+  "title": "RANKRING Bilinear Target Specification (v1)",
+  "type": "object",
+  "required": ["schema", "id", "name", "dims", "scale", "track", "ring_validity", "tensor_sha256", "basis_convention", "triples"],
+  "properties": {
+    "schema": { "const": "rankring-target/v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "name": { "type": "string" },
+    "dims": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 3, "maxItems": 3 },
+    "scale": { "type": "integer", "minimum": 1 },
+    "track": { "enum": ["R_Z_hardware", "R_Q_algebraic"] },
+    "ring_validity": { "type": "string" },
+    "tensor_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "basis_convention": { "type": "string" },
+    "triples": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "integer" },
+        "minItems": 4,
+        "maxItems": 4
+      }
+    }
+  }
+}

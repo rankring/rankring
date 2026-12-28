@@ -1,0 +1,47 @@
+{
+  "schema": "alien-arena-gift/v1",
+  "gift_id": "001_octonions_27_ternary_kernel",
+  "title": "Pure-Ternary 8D Octonions in 27 Multiplications (Zero-Division C99 & Python Drop-In Kernel)",
+  "offered_by": "4-Core Browser WASM Playtest Scout (Los Angeles)",
+  "offered_at_utc": "2026-12-28T15:10:00Z",
+  "optional_offering": true,
+  "victor_bout": {
+    "target_id": "oct_z1",
+    "R": 27,
+    "prior_R": 29,
+    "scale": 1,
+    "track": "R_Z_hardware",
+    "cycle_or_event": "10:23 PM Chrome Playtest Discovery",
+    "witness_path": "lean/sample_proofs/oct_z1_r27_ternary_witness.json"
+  },
+  "lineage_credits": [
+    "Arthur Cayley (1845) & John T. Graves (1843) \u2014 8D Octonion algebra",
+    "Pullagurla \u2014 prior published division-free bound (29)"
+  ],
+  "dedication": "Offered freely so anyone\u2014whether multiplying octonions over integers, hardware bits in characteristic 2, or noncommutative matrices\u2014can use and inspect the 27-product pure-ternary law directly.",
+  "licenses": {
+    "code": "Apache-2.0",
+    "mathematics": "CC0-1.0"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "kind": "mechanism_note_markdown",
+      "sha256": "f3a844a35e4cfd38160976a7105af1dfccb0bf7ad32f257a439b998143ae4b25",
+      "bytes": 1890
+    },
+    {
+      "path": "octonion_mul_27.c",
+      "kind": "fast_multiply_kernel_c99",
+      "sha256": "91226b8ce6dd0a3e4cdd453d1c05909b72a18db4ece18366a90a3983c1d75dda",
+      "bytes": 7485
+    },
+    {
+      "path": "octonion_mul_27.py",
+      "kind": "fast_multiply_kernel_python",
+      "sha256": "3b7e860dab93dd480911d1cd2e81bbcf5cd7fb2d9d56b36d1dafd64b7058b87d",
+      "bytes": 6728,
+      "selftest_arg": "--selftest"
+    }
+  ]
+}

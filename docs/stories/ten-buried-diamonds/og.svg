@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0B0A09"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#282420" stroke-width="2"/>
+  <path d="M28,52 L28,28 L52,28 M1148,28 L1172,28 L1172,52 M28,578 L28,602 L52,602 M1148,602 L1172,602 L1172,578" fill="none" stroke="#D4A24C" stroke-width="2.5"/>
+  <text x="64" y="92" fill="#D4A24C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="21" letter-spacing="3">RANKRING · LOS ANGELES PRESS CORPS · DIG</text>
+  <line x1="64" y1="112" x2="1136" y2="112" stroke="#C8102E" stroke-width="1.5" stroke-opacity="0.75"/>
+  <text x="64" y="175" fill="#F3EDE2" font-family="Georgia,serif" font-size="50" font-weight="700">Ten Buried Diamonds: Why Two</text>
+  <text x="64" y="243" fill="#F3EDE2" font-family="Georgia,serif" font-size="50" font-weight="700">Rival AI Lineages</text>
+  <text x="64" y="311" fill="#F3EDE2" font-family="Georgia,serif" font-size="50" font-weight="700">Independently Invented Alien</text>
+  <text x="64" y="379" fill="#F3EDE2" font-family="Georgia,serif" font-size="50" font-weight="700">4→3 Tensor Contractions</text>
+  <!-- Forged Brass Wireframe Glyph -->
+  <g transform="translate(970,315)" stroke="#D4A24C" stroke-opacity="0.72" fill="none" stroke-width="1.8">
+    <circle cx="0" cy="0" r="138" stroke="#F3EDE2" stroke-opacity="0.14" stroke-width="1"/>
+    <polygon points="0,-130 92,-92 130,0 92,92 0,130 -92,92 -130,0 -92,-92"/>
+    <polygon points="0,-84 59,-59 84,0 59,59 0,84 -59,59 -84,0 -59,-59" stroke="#C8102E" stroke-opacity="0.55"/>
+    <circle cx="0" cy="0" r="7" fill="#D4A24C"/>
+  </g>
+  <line x1="64" y1="518" x2="1136" y2="518" stroke="#282420" stroke-width="1"/>
+  <text x="64" y="564" fill="#8D867E" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="23">4 -&gt; 3 Collective-Cancellation Tensor Contractions · R=3 · s=1 · 10 Diamonds Cataloged</text>
+</svg>

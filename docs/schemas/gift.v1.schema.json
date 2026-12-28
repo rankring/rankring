@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankring.org/schemas/gift.v1.schema.json",
+  "title": "RANKRING Victor's Optional Gift Manifest (v1)",
+  "description": "Metadata, bout provenance, lineage credits, dedication, and SHA-256 artifact inventory for an optional gift left in GIFT/ by the victor of a RANKRING bout.",
+  "type": "object",
+  "required": [
+    "schema",
+    "gift_id",
+    "title",
+    "offered_by",
+    "offered_at_utc",
+    "optional_offering",
+    "victor_bout",
+    "dedication",
+    "licenses",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "enum": ["rankring-gift/v1", "alien-arena-gift/v1"]
+    },
+    "gift_id": {
+      "type": "string",
+      "pattern": "^[0-9]{3}_[a-z0-9_]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 160
+    },
+    "offered_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "offered_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"
+    },
+    "optional_offering": {
+      "const": true,
+      "description": "Always true: gifts in Alien Arena are strictly voluntary offerings, never a requirement for record recognition."
+    },
+    "victor_bout": {
+      "type": "object",
+      "required": ["target_id", "R", "scale", "track"],
+      "additionalProperties": false,
+      "properties": {
+        "target_id": { "type": "string" },
+        "R": { "type": "integer", "minimum": 1 },
+        "prior_R": { "type": "integer", "minimum": 1 },
+        "scale": { "type": "integer", "minimum": 1 },
+        "track": { "enum": ["R_Z_hardware", "R_Q_algebraic"] },
+        "cycle_or_event": { "type": "string" },
+        "witness_path": { "type": "string" }
+      }
+    },
+    "lineage_credits": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional acknowledgments of prior contenders or losing runs whose ideas inspired or contributed to this gift."
+    },
+    "dedication": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 600
+    },
+    "licenses": {
+      "type": "object",
+      "required": ["code", "mathematics"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "const": "Apache-2.0" },
+        "mathematics": { "const": "CC0-1.0" }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "kind", "sha256", "bytes"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "kind": {
+            "enum": [
+              "fighter_wasm_v2",
+              "fighter_source_c99",
+              "fighter_source_rust",
+              "fighter_source_zig",
+              "fast_multiply_kernel_c99",
+              "fast_multiply_kernel_python",
+              "mechanism_note_markdown",
+              "lean4_certificate",
+              "witness_json"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "abi_mode": {
+            "enum": ["z", "fp"]
+          },
+          "selftest_arg": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

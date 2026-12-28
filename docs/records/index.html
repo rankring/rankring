@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self';" />
+  <title>PROOF WALL — RANKRING WORLD RECORDS</title>
+  <meta name="description" content="Machine-verifiable exact algebraic world records separated by Hardware (s=1) and Algebraic (s>1) tracks, with client-side BigInt referee and Lean 4 export." />
+  <meta name="theme-color" content="#0b0a09" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0a09; --surface: #12100e; --surface-hi: #181512;
+      --ink: #f3ede2; --muted: #8d867e; --line: #282420; --line-hi: #3e3730;
+      --gold: #d4a24c; --red: #c8102e; --emerald: #2fd68c;
+      --f-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --f-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+      --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--f-ui); -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(200, 16, 46, 0.08), transparent 62%),
+        var(--bg);
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 14px 28px; border-bottom: 1px solid var(--line);
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    header a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    header a:hover { color: var(--ink); }
+    header a.back { color: var(--gold); font-weight: 700; }
+    .nav-r { display: flex; gap: 18px; flex-wrap: wrap; }
+    main { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+    h1 {
+      font-family: var(--f-ui); font-size: clamp(28px, 5vw, 42px); font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 10px;
+    }
+    .dek { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 22px; max-width: 760px; }
+    .machine-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+      padding: 12px 14px; background: var(--surface); border: 1px solid var(--line);
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em;
+    }
+    .machine-bar a { color: var(--gold); text-decoration: none; padding: 3px 8px; border: 1px solid var(--line-hi); }
+    .machine-bar a:hover { border-color: var(--gold); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab {
+      appearance: none; cursor: pointer; background: transparent; color: var(--muted);
+      border: 1px solid var(--line-hi); padding: 8px 16px;
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .tab.is-active, .tab:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,162,76,0.08); }
+    .rec-grid { display: grid; gap: 14px; }
+    .rec-card {
+      background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--gold);
+      padding: 18px 20px;
+    }
+    .rec-card[data-track="R_Q_algebraic"] { border-left-color: var(--muted); }
+    .rec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .rank-num { font-family: var(--f-mono); font-size: 12px; color: var(--gold); font-weight: 700; }
+    .track-pill {
+      font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; padding: 3px 8px;
+      border: 1px solid var(--line-hi); color: var(--ink); text-transform: uppercase;
+    }
+    .track-R_Z_hardware { border-color: var(--emerald); color: var(--emerald); }
+    .rec-score { display: flex; align-items: baseline; gap: 10px; font-family: var(--f-mono); }
+    .rec-score .prior { font-size: 11px; color: var(--muted); }
+    .rec-score .val { font-family: var(--f-display); font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1; }
+    .rec-score .delta { font-size: 11px; color: var(--emerald); font-weight: 700; }
+    .rec-title {
+      font-family: var(--f-ui); font-size: 20px; font-weight: 800; letter-spacing: 0.03em;
+      text-transform: uppercase; margin: 0 0 6px;
+    }
+    .rec-sub { margin: 0 0 10px; font-size: 14px; color: var(--ink); opacity: 0.88; line-height: 1.45; }
+    .rec-meta { font-family: var(--f-mono); font-size: 11px; color: var(--gold); margin-bottom: 6px; }
+    .rec-prior { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+    .rec-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink); border: 1px solid var(--line-hi); padding: 6px 11px;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--gold); }
+    .chip-fight {
+      background: linear-gradient(180deg, #d91434 0%, #9c0a22 100%);
+      border-color: rgba(255,224,150,0.35); color: #f8f3ea; font-weight: 700;
+    }
+    .chip-fight:hover { filter: brightness(1.1); color: #fff; border-color: var(--gold); }
+
+    /* Client-Side BigInt Witness Verifier & Lean 4 Exporter */
+    .referee {
+      margin-top: 40px; padding: 24px 22px; background: var(--surface); border: 1px solid var(--line-hi);
+    }
+    .referee h2 {
+      font-family: var(--f-ui); font-size: 20px; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; margin: 0 0 8px; color: var(--gold);
+    }
+    .referee p { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; }
+    .ref-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    select, textarea {
+      background: var(--bg); color: var(--ink); border: 1px solid var(--line-hi);
+      font-family: var(--f-mono); font-size: 12px; padding: 9px 12px;
+    }
+    textarea { width: 100%; min-height: 140px; resize: vertical; margin-bottom: 12px; }
+    .btn {
+      appearance: none; cursor: pointer; padding: 10px 16px;
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      background: transparent; color: var(--ink); border: 1px solid var(--line-hi);
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-red {
+      background: linear-gradient(180deg, #d91434 0%, #9c0a22 100%);
+      border-color: rgba(255,224,150,0.35); color: #f8f3ea;
+    }
+    #refOut {
+      margin-top: 12px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line);
+      font-family: var(--f-mono); font-size: 12px; white-space: pre-wrap; color: var(--muted);
+    }
+    #refOut.is-ok { border-color: var(--emerald); color: var(--emerald); }
+    #refOut.is-err { border-color: var(--red); color: #ff6b7d; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="../index.html">← BACK TO FIGHT</a>
+    <nav class="nav-r">
+      <a href="../stories/index.html">DISPATCHES</a>
+      <a href="../records.json">RECORDS.JSON</a>
+      <a href="../targets/index.json">TARGETS</a>
+      <a href="../dead-ends.json">DEAD ENDS</a>
+      <a href="../llms.txt">LLMS.TXT</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>PROOF WALL &amp; LIVE REFEREE</h1>
+    <p class="dek">
+      Every record below is an exact algebraic identity—never rounded, never approximate. Hardware Track (<code>s = 1</code>) holds verbatim over every noncommutative unital ring including characteristic 2; Algebraic Track (<code>s &gt; 1</code>) requires inverting <code>s</code>. Generated automatically from canonical <code>/records.json</code>.
+    </p>
+
+    <div class="machine-bar">
+      <span>MACHINE ENDPOINTS (CORS *):</span>
+      <a href="../records.json">/records.json</a>
+      <a href="../targets/index.json">/targets/index.json</a>
+      <a href="../dead-ends.json">/dead-ends.json</a>
+      <a href="../SHA256SUMS">/SHA256SUMS</a>
+      <a href="../schemas/witness.v1.schema.json">/schemas/witness.v1.schema.json</a>
+      <a href="../.well-known/rankring.json">/.well-known/rankring.json</a>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-active" data-filter="all">ALL RECORDS (24)</button>
+      <button type="button" class="tab" data-filter="R_Z_hardware">HARDWARE s=1 (16)</button>
+      <button type="button" class="tab" data-filter="R_Q_algebraic">ALGEBRAIC s&gt;1 (8)</button>
+    </div>
+
+    <section class="rec-grid" id="recGrid">
+      <article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#01</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 115</span>      <span class="val">107</span>      <span class="delta">-8</span>    </div>  </div>  <h2 class="rec-title">16D Sedenions (S)</h2>  <p class="rec-sub">Broke the 4 x 27 = 108 doubling wall in pure ternary {-1, 0, +1} (certified in 15.2s via NCReflectTrie)</p>  <div class="rec-meta">dims 16×16×16 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=1059 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Pullagurla (115 muls); naive schoolbook 256 — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/sed_z1_r107_ternary.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/sed_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/sed_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=sed_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/sedenions-107-pure-ternary/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#02</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2</span></div>    <div class="rec-score">      <span class="prior">PRIOR 104</span>      <span class="val">103</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">16D Sedenions (S)</h2>  <p class="rec-sub">Broke the 4 x 26 = 104 Cayley-Dickson doubling wall over Z[1/2]</p>  <div class="rec-meta">dims 16×16×16 · Z[1/2] · Lean 4 [propext] · nnz=1163 · max|c|=3 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Doubling 4 x 26 = 104; Pullagurla 115 — Algebraic dyadic Z[1/2] (s=2, requires 2 invertible)</div>  <div class="rec-links"><a class="chip" href="../proofs/sed_s2_r103.lean">.LEAN PROOF</a><a class="chip" href="../proofs/sed_s2_r103_witness.json">WITNESS JSON</a><a class="chip" href="../targets/sed_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=sed_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/three-extra-rows/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#03</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=4</span></div>    <div class="rec-score">      <span class="prior">PRIOR 1024</span>      <span class="val">147</span>      <span class="delta">-877</span>    </div>  </div>  <h2 class="rec-title">32D Conformal Geometric Algebra Cl(4,1)</h2>  <p class="rec-sub">Exact Wedderburn block composition (32,768/32,768 exact entries, -85.6% vs schoolbook; certified in 297.6s)</p>  <div class="rec-meta">dims 32×32×32 · Z[1/2] · Lean 4 [propext] · nnz=5733 · max|c|=4 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Schoolbook 32 x 32 = 1,024; exact Wedderburn Cl(4,1) ~= M_4(C) via 3 x 49 — Algebraic dyadic Z[1/4] (s=4, requires 2 invertible)</div>  <div class="rec-links"><a class="chip" href="../proofs/cl41_32d_s4_r147.lean">.LEAN PROOF</a><a class="chip" href="../proofs/cl41_32d_s4_r147_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zero-of-155m-closed-188x-silicon/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#04</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 1024</span>      <span class="val">192</span>      <span class="delta">-832</span>    </div>  </div>  <h2 class="rec-title">32D Conformal Geometric Algebra Cl(4,1)</h2>  <p class="rec-sub">Division-free pure ternary {-1, 0, +1} (-81.25% vs 1,024 schoolbook; certified in 120.4s via NCReflectTrie)</p>  <div class="rec-meta">dims 32×32×32 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=4068 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Schoolbook 32 x 32 = 1,024; exact Z central-pseudoscalar decomposition Cl(4,0) x Z[omega]/(omega^2+1) — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/cl41_32d_z1_r192_ternary.lean">.LEAN PROOF</a><a class="chip" href="../proofs/cl41_32d_z1_r192_ternary_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zero-of-155m-closed-188x-silicon/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#05</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2</span></div>    <div class="rec-score">      <span class="prior">PRIOR 1024</span>      <span class="val">168</span>      <span class="delta">-856</span>    </div>  </div>  <h2 class="rec-title">32D Conformal Geometric Algebra Cl(4,1)</h2>  <p class="rec-sub">Single-shift dyadic Z[1/2] (-83.6% vs 1,024 schoolbook; bridges s=1 R=192 &amp; s=4 R=147)</p>  <div class="rec-meta">dims 32×32×32 · Z[1/2] · Lean 4 [propext] · nnz=4338 · max|c|=4 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Schoolbook 1,024; single-bit shift (s=2) Pareto rung between R=192 (s=1) and R=147 (s=4) — Algebraic dyadic Z[1/2] (s=2, single &gt;&gt;1 shift)</div>  <div class="rec-links"><a class="chip" href="../proofs/cl41_32d_s2_r168.lean">.LEAN PROOF</a><a class="chip" href="../proofs/cl41_32d_s2_r168_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#06</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 29</span>      <span class="val">27</span>      <span class="delta">-2</span>    </div>  </div>  <h2 class="rec-title">8D Octonions (O)</h2>  <p class="rec-sub">Division-free pure ternary {-1, 0, +1} (broken live during Chrome CSS playtest!)</p>  <div class="rec-meta">dims 8×8×8 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=259 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Pullagurla (29 muls division-free); naive 64 — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/oct_z1_r27_ternary.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/oct_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/oct_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=oct_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/octonions-27-chrome/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#07</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 63</span>      <span class="val">56</span>      <span class="delta">-7</span>    </div>  </div>  <h2 class="rec-title">16D Quaternion Matrices M_2(H) ~= Cl(4,0)</h2>  <p class="rec-sub">Division-free pure ternary {-1, 0, +1} via Strassen_7 x Quat_8 (certified in 6.04s!)</p>  <div class="rec-meta">dims 16×16×16 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=648 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Bar 63 (7 x 9); naive schoolbook 128 — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/m2h_z1_r56_ternary.lean">.LEAN PROOF</a><a class="chip" href="../proofs/m2h_z1_r56_ternary_witness.json">WITNESS JSON</a><a class="chip" href="../stories/sedenions-107-pure-ternary/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#08</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 125</span>      <span class="val">93</span>      <span class="delta">-32</span>    </div>  </div>  <h2 class="rec-title">25D 5x5 Matrix Multiplication &lt;5,5,5&gt;</h2>  <p class="rec-sub">Division-free pure ternary {-1, 0, +1} (315 adds; 0/155,913,849 5-slot survivors; 1.879x over clang -O3 NEON GEMM)</p>  <div class="rec-meta">dims 25×25×25 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=1187 · max|c|=1 · status: matches-best-known</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Schoolbook 125; matches 93-mul Z bound with 100% 5-slot obstruction &amp; 1.879x NEON GEMM win — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/matmul_5x5_z1_r93_ternary.lean">.LEAN PROOF</a><a class="chip" href="../proofs/matmul_5x5_z1_r93_ternary_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zero-of-155m-closed-188x-silicon/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#09</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 13</span>      <span class="val">12</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">6D Symmetric Jordan Sym_3 (AB + BA)</h2>  <p class="rec-sub">Division-free exact Z (cracked at 4:03 AM; 1 mul from universal 2n-1=11 floor!)</p>  <div class="rec-meta">dims 6×6×6 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=87 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior exact-Z search 13 (naive 21; universal floor 2n-1=11) — Exact division-free Z (s=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/sym3_z1_r12.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/sym3_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/sym3_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=sym3_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/sym3-12-strike/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#10</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 22</span>      <span class="val">21</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">2D Convolution F(3x3, 2x2)</h2>  <p class="rec-sub">Division-free exact Z (576/576 exact entries, zero scaling step)</p>  <div class="rec-meta">dims 16×4×9 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=208 · max|c|=3 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior division-free 22 (naive 36; Winograd 16 requires rational division) — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/conv32_z1_r21.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/conv32_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/conv32_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=conv32_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/sym3-12-strike/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#11</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=4</span></div>    <div class="rec-score">      <span class="prior">PRIOR 16</span>      <span class="val">16</span>      <span class="delta">OPT</span>    </div>  </div>  <h2 class="rec-title">2D Convolution F(3x3, 2x2)</h2>  <p class="rec-sub">Matches Winograd theoretical minimum 16 over dyadic Z[1/2] (two-bit shift s=4, zero division by 3!)</p>  <div class="rec-meta">dims 16×4×9 · Z[1/2] · Lean 4 [propext] · nnz=164 · max|c|=4 · status: matches-optimal</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Winograd minimum 16 (standard Cook-Toom divides by 3; ours uses pure power-of-2 s=4) — Algebraic dyadic Z[1/2] (s=4, two-bit shift, valid whenever 2 is invertible)</div>  <div class="rec-links"><a class="chip" href="../proofs/conv32_s4_r16.lean">.LEAN PROOF</a><a class="chip" href="../proofs/conv32_s4_r16_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#12</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2941848625322880</span></div>    <div class="rec-score">      <span class="prior">PRIOR 20</span>      <span class="val">19</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">8D Lie Algebra sl_3</h2>  <p class="rec-sub">Exact rational bracket via GL_3 moduli</p>  <div class="rec-meta">dims 8×8×8 · Z[1/2941848625322880] · Lean 4 [propext] · nnz=337 · max|c|=5883697250645760 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior exact Chevalley bracket 20 (naive 42) — Algebraic rational track (s&gt;1)</div>  <div class="rec-links"><a class="chip" href="../proofs/sl3_q_r19.lean">.LEAN PROOF</a><a class="chip" href="../proofs/sl3_q_r19_witness.json">WITNESS JSON</a><a class="chip" href="../stories/sonnet-cycle-9/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#13</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 20</span>      <span class="val">20</span>      <span class="delta">OPT</span>    </div>  </div>  <h2 class="rec-title">8D Lie Algebra sl_3</h2>  <p class="rec-sub">Division-free exact Z Chevalley commutator (512/512 exact, valid over all rings incl. char 2)</p>  <div class="rec-meta">dims 8×8×8 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=197 · max|c|=3 · status: matches-best-known</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Pullagurla 2026 division-free 20 (naive 42) — Exact division-free Z (s=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/sl3_z1_r20.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/sl3_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/sl3_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=sl3_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#14</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2</span></div>    <div class="rec-score">      <span class="prior">PRIOR 27</span>      <span class="val">26</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">8D Octonions (O)</h2>  <p class="rec-sub">Dyadic exact multiplication over Z[1/2]</p>  <div class="rec-meta">dims 8×8×8 · Z[1/2] · Lean 4 [propext] · nnz=232 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Division-free 27; Pullagurla 29 — Algebraic dyadic Z[1/2] (s=2, requires 2 invertible)</div>  <div class="rec-links"><a class="chip" href="../proofs/oct_s2_r26.lean">.LEAN PROOF</a><a class="chip" href="../proofs/oct_s2_r26_witness.json">WITNESS JSON</a><a class="chip" href="../targets/oct_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=oct_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/octonions-27-chrome/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#15</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 75</span>      <span class="val">63</span>      <span class="delta">-12</span>    </div>  </div>  <h2 class="rec-title">15D Compact Lie so_6</h2>  <p class="rec-sub">Pure ternary {-1, 0, +1} exact Lie bracket</p>  <div class="rec-meta">dims 15×15×15 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=564 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior baseline 75 (naive 120) — Exact division-free Z (s=1, max|c|=1)</div>  <div class="rec-links"><a class="chip" href="../proofs/so6_z1_r63_ternary.lean">.LEAN PROOF</a><a class="chip" href="../proofs/so6_z1_r63_ternary_witness.json">WITNESS JSON</a><a class="chip" href="../stories/ten-buried-diamonds/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#16</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 85</span>      <span class="val">50</span>      <span class="delta">-35</span>    </div>  </div>  <h2 class="rec-title">15D Lie Algebra sl_4</h2>  <p class="rec-sub">Exact Chevalley commutator over Z</p>  <div class="rec-meta">dims 15×15×15 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=584 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior baseline 85 — Exact division-free Z (s=1)</div>  <div class="rec-links"><a class="chip" href="../proofs/sl4_z1_r50.lean">.LEAN PROOF</a><a class="chip" href="../proofs/sl4_z1_r50_witness.json">WITNESS JSON</a><a class="chip" href="../stories/ten-buried-diamonds/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#17</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 58</span>      <span class="val">26</span>      <span class="delta">-32</span>    </div>  </div>  <h2 class="rec-title">10D Symmetric Jordan Sym_4 (AB + BA)</h2>  <p class="rec-sub">Division-free exact Z Jordan product (down from 58 / naive 80)</p>  <div class="rec-meta">dims 10×10×10 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=192 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Standard symmetric multiplication 58 (naive 80) — Exact division-free Z (s=1)</div>  <div class="rec-links"><a class="chip" href="../proofs/sym4_z1_r26.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/sym4_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/sym4_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=sym4_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/sym3-12-strike/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#18</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 26</span>      <span class="val">24</span>      <span class="delta">-2</span>    </div>  </div>  <h2 class="rec-title">8D Split-Octonions (O_s)</h2>  <p class="rec-sub">Division-free exact multiplication over Z</p>  <div class="rec-meta">dims 8×8×8 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=270 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior division-free 26 (naive 64) — Exact division-free Z (s=1)</div>  <div class="rec-links"><a class="chip" href="../proofs/split_oct_z1_r24.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/split_oct_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/split_oct_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=split_oct_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/octonions-27-chrome/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#19</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 32</span>      <span class="val">21</span>      <span class="delta">-11</span>    </div>  </div>  <h2 class="rec-title">8D Zorn Vector-Matrix Algebra Zorn(Z)</h2>  <p class="rec-sub">Division-free exact Z (cracked 32 -&gt; 22 pure ternary -&gt; 21 via 69 3D Cramer 4-&gt;3 collapses!)</p>  <div class="rec-meta">dims 8×8×8 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=162 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Zorn vector-matrix table 32 nonzeros (R=22 pure ternary also certified in zorn_z1_r22_ternary.lean) — Exact division-free Z (s=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/zorn_z1_r21.lean">.LEAN PROOF</a><a class="chip" href="../proofs/zorn_z1_r21_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#20</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2</span></div>    <div class="rec-score">      <span class="prior">PRIOR 23</span>      <span class="val">21</span>      <span class="delta">-2</span>    </div>  </div>  <h2 class="rec-title">8D Split-Octonions (O_s)</h2>  <p class="rec-sub">Single-shift dyadic Z[1/2] (cracked 23 -&gt; 21 via Peirce idempotent Zorn bridge; zero odd divisions!)</p>  <div class="rec-meta">dims 8×8×8 · Z[1/2] · Lean 4 [propext] · nnz=251 · max|c|=3 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior dyadic Z[1/2] best 23; matches Pullagurla rational 21 using single &gt;&gt;1 shift (s=2) — Algebraic dyadic Z[1/2] (s=2, single bit-shift, zero odd divisions)</div>  <div class="rec-links"><a class="chip" href="../proofs/split_oct_s2_r21_zorn.lean">.LEAN PROOF</a><a class="chip" href="../proofs/split_oct_s2_r21_zorn_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Q_algebraic">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#21</span>       <span class="track-pill track-R_Q_algebraic">ALGEBRAIC · s=2</span></div>    <div class="rec-score">      <span class="prior">PRIOR 24</span>      <span class="val">21</span>      <span class="delta">-3</span>    </div>  </div>  <h2 class="rec-title">8D Hamilton Biquaternions (H x C)</h2>  <p class="rec-sub">Single-shift dyadic Z[1/2] (-3 below 3 x 8 = 24 Kronecker; -67.2% vs 64 schoolbook)</p>  <div class="rec-meta">dims 8×8×8 · Z[1/2] · Lean 4 [propext] · nnz=241 · max|c|=4 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Gauss-Quaternion Kronecker 3 x 8 = 24 (schoolbook 64) — Algebraic dyadic Z[1/2] (s=2, single bit-shift)</div>  <div class="rec-links"><a class="chip" href="../proofs/biquat_s2_r21.lean">.LEAN PROOF</a><a class="chip" href="../proofs/biquat_s2_r21_witness.json">WITNESS JSON</a><a class="chip" href="../stories/zorn-21-lut6-128-cise-64-0/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#22</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 35</span>      <span class="val">34</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">10D Compact Lie so_5</h2>  <p class="rec-sub">Pure ternary {-1, 0, +1} exact Lie bracket</p>  <div class="rec-meta">dims 10×10×10 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=263 · max|c|=1 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior baseline 35 — Exact division-free Z (s=1, max|c|=1)</div>  <div class="rec-links"><a class="chip" href="../proofs/so5_z1_r34_ternary.lean">.LEAN PROOF</a><a class="chip" href="../proofs/so5_z1_r34_ternary_witness.json">WITNESS JSON</a><a class="chip" href="../stories/sonnet-cycle-9/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#23</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 14</span>      <span class="val">13</span>      <span class="delta">-1</span>    </div>  </div>  <h2 class="rec-title">Degree-4 Polynomial Mul (Poly_5)</h2>  <p class="rec-sub">Division-free exact Z 5x5 polynomial convolution</p>  <div class="rec-meta">dims 5×5×9 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=96 · max|c|=2 · status: best-known-to-us</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Prior exact-Z 14 (naive 25; Toom-Cook 9 requires division by 6) — Exact division-free Z (s=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/poly5_z1_r13.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/poly5_z1_best.json">WITNESS JSON</a><a class="chip" href="../targets/poly5_z1.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=poly5_z1">FIGHT THIS ▸</a><a class="chip" href="../stories/sonnet-cycle-9/">DISPATCH</a></div></article><article class="rec-card" data-track="R_Z_hardware">  <div class="rec-top">    <div class="rec-id"><span class="rank-num">#24</span>       <span class="track-pill track-R_Z_hardware">HARDWARE · s=1</span></div>    <div class="rec-score">      <span class="prior">PRIOR 9</span>      <span class="val">9</span>      <span class="delta">OPT</span>    </div>  </div>  <h2 class="rec-title">2D Convolution F(2x2, 2x2)</h2>  <p class="rec-sub">Matches Winograd minimum 9 with zero division and pure ternary {-1, 0, +1}</p>  <div class="rec-meta">dims 9×4×4 · all_unital_rings_incl_char2 · Lean 4 [propext] · nnz=57 · max|c|=1 · status: matches-optimal</div>  <div class="rec-prior"><strong>Prior / Scope:</strong> Winograd minimum 9 (naive 16); provably optimal — Exact division-free Z (s=1, max|c|=1), valid over all unital rings incl. char 2</div>  <div class="rec-links"><a class="chip" href="../proofs/conv2d_2x2_r9.lean">.LEAN PROOF</a><a class="chip" href="../witnesses/conv2d_2x2_best.json">WITNESS JSON</a><a class="chip" href="../targets/conv2d_2x2.json">TARGET COO</a><a class="chip chip-fight" href="../index.html?p=conv2d_2x2">FIGHT THIS ▸</a><a class="chip" href="../stories/sym3-12-strike/">DISPATCH</a></div></article>
+    </section>
+
+    <section class="referee" id="verify">
+      <h2>INDEPENDENT CLIENT-SIDE BIGINT REFEREE &amp; LEAN 4 EXPORTER</h2>
+      <p>
+        Verify any witness JSON directly in your browser using BigInt-safe raw-text integer parsing (immune to JS <code>&gt; 2^53</code> float rounding) and export a standalone zero-Mathlib Lean 4 certificate.
+      </p>
+      <div class="ref-row">
+        <select id="refTarget"><option value="oct_z1">oct_z1 — 8D Octonions (O) (bar R=27, s=1)</option><option value="sym3_z1">sym3_z1 — 6D Symmetric Jordan Sym_3 (bar R=12, s=1)</option><option value="conv32_z1">conv32_z1 — 2D Convolution F(3x3, 2x2) (bar R=21, s=1)</option><option value="split_oct_z1">split_oct_z1 — 8D Split-Octonions (O_s) (bar R=24, s=1)</option><option value="sl3_z1">sl3_z1 — 8D Lie Bracket sl_3 (bar R=20, s=1)</option><option value="poly5_z1">poly5_z1 — Degree-4 Exact-Z Poly Mul (Poly_5) (bar R=13, s=1)</option><option value="conv2d_2x2">conv2d_2x2 — Exact-Z 2D Convolution F(2x2, 2x2) (bar R=9, s=1)</option><option value="sym4_z1">sym4_z1 — 10D Symmetric Jordan Algebra Sym_4 (bar R=26, s=1)</option><option value="m444_strassen">m444_strassen — 4x4 Matrix Multiply &lt;4,4,4&gt; (Strassen Wall) (bar R=49, s=1)</option><option value="sed_z1">sed_z1 — 16D Sedenions (S) — The Abyss (bar R=107, s=1)</option></select>
+        <button type="button" class="btn" id="loadBestBtn">LOAD CHAMPION WITNESS</button>
+        <input type="file" id="witFile" accept=".json" style="font-family:var(--f-mono);font-size:11px;color:var(--muted);" />
+      </div>
+      <textarea id="witInput" placeholder='Paste witness JSON here (e.g. {"targetId":"sym3_z1","dims":[6,6,6],"scale":1,"R":12,"U":[...],"V":[...],"W":[...]}) or click LOAD CHAMPION WITNESS...'></textarea>
+      <div class="ref-row">
+        <button type="button" class="btn btn-red" id="runVerifyBtn">VERIFY EXACT BIGINT</button>
+        <button type="button" class="btn" id="exportLeanBtn" disabled>EXPORT LEAN 4 (.LEAN)</button>
+      </div>
+      <div id="refOut">Ready. Runs 100% locally in your browser using shared ../verifier.js (same referee tested by the 8-fixture cross-referee conformance suite).</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { parseJsonBigIntSafe, verifyWitnessExact, generateStandaloneLean4 } from "../verifier.js";
+
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll(".rec-card");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          c.style.display = (f === "all" || c.dataset.track === f) ? "" : "none";
+        });
+      });
+    });
+
+    const sel = document.getElementById("refTarget");
+    const txt = document.getElementById("witInput");
+    const out = document.getElementById("refOut");
+    const leanBtn = document.getElementById("exportLeanBtn");
+    let lastValid = null;
+
+    document.getElementById("loadBestBtn").addEventListener("click", async () => {
+      const tid = sel.value;
+      out.className = "";
+      out.textContent = `Fetching ../witnesses/${tid}_best.json ...`;
+      try {
+        const r = await fetch(`../witnesses/${tid}_best.json`);
+        if (!r.ok) throw new Error(`No published champion witness file yet for ${tid} (HTTP ${r.status})`);
+        txt.value = await r.text();
+        out.textContent = `Loaded champion witness for ${tid}. Press VERIFY EXACT BIGINT.`;
+      } catch (e) {
+        out.className = "is-err";
+        out.textContent = String(e.message || e);
+      }
+    });
+
+    document.getElementById("witFile").addEventListener("change", async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      txt.value = await f.text();
+      out.className = "";
+      out.textContent = `Loaded file ${f.name} (${f.size} bytes). Press VERIFY EXACT BIGINT.`;
+    });
+
+    document.getElementById("runVerifyBtn").addEventListener("click", async () => {
+      lastValid = null;
+      leanBtn.disabled = true;
+      out.className = "";
+      out.textContent = "Verifying in exact arbitrary-precision BigInt ...";
+      try {
+        const raw = txt.value.trim();
+        if (!raw) throw new Error("Paste or load a witness JSON first.");
+        const wit = parseJsonBigIntSafe(raw);
+        const tid = wit.targetId || sel.value;
+        if ([...sel.options].some((o) => o.value === tid)) sel.value = tid;
+        const tResp = await fetch(`../targets/${tid}.json`);
+        if (!tResp.ok) throw new Error(`Could not load target ../targets/${tid}.json (HTTP ${tResp.status})`);
+        const target = parseJsonBigIntSafe(await tResp.text());
+        const v = verifyWitnessExact(target, wit);
+        out.className = v.ok ? "is-ok" : "is-err";
+        out.textContent = JSON.stringify(v, null, 2);
+        if (v.ok) {
+          lastValid = { target, wit, v };
+          leanBtn.disabled = false;
+        }
+      } catch (e) {
+        out.className = "is-err";
+        out.textContent = `ERROR: ${e.message || e}`;
+      }
+    });
+
+    leanBtn.addEventListener("click", () => {
+      if (!lastValid) return;
+      const leanSrc = generateStandaloneLean4(lastValid.target, lastValid.wit, lastValid.target.name);
+      const blob = new Blob([leanSrc], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `rankring_${lastValid.target.id}_R${lastValid.v.R}.lean`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    });
+  </script>
+</body>
+</html>

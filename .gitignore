@@ -1,0 +1,15 @@
+# Local/private launch checklists & playbooks — NEVER commit to public repo
+GITHUB_SECURITY_LAUNCH_CHECKLIST.md
+PRIVATE_X_LAUNCH_PLAYBOOK.md
+
+# OS / Python / Node / Packaging artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+node_modules/
+*.tmp

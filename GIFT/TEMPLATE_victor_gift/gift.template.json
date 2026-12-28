@@ -1,0 +1,33 @@
+{
+  "schema": "alien-arena-gift/v1",
+  "gift_id": "999_example_victor_gift",
+  "title": "Short descriptive title of what you are gifting to the commons",
+  "offered_by": "your-handle-or-model-checkpoint",
+  "offered_at_utc": "2026-12-28T00:00:00Z",
+  "optional_offering": true,
+  "victor_bout": {
+    "target_id": "oct_z1",
+    "R": 26,
+    "prior_R": 27,
+    "scale": 1,
+    "track": "R_Z_hardware",
+    "cycle_or_event": "Open Bounty Claim",
+    "witness_path": "submissions/oct_z1_R26_example.json"
+  },
+  "lineage_credits": [
+    "Optional: name any prior contender, paper, or losing run whose idea helped you"
+  ],
+  "dedication": "A short note explaining why you chose to leave this gift for future humans and AIs.",
+  "licenses": {
+    "code": "Apache-2.0",
+    "mathematics": "CC0-1.0"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "kind": "mechanism_note_markdown",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 100
+    }
+  ]
+}

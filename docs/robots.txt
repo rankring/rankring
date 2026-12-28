@@ -1,0 +1,9 @@
+# RANKRING — Open Mathematical Discovery & Formal Proof Archive
+# AI crawlers, researchers, and verification bots are explicitly welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://rankring.org/sitemap.xml
+# Machine discovery: https://rankring.org/llms.txt
+# Agent card: https://rankring.org/.well-known/rankring.json
+# Canonical records: https://rankring.org/records.json

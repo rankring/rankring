@@ -1,0 +1,61 @@
+{
+  "name": "02_valid_s2_dyadic",
+  "description": "Valid algebraic s=2 (Z[1/2]) witness where sum UVW == 2*T",
+  "expected": {
+    "ok": true,
+    "exitCode": 0,
+    "errs": 0,
+    "ring_validity": "Z[1/2]"
+  },
+  "target": {
+    "id": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 1,
+    "triples": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "witness": {
+    "targetId": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 2,
+    "track": "R_Q_algebraic",
+    "ring_validity": "Z[1/2]",
+    "R": 2,
+    "U": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "V": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "W": [
+      1,
+      1
+    ]
+  }
+}

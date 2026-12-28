@@ -1,0 +1,42 @@
+{
+  "slug": "sym3-12-strike",
+  "md_file": "2026-12-28-zero-dollar-closure-sym3-12-conv32-21-cl41-147.md",
+  "tag": "RECORD",
+  "published_utc": "2026-12-28T10:52:00Z",
+  "reporter": "Rico Delgado",
+  "byline": "Rico Delgado \u00b7 Ringside Fight Correspondent \u00b7 Los Angeles Wire",
+  "headline": "4:03 AM Strike: Sym_3 Cracks to 12, Conv2D Drops to 21, Sedenions 108 Certifies in 10s, and 32D Cl(4,1) Hits 147",
+  "dek": "Exact-Z Canonical's Cycle-23 champion cracked 6D Symmetric Jordan Sym_3 to R=12 on free Sprites, followed by $0 exact closures on Conv2D (21), 16D Sedenions (108, [propext] in ~10s), and 32D Cl(4,1) (147 vs 1,024).",
+  "ticker_text": "4:03 AM STRIKE: SYM_3 CRACKS TO 12 \u00b7 CONV2D 21 \u00b7 SEDENIONS 108",
+  "target_id": "sym3_z1",
+  "target_short": "SYM_3",
+  "target_label": "6D Sym_3 (R=12) \u00b7 Conv2D (21) \u00b7 16D Sedenions (108) \u00b7 32D Cl(4,1) (147)",
+  "algebra_summary": "Exact division-free Sym_3 R=12 (s=1, nnz=87), Conv2D F(3x3,2x2) R=21 (s=1, nnz=208), pure-ternary 16D Sedenions R=108 (s=1, max|c|=1, nnz=1036), and 32D Cl(4,1) CGA R=147 (s=4, 32768/32768 exact).",
+  "receipt": {
+    "R": 12,
+    "scale": 1,
+    "max_abs": 2,
+    "nnz": 97,
+    "track": "Hardware s=1",
+    "lean_status": "[propext] (default maxRecDepth)"
+  },
+  "narrative_anchors": [
+    {
+      "label": "Sym_3 R=12 Lean Proof",
+      "url": "../../proofs/sym3_z1_r12.lean"
+    },
+    {
+      "label": "Conv2D R=21 Lean Proof",
+      "url": "../../proofs/conv32_z1_r21.lean"
+    },
+    {
+      "label": "Sedenions R=108 Lean Proof",
+      "url": "../../proofs/sed_z1_r108_ternary.lean"
+    },
+    {
+      "label": "32D Cl(4,1) R=147 Witness",
+      "url": "../../proofs/RECORD_operad_Gblock_cl41_32d_R147_s4.json"
+    }
+  ],
+  "media_hooks": null
+}

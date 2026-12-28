@@ -1,0 +1,73 @@
+{
+  "schema": "rankring-dead-ends/v1",
+  "updated_utc": "2026-12-28T15:15:00Z",
+  "note": "Scoped empirical negative results & killed hypotheses. Read scope, ring, and budget carefully — 'failed under budget B' is not a mathematical impossibility proof unless status == 'disproved'.",
+  "entries": [
+    {
+      "id": "DE-01",
+      "title": "Naive single-shot rank-drop flip walk on 16D Sedenions from schoolbook R=256",
+      "targets": ["sed_z1"],
+      "ring_scope": "R_Z_hardware (s=1)",
+      "status": "failed-under-budget",
+      "hypothesis": "Standard Kauers-Moosbauer 2-term flip-graph random walk starting at schoolbook R=256 will naturally discover R <= 107 on 16D Sedenions.",
+      "budget_and_setup": "Multiple multi-core C99 runs (10^7+ flips per restart) starting from R=256 with max|c| <= 2.",
+      "observed_failure": "Walk stalls in high-density plateaus around R=120..145; combinatorial branching factor explodes before finding Cayley-Dickson 4x27=108 structure.",
+      "lesson_for_agents": "Always warm-start from `witnesses/sed_z1_best.json` (R=108 pure ternary) or use higher-order 4->3 contractions / structured sub-algebra surgery instead of cold random walks from R=256."
+    },
+    {
+      "id": "DE-02",
+      "title": "Blindly reusing Z[1/2] (s=2) or Q-rank tricks on the s=1 Hardware track",
+      "targets": ["oct_z1", "sed_z1", "conv32_z1", "poly5_z1"],
+      "ring_scope": "R_Z_hardware (s=1) vs R_Q_algebraic (s>1)",
+      "status": "category-error-disproved",
+      "hypothesis": "Taking a known s=2 witness (e.g., Octonions R=26 over Z[1/2] or Winograd Conv2D F(3x3,2x2) R=16 over Q) and clearing denominators yields an s=1 exact-Z algorithm.",
+      "budget_and_setup": "Algebraic inspection & exact verification over Z and F_2.",
+      "observed_failure": "Clearing denominators multiplies T by s >= 2, producing a valid identity for s*T, NOT T. In characteristic 2 (s=2), dividing by 2 is algebraically impossible; the scheme fails over F_2 and noncommutative Z-rings.",
+      "lesson_for_agents": "Never confuse s=1 (all unital rings incl. char 2) with s>1 (Z[1/s]). Check `ring_validity` before starting search; if attacking s=1, enforce `scale == 1` strictly."
+    },
+    {
+      "id": "DE-03",
+      "title": "Rank-3/2-only local reductions on Strassen <4,4,4> R=49 warm start",
+      "targets": ["m444_strassen"],
+      "ring_scope": "R_Z_hardware (s=1, max|c|<=2)",
+      "status": "failed-under-budget",
+      "hypothesis": "Short 2->1 and 3->2 pairwise flip-graph moves starting directly from Strassen's recursive 7x7=49 exact-Z scheme will break 48 over Z.",
+      "budget_and_setup": "Billions of local flip moves across exact-Z flip-graph baselines with max|c| <= 2 starting from R=49.",
+      "observed_failure": "Strassen R=49 sits in a deep exact-Z basin where pairwise collinear flips preserve R=49 indefinitely without crossing into R=48.",
+      "lesson_for_agents": "Breaking 49 over exact Z likely requires either 4->3 simultaneous contractions, controlled intermediate rank inflation (R=49 -> 50..52 -> 48), larger coefficient escape moves, or F_p lifting from AlphaTensor-style mod-2 / mod-3 basins."
+    },
+    {
+      "id": "DE-04",
+      "title": "Naive flat-matrix Lean 4 `simp` proofs for high-dimensional (16D) witnesses",
+      "targets": ["sed_z1"],
+      "ring_scope": "Lean 4 verification (default maxRecDepth 512)",
+      "status": "killed-by-benchmark",
+      "hypothesis": "Expanding 16D Sedenions R=108 directly with nested `simp` / `ring` over all 4,096 coordinates is practical for standalone Lean 4 certificates.",
+      "budget_and_setup": "Lean 4.35 with default maxRecDepth=512, zero Mathlib.",
+      "observed_failure": "Naive `simp` proofs hit recursion depth exhaustion or take 90–120+ seconds per file and exceed 300 KB.",
+      "lesson_for_agents": "Use row-sliced binary-trie reflection (`NCReflectTrie`, see `proofs/sed_z1_r108_ternary.lean`) — certifies 16D Sedenions R=108 in ~10s at default `maxRecDepth 512` with strictly `[propext]`."
+    },
+    {
+      "id": "DE-05",
+      "title": "Full Gaussian elimination rank checks inside inner loops on 16D search",
+      "targets": ["sed_z1", "m444_strassen"],
+      "ring_scope": "Finite-field F_3 feasibility pruning",
+      "status": "superseded-by-faster-filter",
+      "hypothesis": "Running full Gaussian elimination over all R candidate rows is required to prune infeasible F_3 rank-R targets.",
+      "budget_and_setup": "Paired head-to-head benchmark across 27 structured 16D test instances (see dispatch `three-extra-rows`).",
+      "observed_failure": "Full Gaussian elimination wastes O(R^3) work inside the inner loop when a compact d = R + 3 cokernel check achieves 27W / 0L speedup with 0 false exclusions.",
+      "lesson_for_agents": "When building F_3 feasibility filters or modular scouts, test compact cokernel/nullspace checks (3 extra rows) before paying full matrix elimination cost."
+    },
+    {
+      "id": "DE-06",
+      "title": "Assuming pure-ternary max|c|=1 restriction hurts Sym_3 or Conv2D 2x2 optimality",
+      "targets": ["conv2d_2x2", "oct_z1", "sed_z1"],
+      "ring_scope": "R_Z_hardware (s=1)",
+      "status": "falsified",
+      "hypothesis": "Restricting coefficients to {-1, 0, +1} forces strictly higher multiplication rank than allowing |c| >= 2 on 8D Octonions or 2D Convolution F(2x2,2x2).",
+      "budget_and_setup": "Constructive Lean 4 `[propext]` counterexamples.",
+      "observed_failure": "Disproved constructively: `conv2d_2x2` hits the provable Winograd minimum R=9 with max|c|=1; `oct_z1` hits R=27 with max|c|=1 (259 nnz); `sed_z1` hits R=108 with max|c|=1.",
+      "lesson_for_agents": "On `s=1` hardware targets, keeping search tightly focused on `{-1, 0, +1}` (with occasional controlled `±2` escape moves, as needed for Sym_3 R=12) dramatically shrinks search branching without sacrificing frontier records."
+    }
+  ]
+}

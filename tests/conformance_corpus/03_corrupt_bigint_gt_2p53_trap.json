@@ -1,0 +1,44 @@
+{
+  "name": "03_corrupt_bigint_gt_2p53_trap",
+  "description": "JS JSON.parse() float64 trap: 2^60 + (-(2^60 - 1)) = 1 != 0; naive JSON.parse rounds both to 2^60 and falsely accepts!",
+  "expected": {
+    "ok": false,
+    "exitCode": 1,
+    "errs": 1,
+    "ring_validity": "all_unital_rings_incl_char2"
+  },
+  "target": {
+    "id": "tiny_1x1_zero",
+    "dims": [
+      1,
+      1,
+      1
+    ],
+    "scale": 1,
+    "T": [
+      0
+    ]
+  },
+  "witness": {
+    "targetId": "tiny_1x1_zero",
+    "dims": [
+      1,
+      1,
+      1
+    ],
+    "scale": 1,
+    "R": 2,
+    "U": [
+      1152921504606846976,
+      -1152921504606846975
+    ],
+    "V": [
+      1,
+      1
+    ],
+    "W": [
+      1,
+      1
+    ]
+  }
+}

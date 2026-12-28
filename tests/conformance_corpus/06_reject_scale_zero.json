@@ -1,0 +1,52 @@
+{
+  "name": "06_reject_scale_zero",
+  "description": "Non-positive scale=0 must be strictly rejected with exitCode=3",
+  "expected": {
+    "ok": false,
+    "exitCode": 3
+  },
+  "target": {
+    "id": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 1,
+    "triples": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "witness": {
+    "targetId": "tiny_2x2_dot",
+    "dims": [
+      2,
+      2,
+      1
+    ],
+    "scale": 0,
+    "R": 1,
+    "U": [
+      0,
+      0
+    ],
+    "V": [
+      0,
+      0
+    ],
+    "W": [
+      0
+    ]
+  }
+}

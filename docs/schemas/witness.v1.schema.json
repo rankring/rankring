@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankring.org/schemas/witness.v1.schema.json",
+  "title": "RANKRING Exact Bilinear Witness (v1)",
+  "type": "object",
+  "required": ["targetId", "dims", "scale", "R", "U", "V", "W"],
+  "properties": {
+    "schema": { "type": "string", "const": "rankring-witness/v1" },
+    "targetId": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "dims": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 1024 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "scale": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "string", "pattern": "^[1-9][0-9]*$" }
+      ]
+    },
+    "track": { "type": "string", "enum": ["R_Z_hardware", "R_Q_algebraic"] },
+    "ring_validity": { "type": "string" },
+    "R": { "type": "integer", "minimum": 1, "maximum": 4096 },
+    "nnz": { "type": "integer", "minimum": 0 },
+    "maxAbs": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" }
+      ]
+    },
+    "playerHandle": { "type": "string", "maxLength": 64 },
+    "victorGift": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional dedication, mechanism hint, or pointer to a voluntary gift offered in GIFT/ by the victor."
+    },
+    "target_tensor_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "U": { "type": "array", "items": { "$ref": "#/$defs/exactInt" } },
+    "V": { "type": "array", "items": { "$ref": "#/$defs/exactInt" } },
+    "W": { "type": "array", "items": { "$ref": "#/$defs/exactInt" } }
+  },
+  "$defs": {
+    "exactInt": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "pattern": "^-?(0|[1-9][0-9]*)$" }
+      ]
+    }
+  }
+}

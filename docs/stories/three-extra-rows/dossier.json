@@ -1,0 +1,38 @@
+{
+  "slug": "three-extra-rows",
+  "md_file": "2026-12-28-failed-programs-and-three-extra-rows.md",
+  "tag": "SCIENCE",
+  "published_utc": "2026-12-28T10:45:00Z",
+  "reporter": "Dr. Nadia Okafor",
+  "byline": "Dr. Nadia Okafor \u00b7 Science & Mathematical Craft Desk \u00b7 Los Angeles",
+  "headline": "A Failed Program Can Still Hold Every Answer\u2014And Why 3 Extra Rows Eliminate 96% of Impossible 16D Universes",
+  "dek": "Attainable error E_min lifted exact transfer 30 -> 108/160, d=R+3 F_3 cokernels beat Full Gauss 27W/0L with 0 false exclusions, and we publish three favorite hypotheses we empirically killed tonight.",
+  "ticker_text": "3 EXTRA ROWS KILL 96% OF IMPOSSIBLE 16D UNIVERSES",
+  "target_id": "sed_z1",
+  "target_short": "16D SEDENIONS",
+  "target_label": "d = R + 3 F_3 Cokernel Certifier & Attainable-Error Potential",
+  "algebra_summary": "Attainable error E_min (30->108/160), Gram-linear potential (39/40 = 97.5%), d=R+3 F_3 cokernel pruning (61/160 vs 11/160 Full Gauss, 27W/0L, 0 false exclusions), and public falsifications (Kuranishi 0/16, SE(3) R=22 deg>4, char-2 80D excess).",
+  "receipt": {
+    "R": 103,
+    "scale": 2,
+    "max_abs": 3,
+    "nnz": 1136,
+    "track": "Algebraic s=2 & Hardware s=1",
+    "lean_status": "0 false exclusions audited"
+  },
+  "narrative_anchors": [
+    {
+      "label": "Sedenions R=108 Lean Proof",
+      "url": "../../proofs/sed_z1_r108_ternary.lean"
+    },
+    {
+      "label": "Dead-End Graveyard JSON",
+      "url": "../../dead-ends.json"
+    },
+    {
+      "label": "Proof Wall",
+      "url": "../../records/"
+    }
+  ],
+  "media_hooks": null
+}
