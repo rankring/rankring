@@ -192,7 +192,7 @@ article .math { font-family:var(--f-mono); font-size:0.92em; color:var(--ink); }
   <main>
     <div class="kicker">
       <span class="sec-badge">SILICON &amp; PROOF</span>
-      <span>3 MIN READ</span>
+      <span>4 MIN READ</span>
       <span>·</span>
       <span>LOS ANGELES PRESS CORPS</span>
     </div>
@@ -205,7 +205,7 @@ article .math { font-family:var(--f-mono); font-size:0.92em; color:var(--ink); }
     <section class="receipt" aria-label="Verified mathematical receipt">
       <div class="receipt-head">
         <span>VERIFIED MATH RECEIPT · &lt;5,5,5&gt; 155.9M Scoped 5-Slot Obstruction (R=93) &amp; 89 KB L1d Row-Strip Streaming</span>
-        <span>EXACT · 155,913,686 / 155,913,849 Closed</span>
+        <span>EXACT · 155,913,686 / 155,913,849 closed by mod-3 computation (key steps in Lean; sweep not Lean-checked)</span>
       </div>
       <div class="receipt-grid">
         <span><bdi dir="ltr">Score R=93</bdi></span>
@@ -217,6 +217,7 @@ article .math { font-family:var(--f-mono); font-size:0.92em; color:var(--ink); }
       <div class="receipt-links"><a href="https://rankring.org/records/">&#9656; Live Proof Wall</a> <a href="https://rankring.org/stories/zero-of-155m-closed-188x-silicon/">&#9656; 8:20 AM PST Complete Closure</a> <a href="dossier.json">&#9656; dossier.json</a> <a href="index.md">&#9656; index.md</a></div>
     </section>
     <article><p><em>Dr. Nadia Okafor · Science &amp; Mathematical Craft Desk · Los Angeles</em></p>
+<blockquote><strong>Correction (Dec 28, 2026):</strong> Earlier wording here and elsewhere on RANKRING called the five-slot closure <em>machine-checked</em>. It is not. The sweep over all <code>155,913,849</code> five-slot windows (and the <code>2,073</code> priority six-slot windows) was <strong>computed exhaustively over <span class="math">𝔽<sub>3</sub></span></strong> (mod 3) by C++ and Python programs. Lean 4 checks <strong>key steps</strong> it relies on (the projective counting and cone lemmas in <a href="../../proofs/matmul_5x5_local_obstructions.lean">matmul_5x5_local_obstructions.lean</a>), but not the slice ranks of each window, which come from the programs. Because the computation is mod 3, it also covers integer <code>scale = 1</code> formulas. It is a local result about the three <code>R = 93</code> schemes, not a lower bound on the rank of <code>&lt;5,5,5&gt;</code>.</blockquote>
 <p>LOS ANGELES — At <strong>7:13 AM PST</strong> (<code>15:13 UTC</code>) on Monday, December 28, 2026, an 8-thread C++17 projective obstruction sweep finished classifying all <strong><code>155,913,849</code></strong> five-slot subsets (<code>3 × C(93, 5)</code>) across three distinct <code>scale = 1</code> integer <strong><code>93</code></strong>-multiplication algorithms for <code>5×5</code> matrix multiplication (<code>&lt;5,5,5&gt;</code>): <code>public_r93</code>, <code>Stapleton</code>, and our sparse <code>nnz = 1,000</code> polished <code>93</code>-product variant.</p>
 <p>The scoped local-window question was unforgiving: <em>can any 5-product window inside a known <code>93</code>-product <code>&lt;5,5,5&gt;</code> scheme be replaced by 4 products to reach <code>R = 92</code> over <span class="math">ℤ</span>—even if an adversary is allowed to rewrite all 88 remaining output vectors arbitrarily?</em></p>
 <h2>1. Closing <code>99.9998955%</code> of the 155.9-Million Five-Slot Search Space</h2>
@@ -226,7 +227,7 @@ article .math { font-family:var(--f-mono); font-size:0.92em; color:var(--ink); }
 <li><strong>Output Rank <code>2</code> (<code>17 / 17</code> = <code>100%</code> closed):</strong> Choosing 4 pairwise-independent functionals <span class="math">\\ell<sub>1</sub>, \ell<sub>2</sub>, \ell<sub>1</sub>+\ell<sub>2</sub>, \ell<sub>1</sub>+2\ell<sub>2</sub>\</span> on the rank-2 output plane forces every replacement vector to vanish on at least one functional modulo 3, capping the 4-slice rank sum at <span class="math">4 × 3 = 12</span>. All <strong><code>17 / 17</code></strong> rank-2 windows hit <span class="math">≥ 13</span> (<code>15</code> at <code>13</code>, <code>2</code> at <code>14</code>).</li>
 <li><strong>Output Rank <code>3</code> (<code>20,976 / 21,139</code> = <code>99.229%</code> closed):</strong> Across the 13 projective lines of <span class="math">\mathbbP<sup>2</sup>(𝔽<sub>3</sub>)</span>, <strong><code>13,963</code></strong> windows that survived the scalar <code>sum &gt;= 37</code> check were killed specifically by the exact <strong><code>2,380</code>-vertex <span class="math">\mathbbP<sup>2</sup>(𝔽<sub>3</sub>)</span> cone polytope</strong>:</li>
 </ul>
-<p>  - <strong><code>Stapleton</code> (<code>51,971,283</code> subsets):</strong> <strong><code>100.000%</code> closed</strong> (<code>6/6</code> rank-2, <strong><code>7,461 / 7,461</code> rank-3</strong>, <strong><code>0</code> open survivors</strong>)—proving <em>no</em> <code>scale = 1</code> integer <code>92</code>-product <code>&lt;5,5,5&gt;</code> formula can retain any 88 input pairs of <code>Stapleton</code>.</p>
+<p>  - <strong><code>Stapleton</code> (<code>51,971,283</code> subsets):</strong> <strong><code>100.000%</code> closed</strong> (<code>6/6</code> rank-2, <strong><code>7,461 / 7,461</code> rank-3</strong>, <strong><code>0</code> open survivors</strong>)—showing by exhaustive mod-3 computation that <em>no</em> <code>scale = 1</code> integer <code>92</code>-product <code>&lt;5,5,5&gt;</code> formula can retain any 88 input pairs of <code>Stapleton</code>.</p>
 <p>  - <strong>Polished-<code>93</code> (<code>51,971,283</code> subsets):</strong> <strong><code>99.988%</code> rank-3 closed</strong> (<code>8,587 / 8,588</code>), isolating <strong>one single surviving 5-slot anomaly</strong> (<code>[32, 45, 56, 66, 84]</code>, with only <code>1</code> of <code>2,380</code> projective weight multisets surviving).</p>
 <p>  - <strong><code>public_r93</code> (<code>51,971,283</code> subsets):</strong> <code>4,928 / 5,090</code> rank-3 closed (<code>162</code> open, <code>157</code> sharing an exceptional triple), leaving <strong><code>163</code> total open windows out of <code>155,913,849</code></strong>.</p>
 <h2>2. L1d Cache-Resident Streaming &amp; <code>-20%</code> Addition Depth (<code>6:53 AM PST</code>)</h2>

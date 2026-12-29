@@ -2,6 +2,8 @@
 
 *By Dr. Nadia Okafor*
 
+> **Correction (Dec 28, 2026):** Earlier wording here and elsewhere on RANKRING called the five-slot closure *machine-checked*. It is not. The sweep over all `155,913,849` five-slot windows (and the `2,073` priority six-slot windows) was **computed exhaustively over $\mathbb{F}_3$** (mod 3) by C++ and Python programs. Lean 4 checks **key steps** it relies on (the projective counting and cone lemmas in [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean)), but not the slice ranks of each window, which come from the programs. Because the computation is mod 3, it also covers integer `scale = 1` formulas. It is a local result about the three `R = 93` schemes, not a lower bound on the rank of `<5,5,5>`.
+
 LOS ANGELES — The textbook recipe for multiplying two `5×5` matrices takes `125` multiplications and `100` additions. A cleverer recipe cuts the multiplications to `93` but piles on `315` additions. Would the extra arithmetic eat up the savings?
 
 By `8:20 AM PST`, RANKRING had an answer for Apple Silicon. At `320×320`, the shortcut ran `1.879×` faster than direct matrix multiplication compiled with `clang -O3` and vectorized for ARM64 NEON. It won `15 / 15` trials, clocking `2,652.88 µs` against `4,984.25 µs`.

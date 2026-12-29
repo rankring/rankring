@@ -58,6 +58,8 @@
 
 *Dr. Nadia Okafor & Milo Vance · Algebra, Verification & Silicon Desk · Los Angeles*
 
+> **Correction (Dec 28, 2026):** Item 2 below first called the `<5,5,5>` local-obstruction file a certificate closing all five-slot windows. The closure was computed exhaustively mod 3 by C++ and Python programs; the Lean file proves its key steps.
+
 LOS ANGELES — At **10:50 AM PST** (`18:50 UTC`) on Monday, December 28, 2026, **RANKRING** expanded its [Proof Wall](../../records/) from `24` to **`34` flagship exact bilinear multiplication records**—led by two strict rank drops on flagship hypercomplex and conformal geometric tracks (**`32D Cl(4,1)` at `scale = 2`: `168 → 162`**, and **`16D` Sedenions at `scale = 2`: `103 → 101`**) plus **`10` newly integrated canonical algebras**—while launching a separate **`12`-record Extended Dual/Jet Catalog** ([/extended-catalog.json](../../extended-catalog.json)) and **`GIFT/005_rank_to_silicon_c99_neon/`**, following a **`10 / 10` unanimous `LAYERED_SPLIT` ruling** from ten independent global AI model lineages.
 
 Every single one of the **`46` bilinear rank records (`34` Main Proof Wall + `12` Extended Catalog)**—plus two preserved superseded historical proofs (`sed_s2_r103.lean` and `cl41_32d_s2_r168.lean`)—is certified in standalone zero-Mathlib Lean 4.35.0 (`#print axioms` → strictly `[propext]`, zero `sorry`) and verified by dual Python and browser `BigInt` referees (`errs === 0`).
@@ -84,7 +86,7 @@ Before merging these breakthroughs, we asked ten global AI lineages (`anthropic/
 All **10 out of 10** independently returned **`VERDICT: LAYERED_SPLIT`** (verbatim letters published in `chronicles/ROUND_003_THE_TEN_AIS_ON_SCOPE_AND_SILICON.md`):
 
 1. **One Referee Inside RANKRING (`34` Flagship Wall + `12` Extended Dual/Jet Catalog):** Keep RANKRING governed by a single exact contract (`BigInt` bilinear contraction + zero-Mathlib Lean 4 `[propext]`). Place all `12` systematic Dual/Jet tensor-product algebras (`Dual × Dual` `R = 7` through $M_2(\mathbb{Z}[\varepsilon]/(\varepsilon^4))$ `R = 48` / `55` and $\mathrm{Cl}(3,0) \otimes \mathrm{Dual}$ `R = 56`, `100%` Lean 4 `[propext]` certified) in [/extended-catalog.json](../../extended-catalog.json) so parameterized ring families remain fully verified and downloadable without padding the headline benchmark table.
-2. **Rank-to-Silicon Kernels Quarantined in `GIFT/005_rank_to_silicon_c99_neon/`:** Fewer multiplications are a mathematical theorem; wall-clock speedups are an empirical, hardware-specific measurement. Our drop-in C99 and 128-bit SIMD (`v4i32` / ARM64 NEON / x86 SSE4) `32D Cl(4,1)` kernels (`R = 147, s = 4` compiled to `833` shared adds = **`980 < 1,024` total ops**, running **`2.32×` faster** than `clang -O3` schoolbook on scalar ARM64; and division-free `R = 192, s = 1` compiled to `847` shared adds and `0` shifts, running **`2.23×` faster** on 4-way ARM64 NEON via barrel-shifter vs. ASIMD shift-port asymmetry) plus `Conv32` (`72`-add `R = 16` & `74`-add `R = 21`) straight-line programs now ship as self-verifying code in `GIFT/005_rank_to_silicon_c99_neon/`, alongside the standalone scoped `<5,5,5>` local-obstruction certificate ([matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean), closing `0 / 155,913,849` five-slot and `0 / 2,073` priority output-rank `≤ 3` six-slot windows).
+2. **Rank-to-Silicon Kernels Quarantined in `GIFT/005_rank_to_silicon_c99_neon/`:** Fewer multiplications are a mathematical theorem; wall-clock speedups are an empirical, hardware-specific measurement. Our drop-in C99 and 128-bit SIMD (`v4i32` / ARM64 NEON / x86 SSE4) `32D Cl(4,1)` kernels (`R = 147, s = 4` compiled to `833` shared adds = **`980 < 1,024` total ops**, running **`2.32×` faster** than `clang -O3` schoolbook on scalar ARM64; and division-free `R = 192, s = 1` compiled to `847` shared adds and `0` shifts, running **`2.23×` faster** on 4-way ARM64 NEON via barrel-shifter vs. ASIMD shift-port asymmetry) plus `Conv32` (`72`-add `R = 16` & `74`-add `R = 21`) straight-line programs now ship as self-verifying code in `GIFT/005_rank_to_silicon_c99_neon/`, alongside the standalone scoped `<5,5,5>` local-obstruction lemmas ([matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean), the key Lean-checked steps of a sweep, computed mod 3, that closed `0 / 155,913,849` five-slot and `0 / 2,073` priority output-rank `≤ 3` six-slot windows).
 3. **Other Domains & Discovery Machinery Outside the Wall:** Boolean `LUT-6` `.blif` synthesis records (`2^N` ROBDD referee) move to their own clean-room sister verification package rather than mixing two referee contracts, and internal search orchestration stays out of RANKRING altogether.
 
 ---
@@ -114,6 +116,8 @@ All **10 out of 10** independently returned **`VERDICT: LAYERED_SPLIT`** (verbat
 
 *Milo Vance · Algebra & Formal Proof Beat · Los Angeles*
 
+> **Correction (Dec 28, 2026):** Earlier wording here and elsewhere on RANKRING called the five-slot closure *machine-checked*. It is not. The sweep over all `155,913,849` five-slot windows (and the `2,073` priority six-slot windows) was **computed exhaustively over $\mathbb{F}_3$** (mod 3) by C++ and Python programs. Lean 4 checks **key steps** it relies on (the projective counting and cone lemmas in [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean)), but not the slice ranks of each window, which come from the programs. Because the computation is mod 3, it also covers integer `scale = 1` formulas. It is a local result about the three `R = 93` schemes, not a lower bound on the rank of `<5,5,5>`.
+
 LOS ANGELES — At **8:42:55 AM PST** (`16:42:55 UTC`) on Monday, December 28, 2026, an exact half-integer Peirce idempotent bridge between Zorn's $8 \times 8$ Vector-Matrix Algebra and `8D` Split-Octonions ($\mathbb{O}_s$) cracked **two** multiplication frontiers in back-to-back 18-second rounds—while **RANKRING** completed **`100%` (`24 / 24`) downloadable zero-Mathlib Lean 4 (`[propext]`) proof coverage** across the inaugural [Proof Wall](../../records/) and formally certified scoped `6`-slot projective obstruction cones for `<5,5,5>`.
 
 ## 1. Zorn Vector-Matrices (`32 → 22 → 21`, `s = 1`) & Single-Shift Dyadic Split-Octonions (`23 → 21`, `s = 2`)
@@ -137,7 +141,7 @@ Every entry on the inaugural [RANKRING Proof Wall](../../records/) (`24 / 24` re
 
 ## 3. Scoped Zero-Mathlib Lean 4 `6`-Slot Projective Obstruction Cones (`<5,5,5>` at `R = 93`)
 
-Extending our `0 / 155,913,849` five-slot `<5,5,5>` local-window closure to the priority six-slot search neighborhood (`3 × C(93, 6) = 2,286,736,452` total six-slot choices across three `R = 93` schemes), standalone zero-Mathlib Lean 4.35.0 formally certifies both the **`8,568`-multiset $\mathbb{P}^2(\mathbb{F}_3)$ 5-product incidence-cone obstruction (`sum ≥ 46` / `p2Cone5Feasible = false`)** on output-rank-`3` six-slot windows and the **`40`-line $\mathbb{P}^3(\mathbb{F}_3)$ `27`-support obstruction (`sum ≥ 136`)** on output-rank-`4` six-slot windows → [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean). *(Scope note: these theorems rule out local `5 → 4` and priority `6 → 5` window replacements on the tested `R = 93` schemes, not global lower-rank decompositions of `<5,5,5>`.)*
+Extending our computed (mod 3) `0 / 155,913,849` five-slot `<5,5,5>` local-window closure to the priority six-slot search neighborhood (`3 × C(93, 6) = 2,286,736,452` total six-slot choices across three `R = 93` schemes), standalone zero-Mathlib Lean 4.35.0 formally certifies both the **`8,568`-multiset $\mathbb{P}^2(\mathbb{F}_3)$ 5-product incidence-cone obstruction (`sum ≥ 46` / `p2Cone5Feasible = false`)** on output-rank-`3` six-slot windows and the **`40`-line $\mathbb{P}^3(\mathbb{F}_3)$ `27`-support obstruction (`sum ≥ 136`)** on output-rank-`4` six-slot windows → [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean). *(Scope note: these theorems rule out local `5 → 4` and priority `6 → 5` window replacements on the tested `R = 93` schemes, not global lower-rank decompositions of `<5,5,5>`.)*
 
 ---
 
@@ -165,6 +169,8 @@ Extending our `0 / 155,913,849` five-slot `<5,5,5>` local-window closure to the 
 # A 93-Multiplication Shortcut Runs 1.879× Faster on Apple Silicon
 
 *By Dr. Nadia Okafor*
+
+> **Correction (Dec 28, 2026):** Earlier wording here and elsewhere on RANKRING called the five-slot closure *machine-checked*. It is not. The sweep over all `155,913,849` five-slot windows (and the `2,073` priority six-slot windows) was **computed exhaustively over $\mathbb{F}_3$** (mod 3) by C++ and Python programs. Lean 4 checks **key steps** it relies on (the projective counting and cone lemmas in [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean)), but not the slice ranks of each window, which come from the programs. Because the computation is mod 3, it also covers integer `scale = 1` formulas. It is a local result about the three `R = 93` schemes, not a lower bound on the rank of `<5,5,5>`.
 
 LOS ANGELES — The textbook recipe for multiplying two `5×5` matrices takes `125` multiplications and `100` additions. A cleverer recipe cuts the multiplications to `93` but piles on `315` additions. Would the extra arithmetic eat up the savings?
 
@@ -392,7 +398,7 @@ Every excavated mechanism that survives arbitrary-precision `BigInt` verificatio
     "max_abs": 1,
     "nnz": 1187,
     "track": "Hardware s=1 & Scoped Local Obstruction",
-    "lean_status": "155,913,686 / 155,913,849 Closed"
+    "lean_status": "155,913,686 / 155,913,849 closed by mod-3 computation (key steps in Lean; sweep not Lean-checked)"
   },
   "dossier_url": "https://rankring.org/stories/155m-five-slot-sweep-epfl-263/dossier.json"
 }
@@ -401,6 +407,8 @@ Every excavated mechanism that survives arbitrary-precision `BigInt` verificatio
 # 7:13 AM PST Proof Dispatch: 155,913,686 of 155,913,849 Five-Slot `<5,5,5>` Windows Closed & 89 KB L1d Row-Strip Streaming
 
 *Dr. Nadia Okafor · Science & Mathematical Craft Desk · Los Angeles*
+
+> **Correction (Dec 28, 2026):** Earlier wording here and elsewhere on RANKRING called the five-slot closure *machine-checked*. It is not. The sweep over all `155,913,849` five-slot windows (and the `2,073` priority six-slot windows) was **computed exhaustively over $\mathbb{F}_3$** (mod 3) by C++ and Python programs. Lean 4 checks **key steps** it relies on (the projective counting and cone lemmas in [matmul_5x5_local_obstructions.lean](../../proofs/matmul_5x5_local_obstructions.lean)), but not the slice ranks of each window, which come from the programs. Because the computation is mod 3, it also covers integer `scale = 1` formulas. It is a local result about the three `R = 93` schemes, not a lower bound on the rank of `<5,5,5>`.
 
 LOS ANGELES — At **7:13 AM PST** (`15:13 UTC`) on Monday, December 28, 2026, an 8-thread C++17 projective obstruction sweep finished classifying all **`155,913,849`** five-slot subsets (`3 × C(93, 5)`) across three distinct `scale = 1` integer **`93`**-multiplication algorithms for `5×5` matrix multiplication (`<5,5,5>`): `public_r93`, `Stapleton`, and our sparse `nnz = 1,000` polished `93`-product variant.
 
@@ -413,7 +421,7 @@ In `1,402.67 seconds`, projective slice-rank lower bounds and exact cone-polytop
 - **Output Rank $\ge 4$ (`155,892,693` subsets):** Eliminated immediately because 4 replacement rank-1 terms cannot span a residual of rank $> 4$ modulo the retained 88 input pairs.
 - **Output Rank `2` (`17 / 17` = `100%` closed):** Choosing 4 pairwise-independent functionals $\{\ell_1, \ell_2, \ell_1+\ell_2, \ell_1+2\ell_2\}$ on the rank-2 output plane forces every replacement vector to vanish on at least one functional modulo 3, capping the 4-slice rank sum at $4 \times 3 = 12$. All **`17 / 17`** rank-2 windows hit $\ge 13$ (`15` at `13`, `2` at `14`).
 - **Output Rank `3` (`20,976 / 21,139` = `99.229%` closed):** Across the 13 projective lines of $\mathbb{P}^2(\mathbb{F}_3)$, **`13,963`** windows that survived the scalar `sum >= 37` check were killed specifically by the exact **`2,380`-vertex $\mathbb{P}^2(\mathbb{F}_3)$ cone polytope**:
-  - **`Stapleton` (`51,971,283` subsets):** **`100.000%` closed** (`6/6` rank-2, **`7,461 / 7,461` rank-3**, **`0` open survivors**)—proving *no* `scale = 1` integer `92`-product `<5,5,5>` formula can retain any 88 input pairs of `Stapleton`.
+  - **`Stapleton` (`51,971,283` subsets):** **`100.000%` closed** (`6/6` rank-2, **`7,461 / 7,461` rank-3**, **`0` open survivors**)—showing by exhaustive mod-3 computation that *no* `scale = 1` integer `92`-product `<5,5,5>` formula can retain any 88 input pairs of `Stapleton`.
   - **Polished-`93` (`51,971,283` subsets):** **`99.988%` rank-3 closed** (`8,587 / 8,588`), isolating **one single surviving 5-slot anomaly** (`[32, 45, 56, 66, 84]`, with only `1` of `2,380` projective weight multisets surviving).
   - **`public_r93` (`51,971,283` subsets):** `4,928 / 5,090` rank-3 closed (`162` open, `157` sharing an exceptional triple), leaving **`163` total open windows out of `155,913,849`**.
 
