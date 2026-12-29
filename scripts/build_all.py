@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 DATA_RECORDS = ROOT / "data" / "records.json"
 DATA_EXTENDED = ROOT / "data" / "extended_catalog.json"
+DATA_CORRECTIONS = ROOT / "data" / "corrections.json"
 SAMPLE_PROOFS = ROOT / "lean" / "sample_proofs"
 PROOFS_DIR = DOCS / "proofs"
 RECORDS_DIR = DOCS / "records"
@@ -1104,6 +1105,73 @@ def render_records_html(records_doc: Dict[str, Any], targets_index: List[Dict[st
 """
 
 
+def render_corrections(doc: Dict[str, Any]) -> tuple[str, str]:
+    """Return (markdown, html) for the public corrections page from data/corrections.json."""
+    entries = sorted(doc["entries"], key=lambda e: (e["date"], e["id"]), reverse=True)
+    esc = html.escape
+    state = {"open": "accepted, repair in progress", "fixed": "fixed"}
+    md = [
+        "# RANKRING — Corrections",
+        "",
+        f"> Claims that went further than their evidence, and what is true instead. Procedure: {REPO_BASE}/blob/main/CORRECTIONS.md",
+    ]
+    cards = []
+    for e in entries:
+        rows = [("Claimed", e["claimed"]), ("What is true", e["correct"]), ("Evidence", e["evidence"]), ("Spotted by", e["spotted_by"])]
+        if e.get("confirmed_by"):
+            rows.append(("Confirmed by", e["confirmed_by"]))
+        if e.get("changed"):
+            rows.append(("What changed", e["changed"]))
+        meta = f"{e['date']} · {e['level']} · {state[e['status']]}"
+        md += ["", f"## {e['id']}: {e['title']}", "", meta, ""] + [f"- **{k}:** {v}" for k, v in rows]
+        links = "".join(f'<li><a href="../stories/{esc(s)}/">{esc(s)}</a></li>' for s in e["stories"])
+        if e["stories"]:
+            md += ["- **Stories affected:** " + ", ".join(f"{SITE_BASE}/stories/{s}/" for s in e["stories"])]
+        cards.append(
+            f'<article id="{esc(e["id"])}"><p class="meta">{esc(e["id"])} · {esc(meta)}</p><h2>{esc(e["title"])}</h2><dl>'
+            + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows)
+            + (f"<dt>Stories affected</dt><dd><ul>{links}</ul></dd>" if links else "")
+            + "</dl></article>"
+        )
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Corrections — RANKRING</title>
+  <meta name="description" content="Claims on RANKRING that went further than their evidence, and what is true instead." />
+  <link rel="canonical" href="{SITE_BASE}/corrections/" />
+  <link rel="alternate" type="text/markdown" href="index.md" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root {{ color-scheme: dark; }}
+    body {{ margin: 0; background: #0b0a09; color: #f3ede2; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    header, main {{ max-width: 760px; margin: 0 auto; padding: 20px; }}
+    header {{ display: flex; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid #2a2520; }}
+    a {{ color: #d4a24c; }}
+    h1, h2 {{ font-family: Georgia, serif; line-height: 1.2; overflow-wrap: anywhere; }}
+    h2 {{ font-size: 22px; margin: 0 0 12px; }}
+    article {{ background: #13110f; border: 1px solid #453c33; padding: 20px; margin-top: 24px; }}
+    .meta, dt {{ color: #9a9186; font-size: 14px; }}
+    .meta {{ margin: 0 0 8px; }}
+    dt {{ margin-top: 12px; }}
+    dd {{ margin: 0; }}
+    ul {{ margin: 0; padding-left: 20px; }}
+  </style>
+</head>
+<body>
+  <header><a href="../">Rankring</a><a href="../records/index.html">Proof Wall</a><a href="../stories/index.html">Stories</a></header>
+  <main>
+    <h1>Corrections</h1>
+    <p>Claims that went further than their evidence, and what is true instead. Entries are never deleted. <a href="{REPO_BASE}/blob/main/CORRECTIONS.md">How corrections work</a> · <a href="{REPO_BASE}/issues/new?template=claim_correction.yml">Report a claim</a> · <a href="../corrections.json">JSON</a></p>
+    {"".join(cards)}
+  </main>
+</body>
+</html>
+"""
+    return "\n".join(md) + "\n", page
+
+
 def main() -> None:
     # 1. Regenerate all 10 semantic targets + champion witnesses
     p1 = subprocess.run([sys.executable, str(ROOT / "arena" / "rebuild_targets.py")], check=False)
@@ -1202,6 +1270,13 @@ def main() -> None:
     RECORDS_DIR.mkdir(parents=True, exist_ok=True)
     (RECORDS_DIR / "index.html").write_text(render_records_html(rec_doc, t_index, ext_doc), encoding="utf-8")
 
+    # 5b. Publish the corrections list (`docs/corrections.json`, `docs/corrections/index.{html,md}`)
+    shutil.copy2(DATA_CORRECTIONS, DOCS / "corrections.json")
+    cor_md, cor_html = render_corrections(json.loads(DATA_CORRECTIONS.read_text(encoding="utf-8")))
+    (DOCS / "corrections").mkdir(parents=True, exist_ok=True)
+    (DOCS / "corrections" / "index.md").write_text(cor_md, encoding="utf-8")
+    (DOCS / "corrections" / "index.html").write_text(cor_html, encoding="utf-8")
+
     # 6. Rebuild stories (stories HTML/MD/dossiers/news.json/feed.xml/llms-full.txt)
     p2 = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_stories.py")], check=False)
     if p2.returncode != 0:
@@ -1229,6 +1304,7 @@ def main() -> None:
         f"- Targets Index & Sparse COO: {SITE_BASE}/targets/index.json & {SITE_BASE}/targets/<id>.json",
         f"- Warm-Start Champion Witnesses: {SITE_BASE}/witnesses/<id>_best.json",
         f"- Scoped Dead-End Graveyard: {SITE_BASE}/dead-ends.json",
+        f"- Corrections to Past Claims: {SITE_BASE}/corrections.json",
         f"- Agent Discovery Cards: {SITE_BASE}/.well-known/rankring.json & {SITE_BASE}/.well-known/agent.json",
         f"- Interactive Browser/Mobile Fight & Autopilot: {FIGHT_BASE}/",
         f"- Source Repository: {REPO_BASE}",
@@ -1279,6 +1355,7 @@ def main() -> None:
             "bounty_brief_json_template": f"{SITE_BASE}/bounties/{{target_id}}.json",
             "proofs_base": f"{SITE_BASE}/proofs/",
             "dead_ends_json": f"{SITE_BASE}/dead-ends.json",
+            "corrections_json": f"{SITE_BASE}/corrections.json",
             "witness_schema": f"{SITE_BASE}/schemas/witness.v1.schema.json",
             "checksums_sha256": f"{SITE_BASE}/SHA256SUMS",
             "stories_index": f"{SITE_BASE}/stories/",
@@ -1390,6 +1467,7 @@ def main() -> None:
             f"{SITE_BASE}/extended-catalog.json",
             f"{SITE_BASE}/targets/index.json",
             f"{SITE_BASE}/dead-ends.json",
+            f"{SITE_BASE}/corrections/",
         ]
         + [f"{SITE_BASE}/bounties/{t['id']}.md" for t in t_index]
         + [f"{SITE_BASE}/stories/{h['slug']}/" for h in news_doc.get("headlines", [])]
@@ -1410,6 +1488,7 @@ def main() -> None:
         "records.json",
         "extended-catalog.json",
         "fighters.json",
+        "corrections.json",
         "dead-ends.json",
         "contribute/rankring_worker.py",
         "bounties/*.json",

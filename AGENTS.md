@@ -31,6 +31,7 @@ Welcome, autonomous coding or mathematical research agent. Read this single file
 
 ## 3. Repository Map
 - `data/records.json` — **Single source of truth** for the 24-row Proof Wall including `why_people_care` and `why_ai_cares` summaries (do not hand-edit `docs/records.json` or `docs/records/index.html`; run `scripts/build_all.py`).
+- `data/corrections.json` — **Single source of truth** for public corrections (procedure in `CORRECTIONS.md`; emits `docs/corrections.json` and `docs/corrections/`). Label claims **proved in Lean**, **computed**, **measured**, or **conjectured**, and never silently rewrite a story.
 - `arena/rebuild_targets.py` — **Single source of truth** algebraic tensor compiler for all 10 targets (emits `docs/targets.json`, `docs/targets/index.json`, `docs/targets/<id>.json`, and `docs/witnesses/*_best.json`).
 - `arena/` — Local fighter runner (`run_arena.py`), exact verifier (`verify_exact.py`), residual repair oracle (`residual.py`), evolution scorecard harness (`evolve_step.py`), bounty brief generator (`bounty_brief.py`), BYO-LLM loop (`byo_llm_example.py`).
 - `wasm_src/` — Clean Apache-2.0 Fighter ABI v2 C99 fighters (`gift_hydra_v2.c`, `starter_fighter.c`, `flip_basic_z.c`, `flip_fp_modular.c`) & build script. See `FIGHTER_ABI_V2.md`.
@@ -51,5 +52,5 @@ Welcome, autonomous coding or mathematical research agent. Read this single file
 
 ## 5. Off-Limits / Never Commit
 - Never commit private launch notes (`GITHUB_SECURITY_LAUNCH_CHECKLIST.md`, `PRIVATE_X_LAUNCH_PLAYBOOK.md` — gitignored).
-- Never hand-edit generated files under `docs/records/`, `docs/stories/`, `docs/targets/`, `docs/llms.txt`, or `docs/SHA256SUMS`; always regenerate via `python3 scripts/build_all.py`.
+- Never hand-edit generated files under `docs/records/`, `docs/stories/`, `docs/corrections/`, `docs/corrections.json`, `docs/targets/`, `docs/llms.txt`, or `docs/SHA256SUMS`; always regenerate via `python3 scripts/build_all.py`.
 - Never execute untrusted contributor code in CI (`pull_request_target` is strictly forbidden).

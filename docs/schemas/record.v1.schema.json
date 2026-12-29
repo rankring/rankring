@@ -34,7 +34,7 @@
             "properties": {
               "prior_source": { "type": "string" },
               "scope": { "type": "string" },
-              "status": { "enum": ["best-known-to-us", "matches-best-known", "matches-optimal", "externally-reviewed", "disputed", "superseded"] }
+              "status": { "enum": ["best-known-to-us", "matches-best-known", "matches-optimal", "externally-reviewed", "disputed", "superseded", "withdrawn"] }
             }
           }
         }

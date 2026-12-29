@@ -141,7 +141,7 @@
         "status": "best-known-to-us"
       },
       "story_slug": "zero-of-155m-closed-188x-silicon",
-      "why_people_care": "Accelerates 3D robotics kinematics, CAD/game rigid-body motors, and sphere/ray/plane intersections by -85.6% muls (147 vs 1,024 schoolbook) via one >>2 shift (2.23x faster than clang -O3 NEON per product).",
+      "why_people_care": "Accelerates 3D robotics kinematics, CAD/game rigid-body motors, and sphere/ray/plane intersections by -85.6% muls (147 vs 1,024 schoolbook) via one >>2 shift (measured 2.32x vs scalar clang -O3 on ARM64; see GIFT/005).",
       "why_ai_cares": "32,768-entry (32x32x32) structural synthesis benchmark requiring Wedderburn M_4(C) block factorization (3x49) rather than blind local flips, sealed in zero-Mathlib Lean 4.",
       "proof_sha256": "9c3bb95c6807f272d5c263b48adce9601b6515a6312b443bd03d6dfc6ab08b1f",
       "witness_sha256": "7e22fda3a2f0a2f9dd8b5925a0039ec7f17c56b9786896d6ba97d402dbb8c163",

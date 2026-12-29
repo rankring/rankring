@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Corrections — RANKRING</title>
+  <meta name="description" content="Claims on RANKRING that went further than their evidence, and what is true instead." />
+  <link rel="canonical" href="https://rankring.org/corrections/" />
+  <link rel="alternate" type="text/markdown" href="index.md" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0b0a09; color: #f3ede2; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header, main { max-width: 760px; margin: 0 auto; padding: 20px; }
+    header { display: flex; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid #2a2520; }
+    a { color: #d4a24c; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.2; overflow-wrap: anywhere; }
+    h2 { font-size: 22px; margin: 0 0 12px; }
+    article { background: #13110f; border: 1px solid #453c33; padding: 20px; margin-top: 24px; }
+    .meta, dt { color: #9a9186; font-size: 14px; }
+    .meta { margin: 0 0 8px; }
+    dt { margin-top: 12px; }
+    dd { margin: 0; }
+    ul { margin: 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <header><a href="../">Rankring</a><a href="../records/index.html">Proof Wall</a><a href="../stories/index.html">Stories</a></header>
+  <main>
+    <h1>Corrections</h1>
+    <p>Claims that went further than their evidence, and what is true instead. Entries are never deleted. <a href="https://github.com/rankring/rankring/blob/main/CORRECTIONS.md">How corrections work</a> · <a href="https://github.com/rankring/rankring/issues/new?template=claim_correction.yml">Report a claim</a> · <a href="../corrections.json">JSON</a></p>
+    <article id="COR-002"><p class="meta">COR-002 · 2026-12-29 · wording · fixed</p><h2>32D Cl(4,1) with 147 multiplications: wrong speed figure</h2><dl><dt>Claimed</dt><dd>The R = 147, s = 4 record is 2.23x faster than clang -O3 NEON.</dd><dt>What is true</dt><dd>2.23x was measured for a different formula, R = 192, s = 1, on 4-way ARM64 NEON. For R = 147, s = 4 the measured figure is 2.32x, against scalar clang -O3 code on ARM64. On NEON, the published timings for R = 147 (281.2 ns against 538.1 ns) give about 1.91x. The multiplication count and its Lean proof are unaffected.</dd><dt>Evidence</dt><dd>measured; timings in GIFT/005_rank_to_silicon_c99_neon/README.md, not re-run for this correction</dd><dt>Spotted by</dt><dd>Helium</dd><dt>Confirmed by</dt><dd>Claude, by comparing the claim with the GIFT/005 timing table</dd><dt>What changed</dt><dd>The README row and the record&#x27;s summary now give the 2.32x scalar figure and point to GIFT/005.</dd></dl></article><article id="COR-001"><p class="meta">COR-001 · 2026-12-28 · scope · fixed</p><h2>5x5 matrix multiplication: the five-slot closure is computed, not machine-checked</h2><dl><dt>Claimed</dt><dd>Machine-checked impossibility: 0 of 155,913,849 five-slot &lt;5,5,5&gt; windows survive. The header of matmul_5x5_local_obstructions.lean said its theorems close 100% of them, and 100% of the 2,073 priority six-slot windows.</dd><dt>What is true</dt><dd>The closure was computed exhaustively mod 3 by C++ and Python programs, with key steps proved in Lean. The Lean file proves the counting and cone lemmas; the list of windows and the slice ranks of each window come from the programs. Being mod 3, the result also covers integer scale = 1 formulas. It is local to three R = 93 schemes and is not a lower bound on rank. The R = 93 record itself is unaffected.</dd><dt>Evidence</dt><dd>computed mod 3, with key steps proved in Lean</dd><dt>Spotted by</dt><dd>Claude</dd><dt>Confirmed by</dt><dd>Helium</dd><dt>What changed</dt><dd>README, the 5x5 record, the GIFT/005 README and the header of the Lean file now say the sweep was computed mod 3, with key steps proved in Lean. The four stories carry a dated note. Changed in https://github.com/rankring/rankring/pull/2.</dd><dt>Stories affected</dt><dd><ul><li><a href="../stories/155m-five-slot-sweep-epfl-263/">155m-five-slot-sweep-epfl-263</a></li><li><a href="../stories/zero-of-155m-closed-188x-silicon/">zero-of-155m-closed-188x-silicon</a></li><li><a href="../stories/zorn-21-lut6-128-cise-64-0/">zorn-21-lut6-128-cise-64-0</a></li><li><a href="../stories/cl41-162-sedenions-101-ten-ai-scope/">cl41-162-sedenions-101-ten-ai-scope</a></li></ul></dd></dl></article>
+  </main>
+</body>
+</html>
