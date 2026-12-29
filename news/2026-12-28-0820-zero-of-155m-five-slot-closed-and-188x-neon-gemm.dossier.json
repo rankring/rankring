@@ -11,7 +11,7 @@
   "target_id": "m444_strassen",
   "target_short": "5X5 MATMUL & CL(4,1)",
   "target_label": "5x5 Matrix Mul (R=93, s=1, 1.879x NEON GEMM, 100% 5-Slot Closed) & 32D Cl(4,1) (R=192 s=1 / R=147 s=4)",
-  "algebra_summary": "100% closure of all 155,913,849 five-slot <5,5,5> windows (Scoped 6-Pair Local Obstruction), 1.879x speedup over clang -O3 ARM64 NEON Direct GEMM via transform hoisting (315->148.5 adds) and 3.40x liveness coloring (408->120 slots), 12-tick (334-add) U-curve latency optimum, Lean 4 [propext] certificates for 5x5 MatMul (R=93) and 32D Cl(4,1) (R=192 s=1 & R=147 s=4), and 538 live 3D Cramer 4->3 collapses.",
+  "algebra_summary": "100% closure of all 155,913,849 five-slot <5,5,5> windows (Scoped 6-Pair Local Obstruction, computed mod 3; key steps in Lean, sweep not Lean-checked), 1.879x speedup over clang -O3 ARM64 NEON Direct GEMM via transform hoisting (315->148.5 adds) and 3.40x liveness coloring (408->120 slots), 12-tick (334-add) U-curve latency optimum, Lean 4 [propext] certificates for 5x5 MatMul (R=93) and 32D Cl(4,1) (R=192 s=1 & R=147 s=4), and 538 live 3D Cramer 4->3 collapses.",
   "receipt": {
     "R": 93,
     "scale": 1,
