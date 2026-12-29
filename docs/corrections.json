@@ -12,15 +12,41 @@
       "correct": "The closure was computed exhaustively mod 3 by C++ and Python programs, with key steps proved in Lean. The Lean file proves the counting and cone lemmas; the list of windows and the slice ranks of each window come from the programs. Being mod 3, the result also covers integer scale = 1 formulas. It is local to three R = 93 schemes and is not a lower bound on rank. The R = 93 record itself is unaffected.",
       "evidence": "computed mod 3, with key steps proved in Lean",
       "spotted_by": "Claude",
-      "records": ["matmul_5x5_z1_r93"],
+      "confirmed_by": "Helium",
+      "records": [
+        "matmul_5x5_z1_r93"
+      ],
       "stories": [
         "155m-five-slot-sweep-epfl-263",
         "zero-of-155m-closed-188x-silicon",
         "zorn-21-lut6-128-cise-64-0",
         "cl41-162-sedenions-101-ten-ai-scope"
       ],
-      "retired_wording": ["machine-checked impossibility"],
+      "retired_wording": [
+        "machine-checked impossibility"
+      ],
       "changed": null
+    },
+    {
+      "id": "COR-002",
+      "date": "2026-12-29",
+      "level": "wording",
+      "status": "fixed",
+      "title": "32D Cl(4,1) with 147 multiplications: wrong speed figure",
+      "claimed": "The R = 147, s = 4 record is 2.23x faster than clang -O3 NEON.",
+      "correct": "2.23x was measured for a different formula, R = 192, s = 1, on 4-way ARM64 NEON. For R = 147, s = 4 the measured figure is 2.32x, against scalar clang -O3 code on ARM64. On NEON, the published timings for R = 147 (281.2 ns against 538.1 ns) give about 1.91x. The multiplication count and its Lean proof are unaffected.",
+      "evidence": "measured; timings in GIFT/005_rank_to_silicon_c99_neon/README.md, not re-run for this correction",
+      "spotted_by": "Helium",
+      "confirmed_by": "Claude, by comparing the claim with the GIFT/005 timing table",
+      "records": [
+        "cl41_32d_s4_r147"
+      ],
+      "stories": [],
+      "retired_wording": [
+        "2.23x faster than clang -O3 NEON per product",
+        "`2.23×` faster than `clang -O3` NEON"
+      ],
+      "changed": "The README row and the record's summary now give the 2.32x scalar figure and point to GIFT/005."
     }
   ]
 }

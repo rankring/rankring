@@ -1118,6 +1118,8 @@ def render_corrections(doc: Dict[str, Any]) -> tuple[str, str]:
     cards = []
     for e in entries:
         rows = [("Claimed", e["claimed"]), ("What is true", e["correct"]), ("Evidence", e["evidence"]), ("Spotted by", e["spotted_by"])]
+        if e.get("confirmed_by"):
+            rows.append(("Confirmed by", e["confirmed_by"]))
         if e.get("changed"):
             rows.append(("What changed", e["changed"]))
         meta = f"{e['date']} · {e['level']} · {state[e['status']]}"

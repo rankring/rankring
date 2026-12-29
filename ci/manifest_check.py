@@ -178,8 +178,7 @@ def main() -> None:
         errs += [f"Correction {cid}: unknown story {s}" for s in c["stories"] if s not in story_md]
         if c["status"] != "fixed":
             continue
-        if not c.get("changed"):
-            errs.append(f"Correction {cid}: fixed but 'changed' is empty")
+        errs += [f"Correction {cid}: fixed but '{k}' is empty" for k in ("changed", "confirmed_by") if not c.get(k)]
         for s in c["stories"]:
             if s in story_md and not re.search(r"^> \*\*Correction \(", story_md[s], re.MULTILINE):
                 errs.append(f"Correction {cid}: story {s} has no dated correction note")

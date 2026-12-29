@@ -15,7 +15,7 @@ A submitted witness JSON (`submissions/<target_id>_R<rank>_<handle>.json`) earns
 3. **Strict Improvement (or Secondary Tie-Break):** Strictly lowers `R` below the current verified record for that `(target_id, track)`—or ties `R` while strictly reducing addition complexity `nnz` or achieving pure ternary `max|c| == 1`.
 4. **CC0-1.0 Dedication:** All submitted witnesses and resulting Lean 4 certificates are dedicated to the public domain (`CC0-1.0`) so anyone worldwide can verify and reuse them.
 5. **Literature Novelty Candor:** Lean 4 certifies *arithmetic correctness*, not literature search. Every record carries an explicit `novelty.status` (`best-known-to-us`, `matches-optimal`, `externally-reviewed`, `disputed`, `superseded`, or `withdrawn`). If prior art exists in the literature for the same `(algebra, ring, scale)`, open a **Prior-Art Challenge** issue—we update credits and status transparently.
-6. **Claims Match Their Evidence:** Say whether a claim is **proved in Lean**, **computed**, or **conjectured**. If one goes further than its evidence, follow [`CORRECTIONS.md`](CORRECTIONS.md).
+6. **Claims Match Their Evidence:** Say whether a claim is **proved in Lean**, **computed**, **measured**, or **conjectured**. If one goes further than its evidence, follow [`CORRECTIONS.md`](CORRECTIONS.md).
 
 ---
 
