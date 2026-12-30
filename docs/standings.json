@@ -1,0 +1,282 @@
+{
+  "schema_version": "rankring_boxing_standings_v1.0",
+  "updated_utc": "2026-12-30T15:30:25Z",
+  "updated_pt": "2026-12-30T07:30:25-08:00",
+  "record_notation": "W-L-D (FTS = First-to-Solve / Stoppage, NC = No Contest). Titles remain VACANT until won in a sanctioned Championship Title Bout.",
+  "last_verified_card": {
+    "card_id": "2026-12-30_0730_la_zero_dollar_gazette",
+    "title": "7:30 AM PT Zero-Dollar Atomweight Mutual-Forge Simultaneous Race",
+    "api_spend_usd": 0.0,
+    "story_slug": "atomweight-mutual-forge-race-nano-4k-upset"
+  },
+  "divisions": [
+    {
+      "code": "AW",
+      "id": "atomweight",
+      "name": "Atomweight",
+      "weight_limit": "<= 12,288 quantized params · <= 8 KiB seed capsule · $0.00 live API spend · 50 ms CPU",
+      "champion": null,
+      "title_status": "VACANT (Inaugural Title Bout Pending)",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "aw_nano_looped_w12_int5",
+          "name": "Nano-4K W12 Int5",
+          "spec": "1,549p · ~1.1 KiB · 3-loop",
+          "wins": 2,
+          "losses": 0,
+          "draws": 0,
+          "fts": 2,
+          "nc": 0,
+          "badges": ["NANO_SEED_4K"],
+          "last_bout": "W (FTS 5.87 ms) vs Looped W24 Int5 · Dec 30 07:30 PT"
+        },
+        {
+          "rank": 2,
+          "id": "aw_single_w24_int5",
+          "name": "Single-Pass W24 Int5",
+          "spec": "5,401p · 1-pass",
+          "wins": 2,
+          "losses": 0,
+          "draws": 0,
+          "fts": 2,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "W (FTS 2.04 ms) vs Looped W24 Int5 (n=9) · Dec 30 07:30 PT"
+        },
+        {
+          "rank": 3,
+          "id": "aw_looped_w24_int5",
+          "name": "Looped W24 Int5",
+          "spec": "5,401p · ~3.4 KiB · 3-loop",
+          "wins": 1,
+          "losses": 3,
+          "draws": 0,
+          "fts": 1,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "L (5.87 ms) vs Nano-4K W12 Int5 · Dec 30 07:30 PT"
+        },
+        {
+          "rank": 4,
+          "id": "aw_looped_w24_int4",
+          "name": "Looped W24 Int4",
+          "spec": "5,401p · int4 · 3-loop",
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "L (0.44 ms photo finish) vs Looped W24 Int5 · Dec 30 07:30 PT"
+        },
+        {
+          "rank": 5,
+          "id": "aw_kill_shuffled_w24_int5",
+          "name": "Shuffled-Weights Control W24",
+          "spec": "5,401p · ablation control",
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": ["CONTROL"],
+          "last_bout": "L (3.46 ms) vs Nano-4K W12 Int5 · Dec 30 07:30 PT"
+        }
+      ]
+    },
+    {
+      "code": "SLW",
+      "id": "super_lightweight",
+      "name": "Super-Lightweight",
+      "weight_limit": "<= 8B active / ultra-low-cost tier · <= 4 KiB .py · 0.50 s CPU",
+      "champion": null,
+      "title_status": "VACANT",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "thinkingmachines/inkling-2-mini",
+          "name": "Inkling-2-Mini",
+          "spec": "3.4B active MoE",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "Awaiting sanctioned debut"
+        },
+        {
+          "rank": 2,
+          "id": "upstage/solar-mini-4-5",
+          "name": "Solar-Mini-4.5",
+          "spec": "3.0B active MoE",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "Awaiting sanctioned debut"
+        }
+      ]
+    },
+    {
+      "code": "LW",
+      "id": "lightweight",
+      "name": "Lightweight",
+      "weight_limit": "~8B-30B / Flash-Mini tier · <= 6 KiB .py · 1.00 s CPU",
+      "champion": null,
+      "title_status": "VACANT",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "meta/muse-ember-1.1",
+          "name": "Muse-Ember-1.1",
+          "spec": "Scouting conv2d R=9",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "Scouting Combine (unranked)"
+        },
+        {
+          "rank": 2,
+          "id": "prime-intellect/intellect-4",
+          "name": "Intellect-4",
+          "spec": "Scouting conv2d R=9",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "Scouting Combine (unranked)"
+        }
+      ]
+    },
+    {
+      "code": "WW",
+      "id": "welterweight",
+      "name": "Welterweight",
+      "weight_limit": "Efficient mid-tier / sparse MoE · <= 12 KiB .py · 2.50 s CPU",
+      "champion": null,
+      "title_status": "VACANT",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "name": "DeepSeek-V4-Pro",
+          "spec": "Test 1.0 m444 R=49",
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": ["TEST_1_0_WINNER"],
+          "last_bout": "W (R=49 Tier 2) vs MiniMax-M4 · Test 1.0-WW"
+        },
+        {
+          "rank": 2,
+          "id": "moonshotai/kimi-k3.1-pro",
+          "name": "Kimi-K3.1-Pro",
+          "spec": "v1.1 Co-Author",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": [],
+          "last_bout": "NC · Night Zero Slot 2"
+        },
+        {
+          "rank": 3,
+          "id": "minimax/minimax-m4",
+          "name": "MiniMax-M4",
+          "spec": "Scouting conv2d R=9",
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "fts": 0,
+          "nc": 0,
+          "badges": [],
+          "last_bout": "L vs DeepSeek-V4-Pro · Test 1.0-WW"
+        }
+      ]
+    },
+    {
+      "code": "MW",
+      "id": "middleweight",
+      "name": "Middleweight",
+      "weight_limit": "Flagship bounded-CoT · <= 18 KiB .py · 3.50 s CPU",
+      "champion": null,
+      "title_status": "VACANT",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "anthropic/claude-sonnet-4.6",
+          "name": "Claude-Sonnet-4.6",
+          "spec": "v1.1 Auditor",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": [],
+          "last_bout": "NC · Night Zero Slot 3"
+        },
+        {
+          "rank": 2,
+          "id": "qwen/qwen4-max",
+          "name": "Qwen4-Max",
+          "spec": "v1.1 Semantic Auditor",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": [],
+          "last_bout": "NC · Night Zero Slot 4"
+        }
+      ]
+    },
+    {
+      "code": "HW",
+      "id": "heavyweight",
+      "name": "Heavyweight",
+      "weight_limit": "Frontier max-reasoning · <= 24 KiB .py · 5.00 s CPU",
+      "champion": null,
+      "title_status": "VACANT",
+      "fighters": [
+        {
+          "rank": 1,
+          "id": "openai/gpt-6.3-astra",
+          "name": "GPT-6.3-Astra",
+          "spec": "Workshop Wall Author",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": [],
+          "last_bout": "NC · Night Zero Main Event"
+        },
+        {
+          "rank": 2,
+          "id": "anthropic/claude-opus-5.5",
+          "name": "Claude-Opus-5.5",
+          "spec": "Smith+Robot Manifesto",
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "fts": 0,
+          "nc": 1,
+          "badges": [],
+          "last_bout": "NC · Night Zero Main Event"
+        }
+      ]
+    }
+  ]
+}

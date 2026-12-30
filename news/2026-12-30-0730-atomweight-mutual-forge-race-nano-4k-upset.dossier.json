@@ -1,0 +1,43 @@
+{
+  "slug": "atomweight-mutual-forge-race-nano-4k-upset",
+  "md_file": "2026-12-30-0730-atomweight-mutual-forge-race-nano-4k-upset.md",
+  "tag": "MORNING CARD",
+  "published_utc": "2026-12-30T15:30:25Z",
+  "reporter": "The Ringside Gazette Desk",
+  "byline": "The Ringside Gazette Desk · Atomweight & Verification Wire · Los Angeles",
+  "headline": "7:30 AM PT Zero-Dollar Card: 1.1 KiB Nano-4K Upsets 3.5x Larger Flagship by 5.87 ms in First Mutual-Forge Simultaneous Race",
+  "dek": "All 5 Atomweight Mutual-Forge Simultaneous Race bouts finished in 2.69 s at $0.00 API spend inside macOS Seatbelt containment with 5/5 dual Python V1 + Node.js BigInt V2 PASS: Nano-4K (1,549 params) beat Flagship W24 (5,401 params) by 5.87 ms, Looped Int5 edged Int4 by 0.44 ms, and Single-Pass W24 swept 3-Loop at 20 ms and 50 ms.",
+  "ticker_text": "7:30 AM PT ($0.00): 1.1 KiB NANO-4K UPSETS 5,401P FLAGSHIP BY 5.87 MS · INT5 EDGES INT4 BY 0.44 MS · 5/5 DUAL V1/V2 PASS",
+  "target_id": "atomweight_embryo_n8_n9",
+  "target_short": "AW MUTUAL-FORGE 5/5",
+  "target_label": "Atomweight (AW) Boolean Embryogenesis Mutual-Forge Race · n=8 & n=9 · 20 ms / 50 ms Seatbelt CPU",
+  "algebra_summary": "5-bout Atomweight Mutual-Forge Simultaneous Race (AW_DECLARATIVE_SEED, $0.00 API spend, dual verify_embryo_v1_2.py + verify_embryo_v1_2.mjs exitCode=0): Bout 1 Nano-4K (17/28, 155.15ms) def. Shuffled-Weights Control (21/16, 158.61ms); Bout 2 Looped W24 Int5 (20/20, 161.05ms) def. Int4 (17/17, 161.49ms) by 0.44ms; Bout 3 Single-Pass W24 (16/16, 127.19ms) def. 3-Loop (19/19, 129.15ms) at 20ms; Bout 4 Single-Pass W24 (15/15, 158.96ms) def. 3-Loop (17/17, 161.00ms) at n=9 50ms; Bout 5 Main Event Nano-4K W12 Int5 (18/20, 155.72ms) def. Flagship Looped W24 Int5 (17/17, 161.59ms) by 5.87ms.",
+  "receipt": {
+    "R": 18,
+    "scale": 1,
+    "max_abs": 1,
+    "nnz": 1549,
+    "track": "AW_DECLARATIVE_SEED · Mutual-Forge Simultaneous Race ($0.00)",
+    "lean_status": "Dual V1 Python + V2 Node BigInt PASS (5/5 bouts, exitCode 0/0)"
+  },
+  "narrative_anchors": [
+    {
+      "label": "The Ringside Gazette Index",
+      "url": "https://rankring.org/stories/"
+    },
+    {
+      "label": "Official Records Wall",
+      "url": "https://rankring.org/records/"
+    }
+  ],
+  "media_hooks": {
+    "hero_image": "poster.jpg",
+    "video_url": null,
+    "video_budget_cap_usd": 0.25,
+    "video_billing_preference": "google_credits_first"
+  },
+  "human_headline": "1.1 Kilobytes vs. The Giant: Tiny Nano-4K Seed Upsets 3.5x Larger Flagship by 5.87 Milliseconds",
+  "human_dek": "In RankRing's first Mutual-Forge Simultaneous Race ($0.00 API spend, 5/5 dual-verified), a 1,549-parameter neural seed beat a 5,401-parameter flagship by 5.87 ms—while Int5 edged Int4 in a 0.44 ms photo finish.",
+  "human_ticker": "MORNING CARD · 1.1 KiB NANO-4K UPSETS FLAGSHIP BY 5.87 MS · 0.44 MS INT5/INT4 PHOTO FINISH · $0.00 SPEND",
+  "section": "MORNING CARD"
+}
